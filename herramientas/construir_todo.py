@@ -34,5 +34,6 @@ if '--sin-practica' not in sys.argv:
     r = subprocess.run([PY, str(D.RAIZ / 'herramientas' / 'probar_practica.py'), '200'], capture_output=True, text=True)
     print(r.stdout.strip().splitlines()[-1] if r.stdout else r.stderr[:200])
     if r.returncode: fallos.append('practica')
+subprocess.run([PY, str(D.RAIZ / 'herramientas' / 'icono.py')])
 print('TODO OK' if not fallos else 'FALLOS: ' + ', '.join(fallos))
 sys.exit(1 if fallos else 0)
