@@ -51,19 +51,18 @@ $$\det(P^TQR)=\det P\cdot\det Q\cdot\det R=(-24)\cdot8\cdot(-3)=576.$$</li>
 <div class="resp"><b class="t">Respuesta:</b> $576$</div>
 <div class="warn box"><span class="h">Error típico</span><p>Olvidar que sumar un múltiplo de una fila <i>no</i> cambia el determinante, o aplicar el factor 4 a todo el determinante en vez de solo a esa fila.</p></div>
 
-<h2 id="p2"><span class="n">2</span>Sistemas $AX=B_1$, $AX=B_2$ con $A\in\mathcal M_{m\times n}$ de rango $r$</h2>
-<p>Recordatorio (Rouché–Frobenius): $AX=B$ es compatible $\iff B\in\operatorname{Col}A$; si es compatible, es determinado $\iff r=n$ e indeterminado $\iff r<n$ (el tipo depende solo de $A$, no de $B$).</p>
+<h2 id="p2"><span class="n">2</span>Subespacios de $\mathcal M_{2\times2}(\mathbb R)$</h2>
+<p>Un subconjunto $W$ es subespacio si contiene a la matriz nula, es cerrado para la suma y para el producto por escalares. (Basta ver que $W\neq\emptyset$ y que $\lambda u+\mu v\in W$.)</p>
 <ol class="steps">
-<li><b>«Si $r=n<m$, $AX=B$ es compatible determinado para todo $B$».</b> Falso: $\operatorname{Col}A$ tiene dimensión $r=n<m$, así que hay $B\in\mathbb R^m$ fuera de ella. Contraejemplo: $A=\begin{pmatrix}1\\0\end{pmatrix}$, $B=\begin{pmatrix}0\\1\end{pmatrix}$ ⇒ incompatible.</li>
-<li><b>«$AX=B_1$ compatible y $AX=B_2$ incompatible ⇒ $AX=B_1+B_2$ incompatible».</b> Verdadero. Supongamos que fuese compatible: $AX_0=B_1+B_2$. Como $AX_1=B_1$, entonces
-$$A(X_0-X_1)=B_1+B_2-B_1=B_2,$$
-luego $B_2$ sería compatible. Contradicción.</li>
-<li><b>«$AX=B_1$ compatible determinado ⇒ $AX=B_2$ no puede ser compatible indeterminado».</b> Verdadero: compatible determinado significa $r=n$, y indeterminado exige $r<n$; ambas cosas a la vez son imposibles con la misma $A$.</li>
-<li><b>«$AX=B_1$ compatible indeterminado ⇒ $AX=B_2$ también indeterminado».</b> Falso: $B_2$ puede no estar en $\operatorname{Col}A$ (incompatible). Ej.: $A=(1\ 1)$ no sirve (siempre compatible); con $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$, $B_1=\begin{pmatrix}1\\1\end{pmatrix}$ es indeterminado y $B_2=\begin{pmatrix}1\\0\end{pmatrix}$ incompatible.</li>
-<li><b>«Todas las demás son falsas».</b> Falsa, porque hay dos verdaderas.</li>
+<li><b>Diagonales $\begin{pmatrix}a&0\\0&d\end{pmatrix}$.</b> Son las matrices con $b=c=0$ (ecuaciones lineales homogéneas): la suma y los múltiplos de diagonales son diagonales. ✓ <b>Subespacio</b> (dim 2).</li>
+<li><b>$\det A=1$.</b> La matriz nula tiene $\det=0\neq1$, no está. ✗ (Tampoco es cerrado: $I$ tiene det 1, pero $2I$ tiene det 4.)</li>
+<li><b>$a+b=0$.</b> Ecuación lineal homogénea en las entradas. Si $A,A'$ la cumplen, $(a+a')+(b+b')=0+0=0$, y $\lambda A$ también. ✓ <b>Subespacio</b> (dim 3).</li>
+<li><b>Antisimétricas $A^T=-A$.</b> Es una condición lineal homogénea: $(A+A')^T=A^T+A'^T=-(A+A')$ y $(\lambda A)^T=\lambda A^T=-\lambda A$; además $0^T=-0$. Explícitamente $a=-a$, $d=-d$, $b=-c$, o sea $A=\begin{pmatrix}0&b\\-b&0\end{pmatrix}$. ✓ <b>Subespacio</b> (dim 1).</li>
+<li><b>$a+d=2$.</b> Ecuación lineal <i>no homogénea</i>: la matriz nula da $0\neq2$, no está. ✗</li>
+<li><b>«Ninguno…».</b> Falsa, hay tres subespacios.</li>
 </ol>
-<div class="resp"><b class="t">Respuestas correctas:</b> «Si $AX=B_1$ es compatible y $AX=B_2$ incompatible, entonces $AX=B_1+B_2$ es incompatible» y «Si $AX=B_1$ es compatible determinado, entonces $AX=B_2$ no puede ser compatible indeterminado».</div>
-<div class="recipe"><b>Receta:</b> separa «compatible» (depende de $B$: $B\in\operatorname{Col}A$) de «determinado/indeterminado» (depende solo de $r$ frente a $n$).</div>
+<div class="resp"><b class="t">Respuestas correctas:</b> diagonales; $a+b=0$; antisimétricas.</div>
+<div class="tip box"><span class="h">Truco de examen</span><p>Test rápido: ¿está el vector 0? Si no, no es subespacio. Si es un conjunto definido por ecuaciones lineales <i>homogéneas</i>, sí lo es; si aparece un término independiente, un determinante igualado a una constante, un cuadrado o un valor absoluto, sospecha.</p></div>
 
 <h2 id="p3"><span class="n">3</span>Matriz de $f\circ g$</h2>
 <p class="enun">$f:\mathbb R\to\mathbb R^2$ con $f(4)=(12,-8)$; $g:\mathbb R^3\to\mathbb R$ con $g(1,1,0)=2$, $g(0,1,1)=4$, $g(1,0,1)=6$. Matriz de $f\circ g$ en las bases canónicas.</p>
@@ -123,28 +122,29 @@ $$f(1,-1,0)=(-4,0,-12,0)\ne0,\quad f(1,1,1)=(4,4,4,12),\quad f(1,2,-1)=(8,-4,12,
 <div class="resp"><b class="t">Respuestas correctas:</b> $\dim\operatorname{Im}f=3$; la imagen es el hiperplano $3x_1+x_2-x_3-x_4=0$; $f(0,0,0)=(0,0,0,0)$; y el núcleo de $f$ es $\{(0,0,0)\}$.</div>
 <div class="recipe"><b>Receta:</b> si te dan $f$ sobre una base, calcula $F=VP^{-1}$; rango ⇒ dim Im; $\dim\ker=n-\operatorname{rg}$; la ecuación del hiperplano imagen sale del vector ortogonal a las columnas.</div>
 
-<h2 id="p6"><span class="n">6</span>Subespacios de $\mathcal M_{2\times2}(\mathbb R)$</h2>
-<p>Un subconjunto $W$ es subespacio si contiene a la matriz nula, es cerrado para la suma y para el producto por escalares. (Basta ver que $W\neq\emptyset$ y que $\lambda u+\mu v\in W$.)</p>
+<h2 id="p6"><span class="n">6</span>Sistemas $AX=B_1$, $AX=B_2$ con $A\in\mathcal M_{m\times n}$ de rango $r$</h2>
+<p>Recordatorio (Rouché–Frobenius): $AX=B$ es compatible $\iff B\in\operatorname{Col}A$; si es compatible, es determinado $\iff r=n$ e indeterminado $\iff r<n$ (el tipo depende solo de $A$, no de $B$).</p>
 <ol class="steps">
-<li><b>$2a-b+c=0$.</b> Ecuación lineal homogénea en las entradas. Si $A,A'$ la cumplen, $2(a+a')-(b+b')+(c+c')=0+0=0$, y $\lambda A$ también. ✓ <b>Subespacio</b> (dim 3).</li>
-<li><b>$b=c=0$ (diagonales).</b> Ecuaciones lineales homogéneas. ✓ <b>Subespacio</b> (dim 2).</li>
-<li><b>$\det A>0$.</b> La matriz nula tiene $\det=0\not>0$, así que no contiene al 0. ✗ (Además $I$ y $-I$ tienen det $1>0$, pero $I+(-I)=0$ no.)</li>
-<li><b>Triangulares inferiores ($b=0$).</b> Una ecuación lineal homogénea; la suma y los múltiplos de triangulares inferiores lo son. ✓ <b>Subespacio</b> (dim 3).</li>
-<li><b>$b+d=3$.</b> Ecuación lineal <i>no homogénea</i>: la matriz nula da $0\ne3$, no está. ✗</li>
-<li><b>«Ninguno…».</b> Falsa, hay tres subespacios.</li>
+<li><b>«Si $r=n<m$, $AX=B$ es compatible determinado para todo $B$».</b> Falso: $\operatorname{Col}A$ tiene dimensión $r=n<m$, así que hay $B\in\mathbb R^m$ fuera de ella. Contraejemplo: $A=\begin{pmatrix}1\\0\end{pmatrix}$, $B=\begin{pmatrix}0\\1\end{pmatrix}$ ⇒ incompatible.</li>
+<li><b>«$AX=B_1$ compatible y $AX=B_2$ incompatible ⇒ $AX=B_1+B_2$ incompatible».</b> Verdadero. Supongamos que fuese compatible: $AX_0=B_1+B_2$. Como $AX_1=B_1$, entonces
+$$A(X_0-X_1)=B_1+B_2-B_1=B_2,$$
+luego $B_2$ sería compatible. Contradicción.</li>
+<li><b>«$AX=B_1$ compatible determinado ⇒ $AX=B_2$ no puede ser compatible indeterminado».</b> Verdadero: compatible determinado significa $r=n$, y indeterminado exige $r<n$; ambas cosas a la vez son imposibles con la misma $A$.</li>
+<li><b>«$AX=B_1$ compatible indeterminado ⇒ $AX=B_2$ también indeterminado».</b> Falso: $B_2$ puede no estar en $\operatorname{Col}A$ (incompatible). Ej.: $A=(1\ 1)$ no sirve (siempre compatible); con $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$, $B_1=\begin{pmatrix}1\\1\end{pmatrix}$ es indeterminado y $B_2=\begin{pmatrix}1\\0\end{pmatrix}$ incompatible.</li>
+<li><b>«Todas las demás son falsas».</b> Falsa, porque hay dos verdaderas.</li>
 </ol>
-<div class="resp"><b class="t">Respuestas correctas:</b> $2a-b+c=0$; $b=c=0$; triangulares inferiores.</div>
-<div class="tip box"><span class="h">Truco de examen</span><p>Test rápido: ¿está el vector 0? Si no, no es subespacio. Si es un conjunto definido por ecuaciones lineales <i>homogéneas</i>, sí lo es; si aparece un término independiente, un determinante, un cuadrado o un valor absoluto, sospecha.</p></div>
+<div class="resp"><b class="t">Respuestas correctas:</b> «Si $AX=B_1$ es compatible y $AX=B_2$ incompatible, entonces $AX=B_1+B_2$ es incompatible» y «Si $AX=B_1$ es compatible determinado, entonces $AX=B_2$ no puede ser compatible indeterminado».</div>
+<div class="recipe"><b>Receta:</b> separa «compatible» (depende de $B$: $B\in\operatorname{Col}A$) de «determinado/indeterminado» (depende solo de $r$ frente a $n$).</div>
 
 <h2 id="resumen"><span class="n">7</span>Resumen de respuestas</h2>
 <table class="ver">
 <tr><th>Pregunta</th><th>Respuesta</th></tr>
 <tr><td>1</td><td>$576$</td></tr>
-<tr><td>2</td><td>$B_1$ comp. y $B_2$ incomp. ⇒ $B_1+B_2$ incomp. · $B_1$ comp. det. ⇒ $B_2$ no puede ser comp. indet.</td></tr>
+<tr><td>2</td><td>diagonales · $a+b=0$ · antisimétricas</td></tr>
 <tr><td>3</td><td>$\begin{pmatrix}6&0&12\\-4&0&-8\end{pmatrix}$</td></tr>
 <tr><td>4</td><td>$x=7;\ y=5t^2-4t$</td></tr>
 <tr><td>5</td><td>$\dim\operatorname{Im}f=3$ · imagen $=3x_1+x_2-x_3-x_4=0$ · $f(0,0,0)=0$ · núcleo $=\{(0,0,0)\}$</td></tr>
-<tr><td>6</td><td>$2a-b+c=0$ · $b=c=0$ · triangulares inferiores</td></tr>
+<tr><td>6</td><td>$B_1$ comp. y $B_2$ incomp. ⇒ $B_1+B_2$ incomp. · $B_1$ comp. det. ⇒ $B_2$ no puede ser comp. indet.</td></tr>
 </table>
 
 </main>
