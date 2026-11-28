@@ -35,40 +35,21 @@ td.v{color:#1f8a4c;font-weight:700;white-space:nowrap}td.f{color:#c0392b;font-we
   <div class="chips"><span>Temas 1.3, 1.4, 2.1, 3.1–3.4</span><span>Cálculos comprobados con sympy</span></div>
 </header>
 
-<h2 id="p1"><span class="n">1</span>Aplicación lineal $f:\mathbb R^3\to\mathbb R^4$ (núcleo e imagen)</h2>
-<p class="enun">$f(1,1,0)=(4,0,4,8)$, $f(0,1,1)=(4,4,8,8)$, $f(1,0,1)=(0,4,-4,8)$. ¿Qué afirmaciones son verdaderas?</p>
+<h2 id="p1"><span class="n">1</span>Determinante de $P^{T}QR$</h2>
+<p class="enun">$A,B,C\in\mathcal M_{4\times4}$, $\det A=6$, $\det B=-4$, $\det C=3$.</p>
+<p>Propiedades usadas: intercambiar dos filas cambia el signo; multiplicar una fila por $k$ multiplica el det por $k$; sumar a una fila un múltiplo de otra no lo cambia; $\det(XY)=\det X\det Y$ y $\det X^T=\det X$.</p>
 <ol class="steps">
-<li><b>¿Los tres vectores del dominio son base de $\mathbb R^3$?</b> Si lo son, $f$ queda determinada y podemos calcularla en cualquier vector.
-$$\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=1\cdot(1-0)-0+1\cdot(1-0)=2\neq0$$
-Son base.</li>
-<li><b>Matriz de $f$ en las bases canónicas.</b> Sea $P$ la matriz cuyas columnas son los tres vectores del dominio y $V$ la de sus imágenes. Entonces $F\,P=V$, es decir $F=V P^{-1}$:
-$$F=\begin{pmatrix}4&4&0\\0&4&4\\4&8&-4\\8&8&8\end{pmatrix}\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}^{-1}=\begin{pmatrix}0&4&0\\0&0&4\\-4&8&0\\4&4&4\end{pmatrix}$$
-Es decir, $f(e_1)=(0,0,-4,4)$, $f(e_2)=(4,0,8,4)$, $f(e_3)=(0,4,0,4)$.</li>
-<li><b>Rango = dim Im f.</b> Las tres columnas son linealmente independientes: el menor formado por las filas 1, 2 y 4 vale $\begin{vmatrix}0&4&0\\0&0&4\\4&4&4\end{vmatrix}=-4\,(0-16)=64\neq0$. Luego
-$$\operatorname{rg}F=3,\qquad \dim\operatorname{Im}f=3.$$</li>
-<li><b>Núcleo.</b> Por la fórmula de dimensiones, $\dim\ker f=3-3=0$, así que $\ker f=\{(0,0,0)\}$ (no contiene vectores no nulos).</li>
-<li><b>Ecuación de la imagen.</b> Es un subespacio de $\mathbb R^4$ de dimensión 3: un hiperplano $ax_1+bx_2+cx_3+dx_4=0$ con $(a,b,c,d)$ ortogonal a las tres columnas:
-$$\begin{cases}-4c+4d=0\\4a+8c+4d=0\\4b+4d=0\end{cases}\ \Rightarrow\ c=d,\ b=-d,\ a=-3d.$$
-Con $d=-1$: $(a,b,c,d)=(3,1,-1,-1)$, es decir
-$$3x_1+x_2-x_3-x_4=0.$$
-Comprobación con la 2.ª columna $(4,0,8,4)$: $12+0-8-4=0$ ✓.</li>
-<li><b>Valores concretos.</b> $f(x_1,x_2,x_3)=F\,x$:
-$$f(1,-1,0)=(-4,0,-12,0)\ne0,\quad f(1,1,1)=(4,4,4,12),\quad f(1,2,-1)=(8,-4,12,8),\quad f(0,0,0)=(0,0,0,0).$$</li>
+<li><b>$P$:</b> intercambio de filas (factor $-1$) y fila 2 por 4 (factor 4):
+$$\det P=(-1)\cdot4\cdot\det A=-4\cdot6=-24.$$</li>
+<li><b>$Q$:</b> sumar a la fila 4 el triple de la 1.ª no cambia el det; multiplicar la fila 3 por $-2$ lo multiplica por $-2$:
+$$\det Q=(-2)\cdot\det B=(-2)(-4)=8.$$</li>
+<li><b>$R$:</b> un intercambio de filas:
+$$\det R=-\det C=-3.$$</li>
+<li><b>Producto:</b>
+$$\det(P^TQR)=\det P\cdot\det Q\cdot\det R=(-24)\cdot8\cdot(-3)=576.$$</li>
 </ol>
-<table class="ver"><tr><th>Afirmación</th><th></th><th>Motivo</th></tr>
-<tr><td>$\dim\operatorname{Im}f=1,\ 0,\ 4,\ 2$</td><td class="f">Falsa</td><td>Es 3.</td></tr>
-<tr><td>$\dim\operatorname{Im}f=3$</td><td class="v">Verdadera</td><td>Rango 3.</td></tr>
-<tr><td>$f(1,-1,0)=(0,0,0,0)$</td><td class="f">Falsa</td><td>Da $(-4,0,-12,0)$.</td></tr>
-<tr><td>El núcleo contiene algún vector no nulo</td><td class="f">Falsa</td><td>$\ker f=\{0\}$.</td></tr>
-<tr><td>El núcleo de $f$ es $\{(0,0,0)\}$</td><td class="v">Verdadera</td><td>$f$ es inyectiva.</td></tr>
-<tr><td>Imagen = hiperplano $3x_1+x_2-x_3-x_4=0$</td><td class="v">Verdadera</td><td>Paso 5.</td></tr>
-<tr><td>Imagen = $x_1+x_2-x_3=0$</td><td class="f">Falsa</td><td>No es la ecuación hallada (además es una ecuación en $\mathbb R^3$ sin $x_4$).</td></tr>
-<tr><td>$f(0,0,0)=(0,0,0,0)$</td><td class="v">Verdadera</td><td>Toda aplicación lineal lleva 0 en 0.</td></tr>
-<tr><td>$f(1,1,1)=(1,2,2,6)$</td><td class="f">Falsa</td><td>Da $(4,4,4,12)$.</td></tr>
-<tr><td>$f(1,2,-1)=(2,0,4,2)$</td><td class="f">Falsa</td><td>Da $(8,-4,12,8)$.</td></tr>
-<tr><td>«Ninguna de las demás es verdadera»</td><td class="f">Falsa</td><td>Hay varias verdaderas.</td></tr></table>
-<div class="resp"><b class="t">Respuestas correctas:</b> $\dim\operatorname{Im}f=3$; la imagen es el hiperplano $3x_1+x_2-x_3-x_4=0$; $f(0,0,0)=(0,0,0,0)$; y el núcleo de $f$ es $\{(0,0,0)\}$.</div>
-<div class="recipe"><b>Receta:</b> si te dan $f$ sobre una base, calcula $F=VP^{-1}$; rango ⇒ dim Im; $\dim\ker=n-\operatorname{rg}$; la ecuación del hiperplano imagen sale del vector ortogonal a las columnas.</div>
+<div class="resp"><b class="t">Respuesta:</b> $576$</div>
+<div class="warn box"><span class="h">Error típico</span><p>Olvidar que sumar un múltiplo de una fila <i>no</i> cambia el determinante, o aplicar el factor 4 a todo el determinante en vez de solo a esa fila.</p></div>
 
 <h2 id="p2"><span class="n">2</span>Sistemas $AX=B_1$, $AX=B_2$ con $A\in\mathcal M_{m\times n}$ de rango $r$</h2>
 <p>Recordatorio (Rouché–Frobenius): $AX=B$ es compatible $\iff B\in\operatorname{Col}A$; si es compatible, es determinado $\iff r=n$ e indeterminado $\iff r<n$ (el tipo depende solo de $A$, no de $B$).</p>
@@ -107,21 +88,40 @@ $$M=\begin{pmatrix}3\\-2\end{pmatrix}(2\ \ 0\ \ 4)=\begin{pmatrix}6&0&12\\-4&0&-
 </ul>
 <div class="resp"><b class="t">Respuesta correcta:</b> a. $x=7;\ y=5t^2-4t$.</div>
 
-<h2 id="p5"><span class="n">5</span>Determinante de $P^{T}QR$</h2>
-<p class="enun">$A,B,C\in\mathcal M_{4\times4}$, $\det A=6$, $\det B=-4$, $\det C=3$.</p>
-<p>Propiedades usadas: intercambiar dos filas cambia el signo; multiplicar una fila por $k$ multiplica el det por $k$; sumar a una fila un múltiplo de otra no lo cambia; $\det(XY)=\det X\det Y$ y $\det X^T=\det X$.</p>
+<h2 id="p5"><span class="n">5</span>Aplicación lineal $f:\mathbb R^3\to\mathbb R^4$ (núcleo e imagen)</h2>
+<p class="enun">$f(1,1,0)=(4,0,4,8)$, $f(0,1,1)=(4,4,8,8)$, $f(1,0,1)=(0,4,-4,8)$. ¿Qué afirmaciones son verdaderas?</p>
 <ol class="steps">
-<li><b>$P$:</b> intercambio de filas (factor $-1$) y fila 2 por 7 (factor 7):
-$$\det P=(-1)\cdot7\cdot\det A=-7\cdot6=-42.$$</li>
-<li><b>$Q$:</b> sumar a la fila 4 el triple de la 1.ª no cambia el det; multiplicar la fila 3 por $-2$ lo multiplica por $-2$:
-$$\det Q=(-2)\cdot\det B=(-2)(-4)=8.$$</li>
-<li><b>$R$:</b> un intercambio de filas:
-$$\det R=-\det C=-3.$$</li>
-<li><b>Producto:</b>
-$$\det(P^TQR)=\det P\cdot\det Q\cdot\det R=(-42)\cdot8\cdot(-3)=1008.$$</li>
+<li><b>¿Los tres vectores del dominio son base de $\mathbb R^3$?</b> Si lo son, $f$ queda determinada y podemos calcularla en cualquier vector.
+$$\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=1\cdot(1-0)-0+1\cdot(1-0)=2\neq0$$
+Son base.</li>
+<li><b>Matriz de $f$ en las bases canónicas.</b> Sea $P$ la matriz cuyas columnas son los tres vectores del dominio y $V$ la de sus imágenes. Entonces $F\,P=V$, es decir $F=V P^{-1}$:
+$$F=\begin{pmatrix}4&4&0\\0&4&4\\4&8&-4\\8&8&8\end{pmatrix}\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}^{-1}=\begin{pmatrix}0&4&0\\0&0&4\\-4&8&0\\4&4&4\end{pmatrix}$$
+Es decir, $f(e_1)=(0,0,-4,4)$, $f(e_2)=(4,0,8,4)$, $f(e_3)=(0,4,0,4)$.</li>
+<li><b>Rango = dim Im f.</b> Las tres columnas son linealmente independientes: el menor formado por las filas 1, 2 y 4 vale $\begin{vmatrix}0&4&0\\0&0&4\\4&4&4\end{vmatrix}=-4\,(0-16)=64\neq0$. Luego
+$$\operatorname{rg}F=3,\qquad \dim\operatorname{Im}f=3.$$</li>
+<li><b>Núcleo.</b> Por la fórmula de dimensiones, $\dim\ker f=3-3=0$, así que $\ker f=\{(0,0,0)\}$ (no contiene vectores no nulos).</li>
+<li><b>Ecuación de la imagen.</b> Es un subespacio de $\mathbb R^4$ de dimensión 3: un hiperplano $ax_1+bx_2+cx_3+dx_4=0$ con $(a,b,c,d)$ ortogonal a las tres columnas:
+$$\begin{cases}-4c+4d=0\\4a+8c+4d=0\\4b+4d=0\end{cases}\ \Rightarrow\ c=d,\ b=-d,\ a=-3d.$$
+Con $d=-1$: $(a,b,c,d)=(3,1,-1,-1)$, es decir
+$$3x_1+x_2-x_3-x_4=0.$$
+Comprobación con la 2.ª columna $(4,0,8,4)$: $12+0-8-4=0$ ✓.</li>
+<li><b>Valores concretos.</b> $f(x_1,x_2,x_3)=F\,x$:
+$$f(1,-1,0)=(-4,0,-12,0)\ne0,\quad f(1,1,1)=(4,4,4,12),\quad f(1,2,-1)=(8,-4,12,8),\quad f(0,0,0)=(0,0,0,0).$$</li>
 </ol>
-<div class="resp"><b class="t">Respuesta:</b> $1008$</div>
-<div class="warn box"><span class="h">Error típico</span><p>Olvidar que sumar un múltiplo de una fila <i>no</i> cambia el determinante, o aplicar el factor 7 a todo el determinante en vez de solo a esa fila.</p></div>
+<table class="ver"><tr><th>Afirmación</th><th></th><th>Motivo</th></tr>
+<tr><td>$\dim\operatorname{Im}f=1,\ 0,\ 4,\ 2$</td><td class="f">Falsa</td><td>Es 3.</td></tr>
+<tr><td>$\dim\operatorname{Im}f=3$</td><td class="v">Verdadera</td><td>Rango 3.</td></tr>
+<tr><td>$f(1,-1,0)=(0,0,0,0)$</td><td class="f">Falsa</td><td>Da $(-4,0,-12,0)$.</td></tr>
+<tr><td>El núcleo contiene algún vector no nulo</td><td class="f">Falsa</td><td>$\ker f=\{0\}$.</td></tr>
+<tr><td>El núcleo de $f$ es $\{(0,0,0)\}$</td><td class="v">Verdadera</td><td>$f$ es inyectiva.</td></tr>
+<tr><td>Imagen = hiperplano $3x_1+x_2-x_3-x_4=0$</td><td class="v">Verdadera</td><td>Paso 5.</td></tr>
+<tr><td>Imagen = $x_1+x_2-x_3=0$</td><td class="f">Falsa</td><td>No es la ecuación hallada (además es una ecuación en $\mathbb R^3$ sin $x_4$).</td></tr>
+<tr><td>$f(0,0,0)=(0,0,0,0)$</td><td class="v">Verdadera</td><td>Toda aplicación lineal lleva 0 en 0.</td></tr>
+<tr><td>$f(1,1,1)=(1,2,2,6)$</td><td class="f">Falsa</td><td>Da $(4,4,4,12)$.</td></tr>
+<tr><td>$f(1,2,-1)=(2,0,4,2)$</td><td class="f">Falsa</td><td>Da $(8,-4,12,8)$.</td></tr>
+<tr><td>«Ninguna de las demás es verdadera»</td><td class="f">Falsa</td><td>Hay varias verdaderas.</td></tr></table>
+<div class="resp"><b class="t">Respuestas correctas:</b> $\dim\operatorname{Im}f=3$; la imagen es el hiperplano $3x_1+x_2-x_3-x_4=0$; $f(0,0,0)=(0,0,0,0)$; y el núcleo de $f$ es $\{(0,0,0)\}$.</div>
+<div class="recipe"><b>Receta:</b> si te dan $f$ sobre una base, calcula $F=VP^{-1}$; rango ⇒ dim Im; $\dim\ker=n-\operatorname{rg}$; la ecuación del hiperplano imagen sale del vector ortogonal a las columnas.</div>
 
 <h2 id="p6"><span class="n">6</span>Subespacios de $\mathcal M_{2\times2}(\mathbb R)$</h2>
 <p>Un subconjunto $W$ es subespacio si contiene a la matriz nula, es cerrado para la suma y para el producto por escalares. (Basta ver que $W\neq\emptyset$ y que $\lambda u+\mu v\in W$.)</p>
@@ -139,11 +139,11 @@ $$\det(P^TQR)=\det P\cdot\det Q\cdot\det R=(-42)\cdot8\cdot(-3)=1008.$$</li>
 <h2 id="resumen"><span class="n">7</span>Resumen de respuestas</h2>
 <table class="ver">
 <tr><th>Pregunta</th><th>Respuesta</th></tr>
-<tr><td>1</td><td>$\dim\operatorname{Im}f=3$ · imagen $=3x_1+x_2-x_3-x_4=0$ · $f(0,0,0)=0$ · núcleo $=\{(0,0,0)\}$</td></tr>
+<tr><td>1</td><td>$576$</td></tr>
 <tr><td>2</td><td>$B_1$ comp. y $B_2$ incomp. ⇒ $B_1+B_2$ incomp. · $B_1$ comp. det. ⇒ $B_2$ no puede ser comp. indet.</td></tr>
 <tr><td>3</td><td>$\begin{pmatrix}6&0&12\\-4&0&-8\end{pmatrix}$</td></tr>
 <tr><td>4</td><td>$x=7;\ y=5t^2-4t$</td></tr>
-<tr><td>5</td><td>$1008$</td></tr>
+<tr><td>5</td><td>$\dim\operatorname{Im}f=3$ · imagen $=3x_1+x_2-x_3-x_4=0$ · $f(0,0,0)=0$ · núcleo $=\{(0,0,0)\}$</td></tr>
 <tr><td>6</td><td>$2a-b+c=0$ · $b=c=0$ · triangulares inferiores</td></tr>
 </table>
 
