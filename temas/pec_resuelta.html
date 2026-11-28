@@ -16,6 +16,14 @@
 table.ver{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.95rem;margin:1em 0}
 table.ver td,table.ver th{border:1px solid var(--line,#8886);padding:6px 10px;text-align:left;vertical-align:top}
 td.v{color:#1f8a4c;font-weight:700;white-space:nowrap}td.f{color:#c0392b;font-weight:700;white-space:nowrap}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line,#8886);border-left-width:6px;border-radius:10px;padding:10px 14px;margin:.7em 0;font-family:var(--sans)}
+.opt>.tag{flex:0 0 auto;min-width:5.6em;text-align:center;font-weight:800;font-size:.72rem;letter-spacing:.04em;border-radius:6px;padding:4px 6px;color:#fff;margin-top:2px}
+.opt>div{min-width:0;flex:1;font-size:.97rem}
+.opt p{margin:.3em 0}
+.opt.v{border-color:#1f8a4c;background:color-mix(in srgb,#1f8a4c 9%,transparent)}.opt.v>.tag{background:#1f8a4c}
+.opt.f{border-color:#c0392b;background:color-mix(in srgb,#c0392b 8%,transparent)}.opt.f>.tag{background:#c0392b}
+@media (max-width:600px){.opt{flex-direction:column;gap:6px}}
+@media print{.opt{break-inside:avoid}.opt>.tag{color:#000;border:1pt solid #000;background:none!important}}
 </style>
 </head>
 <body>
@@ -53,39 +61,35 @@ $$\det(P^TQR)=\det P\cdot\det Q\cdot\det R=(-24)\cdot8\cdot(-3)=576.$$</li>
 
 <h2 id="p2"><span class="n">2</span>Subespacios de $\mathcal M_{2\times2}(\mathbb R)$</h2>
 <p>Un subconjunto $W$ es subespacio si contiene a la matriz nula, es cerrado para la suma y para el producto por escalares. (Basta ver que $W\neq\emptyset$ y que $\lambda u+\mu v\in W$.)</p>
-<ol class="steps">
-<li><b>Diagonales $\begin{pmatrix}a&0\\0&d\end{pmatrix}$.</b> Son las matrices con $b=c=0$ (ecuaciones lineales homogéneas): la suma y los múltiplos de diagonales son diagonales. ✓ <b>Subespacio</b> (dim 2).</li>
-<li><b>$\det A=1$.</b> La matriz nula tiene $\det=0\neq1$, no está. ✗ (Tampoco es cerrado: $I$ tiene det 1, pero $2I$ tiene det 4.)</li>
-<li><b>$a+b=0$.</b> Ecuación lineal homogénea en las entradas. Si $A,A'$ la cumplen, $(a+a')+(b+b')=0+0=0$, y $\lambda A$ también. ✓ <b>Subespacio</b> (dim 3).</li>
-<li><b>Antisimétricas $A^T=-A$.</b> Es una condición lineal homogénea: $(A+A')^T=A^T+A'^T=-(A+A')$ y $(\lambda A)^T=\lambda A^T=-\lambda A$; además $0^T=-0$. Explícitamente $a=-a$, $d=-d$, $b=-c$, o sea $A=\begin{pmatrix}0&b\\-b&0\end{pmatrix}$. ✓ <b>Subespacio</b> (dim 1).</li>
-<li><b>$a+d=2$.</b> Ecuación lineal <i>no homogénea</i>: la matriz nula da $0\neq2$, no está. ✗</li>
-<li><b>«Ninguno…».</b> Falsa, hay tres subespacios.</li>
-</ol>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>Diagonales $\begin{pmatrix}a&0\\0&d\end{pmatrix}$.</b> Son las matrices con $b=c=0$ (ecuaciones lineales homogéneas): la suma y los múltiplos de diagonales son diagonales. <b>Subespacio</b> (dim 2).</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$\det A=1$.</b> La matriz nula tiene $\det=0\neq1$, no está. (Tampoco es cerrado: $I$ tiene det 1, pero $2I$ tiene det 4.)</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>$a+b=0$.</b> Ecuación lineal homogénea en las entradas. Si $A,A'$ la cumplen, $(a+a')+(b+b')=0+0=0$, y $\lambda A$ también. <b>Subespacio</b> (dim 3).</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>Antisimétricas $A^T=-A$.</b> Es una condición lineal homogénea: $(A+A')^T=A^T+A'^T=-(A+A')$ y $(\lambda A)^T=\lambda A^T=-\lambda A$; además $0^T=-0$. Explícitamente $a=-a$, $d=-d$, $b=-c$, o sea $A=\begin{pmatrix}0&b\\-b&0\end{pmatrix}$. <b>Subespacio</b> (dim 1).</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$a+d=2$.</b> Ecuación lineal <i>no homogénea</i>: la matriz nula da $0\neq2$, no está.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>«Ninguno…».</b> Falsa, hay tres subespacios.</div></div>
+
 <div class="resp"><b class="t">Respuestas correctas:</b> diagonales; $a+b=0$; antisimétricas.</div>
 <div class="tip box"><span class="h">Truco de examen</span><p>Test rápido: ¿está el vector 0? Si no, no es subespacio. Si es un conjunto definido por ecuaciones lineales <i>homogéneas</i>, sí lo es; si aparece un término independiente, un determinante igualado a una constante, un cuadrado o un valor absoluto, sospecha.</p></div>
 
 <h2 id="p3"><span class="n">3</span>Sistemas $AX=B_1$, $AX=B_2$ con $A\in\mathcal M_{m\times n}$ de rango $r$</h2>
-<p>Recordatorio (Rouché–Frobenius): $AX=B$ es compatible $\iff B\in\operatorname{Col}A$; si es compatible, es determinado $\iff r=n$ e indeterminado $\iff r<n$ (el tipo depende solo de $A$, no de $B$). El sistema homogéneo $AX=0$ siempre es compatible.</p>
-<ol class="steps">
-<li><b>«Si ambos son incompatibles, $AX=B_1+B_2$ también lo es».</b> Falso. Contraejemplo: $A=\begin{pmatrix}1\\0\end{pmatrix}$, $B_1=\begin{pmatrix}0\\1\end{pmatrix}$, $B_2=\begin{pmatrix}0\\-1\end{pmatrix}$. Ninguno está en $\operatorname{Col}A$ (el eje horizontal), pero $B_1+B_2=0\in\operatorname{Col}A$, y $AX=0$ es compatible.</li>
-<li><b>«Si $r=m<n$, $AX=B$ es compatible indeterminado para todo $B$».</b> Verdadero. Con $r=m$, $\operatorname{Col}A$ es un subespacio de $\mathbb R^m$ de dimensión $m$, o sea todo $\mathbb R^m$: cualquier $B$ está en él ⇒ compatible. Como $r<n$, es indeterminado (con $n-r$ parámetros libres).</li>
-<li><b>«$AX=B_1$ compatible y $AX=B_2$ incompatible ⇒ $AX=B_1+B_2$ incompatible».</b> Verdadero. Si fuese compatible, $AX_0=B_1+B_2$; con $AX_1=B_1$ resulta
+<p>Recordatorio (Rouché–Frobenius): $AX=B$ es compatible $\iff B\in\operatorname{Col}A$; si es compatible, es determinado $\iff r=n$ e indeterminado $\iff r\lt n$ (el tipo depende solo de $A$, no de $B$). El sistema homogéneo $AX=0$ siempre es compatible.</p>
+<div class="opt f"><span class="tag">FALSA</span><div><b>«Si ambos son incompatibles, $AX=B_1+B_2$ también lo es».</b> Contraejemplo: $A=\begin{pmatrix}1\\0\end{pmatrix}$, $B_1=\begin{pmatrix}0\\1\end{pmatrix}$, $B_2=\begin{pmatrix}0\\-1\end{pmatrix}$. Ninguno está en $\operatorname{Col}A$ (el eje horizontal), pero $B_1+B_2=0\in\operatorname{Col}A$, y $AX=0$ es compatible.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>«Si $r=m\lt n$, $AX=B$ es compatible indeterminado para todo $B$».</b> Con $r=m$, $\operatorname{Col}A$ es un subespacio de $\mathbb R^m$ de dimensión $m$, o sea todo $\mathbb R^m$: cualquier $B$ está en él ⇒ compatible. Como $r\lt n$, es indeterminado (con $n-r$ parámetros libres).</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>«$AX=B_1$ compatible y $AX=B_2$ incompatible ⇒ $AX=B_1+B_2$ incompatible».</b> Si fuese compatible, $AX_0=B_1+B_2$; con $AX_1=B_1$ resulta
 $$A(X_0-X_1)=B_2,$$
-y $B_2$ sería compatible. Contradicción.</li>
-<li><b>«$AX=B_1$ incompatible ⇒ $AX=0$ incompatible».</b> Falso: $AX=0$ siempre tiene la solución $X=0$.</li>
-<li><b>«Todas las demás son falsas».</b> Falsa, hay dos verdaderas.</li>
-</ol>
-<div class="resp"><b class="t">Respuestas correctas:</b> «Si $r=m<n$, entonces $AX=B$ es compatible indeterminado para cualquier $B$» y «Si $AX=B_1$ es compatible y $AX=B_2$ incompatible, entonces $AX=B_1+B_2$ es incompatible».</div>
+y $B_2$ sería compatible. Contradicción.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>«$AX=B_1$ incompatible ⇒ $AX=0$ incompatible».</b> $AX=0$ siempre tiene la solución $X=0$.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>«Todas las demás son falsas».</b> Falsa, hay dos verdaderas.</div></div>
+
+<div class="resp"><b class="t">Respuestas correctas:</b> «Si $r=m\lt n$, entonces $AX=B$ es compatible indeterminado para cualquier $B$» y «Si $AX=B_1$ es compatible y $AX=B_2$ incompatible, entonces $AX=B_1+B_2$ es incompatible».</div>
 <div class="recipe"><b>Receta:</b> separa «compatible» (depende de $B$: $B\in\operatorname{Col}A$) de «determinado/indeterminado» (depende solo de $r$ frente a $n$). $r=m$ ⇒ siempre compatible; $r=n$ ⇒ nunca indeterminado.</div>
 
 <h2 id="p4"><span class="n">4</span>Movimiento rectilíneo uniformemente acelerado</h2>
 <p>Un MRUA tiene aceleración constante no nula: la posición es un polinomio de grado 2 en $t$, $s(t)=s_0+v_0t+\tfrac12at^2$, y se mueve sobre una recta.</p>
-<ul>
-<li><b>a. $x=7;\ y=5t^2-4t$</b>: recta vertical $x=7$ y $y''=10\neq0$ constante. ✓ <b>MRUA</b>.</li>
-<li>b. $x^2+y^2=20$: circunferencia, no es rectilíneo (y no da el tiempo).</li>
-<li>c. $x=t;\ y=7$: rectilíneo pero a velocidad constante (MRU), aceleración 0.</li>
-<li>d. $x=y=5$: un punto, reposo.</li>
-</ul>
+<div class="opt v"><span class="tag">CORRECTA</span><div><b>a. $x=7;\ y=5t^2-4t$</b>: recta vertical $x=7$ y $y''=10\neq0$ constante. <b>Es un MRUA.</b></div></div>
+<div class="opt f"><span class="tag">INCORRECTA</span><div>b. $x^2+y^2=20$: circunferencia, no es rectilíneo (y no da el tiempo).</div></div>
+<div class="opt f"><span class="tag">INCORRECTA</span><div>c. $x=t;\ y=7$: rectilíneo pero a velocidad constante (MRU), aceleración 0.</div></div>
+<div class="opt f"><span class="tag">INCORRECTA</span><div>d. $x=y=5$: un punto, reposo.</div></div>
 <div class="resp"><b class="t">Respuesta correcta:</b> a. $x=7;\ y=5t^2-4t$.</div>
 
 <h2 id="p5"><span class="n">5</span>Aplicación lineal $f:\mathbb R^3\to\mathbb R^4$ (núcleo e imagen)</h2>
@@ -97,7 +101,9 @@ Son base.</li>
 <li><b>Matriz de $f$ en las bases canónicas.</b> Sea $P$ la matriz cuyas columnas son los tres vectores del dominio y $V$ la de sus imágenes. Entonces $F\,P=V$, es decir $F=V P^{-1}$:
 $$F=\begin{pmatrix}4&4&0\\0&4&4\\4&8&-4\\8&8&8\end{pmatrix}\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}^{-1}=\begin{pmatrix}0&4&0\\0&0&4\\-4&8&0\\4&4&4\end{pmatrix}$$
 Es decir, $f(e_1)=(0,0,-4,4)$, $f(e_2)=(4,0,8,4)$, $f(e_3)=(0,4,0,4)$.</li>
-<li><b>Rango = dim Im f.</b> Las tres columnas son linealmente independientes: el menor formado por las filas 1, 2 y 4 vale $\begin{vmatrix}0&4&0\\0&0&4\\4&4&4\end{vmatrix}=-4\,(0-16)=64\neq0$. Luego
+<li><b>Rango = dim Im f.</b> Las tres columnas son linealmente independientes: el menor formado por las filas 1, 2 y 4 no se anula:
+$$\begin{vmatrix}0&4&0\\0&0&4\\4&4&4\end{vmatrix}=-4\,(0-16)=64\neq0.$$
+Luego
 $$\operatorname{rg}F=3,\qquad \dim\operatorname{Im}f=3.$$</li>
 <li><b>Núcleo.</b> Por la fórmula de dimensiones, $\dim\ker f=3-3=0$, así que $\ker f=\{(0,0,0)\}$ (no contiene vectores no nulos).</li>
 <li><b>Ecuación de la imagen.</b> Es un subespacio de $\mathbb R^4$ de dimensión 3: un hiperplano $ax_1+bx_2+cx_3+dx_4=0$ con $(a,b,c,d)$ ortogonal a las tres columnas:
@@ -108,18 +114,18 @@ Comprobación con la 2.ª columna $(4,0,8,4)$: $12+0-8-4=0$ ✓.</li>
 <li><b>Valores concretos.</b> $f(x_1,x_2,x_3)=F\,x$:
 $$f(1,-1,0)=(-4,0,-12,0)\ne0,\quad f(1,1,1)=(4,4,4,12),\quad f(1,2,-1)=(8,-4,12,8),\quad f(0,0,0)=(0,0,0,0).$$</li>
 </ol>
-<table class="ver"><tr><th>Afirmación</th><th></th><th>Motivo</th></tr>
-<tr><td>$\dim\operatorname{Im}f=1,\ 0,\ 4,\ 2$</td><td class="f">Falsa</td><td>Es 3.</td></tr>
-<tr><td>$\dim\operatorname{Im}f=3$</td><td class="v">Verdadera</td><td>Rango 3.</td></tr>
-<tr><td>$f(1,-1,0)=(0,0,0,0)$</td><td class="f">Falsa</td><td>Da $(-4,0,-12,0)$.</td></tr>
-<tr><td>El núcleo contiene algún vector no nulo</td><td class="f">Falsa</td><td>$\ker f=\{0\}$.</td></tr>
-<tr><td>El núcleo de $f$ es $\{(0,0,0)\}$</td><td class="v">Verdadera</td><td>$f$ es inyectiva.</td></tr>
-<tr><td>Imagen = hiperplano $3x_1+x_2-x_3-x_4=0$</td><td class="v">Verdadera</td><td>Paso 5.</td></tr>
-<tr><td>Imagen = $x_1+x_2-x_3=0$</td><td class="f">Falsa</td><td>No es la ecuación hallada (además es una ecuación en $\mathbb R^3$ sin $x_4$).</td></tr>
-<tr><td>$f(0,0,0)=(0,0,0,0)$</td><td class="v">Verdadera</td><td>Toda aplicación lineal lleva 0 en 0.</td></tr>
-<tr><td>$f(1,1,1)=(1,2,2,6)$</td><td class="f">Falsa</td><td>Da $(4,4,4,12)$.</td></tr>
-<tr><td>$f(1,2,-1)=(2,0,4,2)$</td><td class="f">Falsa</td><td>Da $(8,-4,12,8)$.</td></tr>
-<tr><td>«Ninguna de las demás es verdadera»</td><td class="f">Falsa</td><td>Hay varias verdaderas.</td></tr></table>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$\dim\operatorname{Im}f=1,\ 0,\ 4,\ 2$</b> — Es 3.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>$\dim\operatorname{Im}f=3$</b> — Rango 3.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,-1,0)=(0,0,0,0)$</b> — Da $(-4,0,-12,0)$.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>El núcleo contiene algún vector no nulo</b> — $\ker f=\{0\}$.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>El núcleo de $f$ es $\{(0,0,0)\}$</b> — $f$ es inyectiva.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>Imagen = hiperplano $3x_1+x_2-x_3-x_4=0$</b> — Paso 5.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>Imagen = $x_1+x_2-x_3=0$</b> — No es la ecuación hallada (además es una ecuación en $\mathbb R^3$ sin $x_4$).</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>$f(0,0,0)=(0,0,0,0)$</b> — Toda aplicación lineal lleva 0 en 0.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,1,1)=(1,2,2,6)$</b> — Da $(4,4,4,12)$.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,2,-1)=(2,0,4,2)$</b> — Da $(8,-4,12,8)$.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>«Ninguna de las demás es verdadera»</b> — Hay varias verdaderas.</div></div>
+
 <div class="resp"><b class="t">Respuestas correctas:</b> $\dim\operatorname{Im}f=3$; la imagen es el hiperplano $3x_1+x_2-x_3-x_4=0$; $f(0,0,0)=(0,0,0,0)$; y el núcleo de $f$ es $\{(0,0,0)\}$.</div>
 <div class="recipe"><b>Receta:</b> si te dan $f$ sobre una base, calcula $F=VP^{-1}$; rango ⇒ dim Im; $\dim\ker=n-\operatorname{rg}$; la ecuación del hiperplano imagen sale del vector ortogonal a las columnas.</div>
 
@@ -141,7 +147,7 @@ $$M=\begin{pmatrix}3\\-2\end{pmatrix}(2\ \ 0\ \ 4)=\begin{pmatrix}6&0&12\\-4&0&-
 <tr><th>Pregunta</th><th>Respuesta</th></tr>
 <tr><td>1</td><td>$576$</td></tr>
 <tr><td>2</td><td>diagonales · $a+b=0$ · antisimétricas</td></tr>
-<tr><td>3</td><td>$r=m<n$ ⇒ siempre compatible indeterminado · $B_1$ comp. y $B_2$ incomp. ⇒ $B_1+B_2$ incomp.</td></tr>
+<tr><td>3</td><td>$r=m\lt n$ ⇒ siempre compatible indeterminado · $B_1$ comp. y $B_2$ incomp. ⇒ $B_1+B_2$ incomp.</td></tr>
 <tr><td>4</td><td>$x=7;\ y=5t^2-4t$</td></tr>
 <tr><td>5</td><td>$\dim\operatorname{Im}f=3$ · imagen $=3x_1+x_2-x_3-x_4=0$ · $f(0,0,0)=0$ · núcleo $=\{(0,0,0)\}$</td></tr>
 <tr><td>6</td><td>$\begin{pmatrix}6&0&12\\-4&0&-8\end{pmatrix}$</td></tr>
