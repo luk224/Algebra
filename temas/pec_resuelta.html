@@ -93,41 +93,54 @@ y $B_2$ sería compatible. Contradicción.</div></div>
 <div class="resp"><b class="t">Respuesta correcta:</b> a. $x=7;\ y=5t^2-4t$.</div>
 
 <h2 id="p5"><span class="n">5</span>Aplicación lineal $f:\mathbb R^3\to\mathbb R^4$ (núcleo e imagen)</h2>
-<p class="enun">$f(1,1,0)=(4,0,4,8)$, $f(0,1,1)=(4,4,8,8)$, $f(1,0,1)=(0,4,-4,8)$. ¿Qué afirmaciones son verdaderas?</p>
-<ol class="steps">
-<li><b>¿Los tres vectores del dominio son base de $\mathbb R^3$?</b> Si lo son, $f$ queda determinada y podemos calcularla en cualquier vector.
-$$\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=1\cdot(1-0)-0+1\cdot(1-0)=2\neq0$$
-Son base.</li>
-<li><b>Matriz de $f$ en las bases canónicas.</b> Sea $P$ la matriz cuyas columnas son los tres vectores del dominio y $V$ la de sus imágenes. Entonces $F\,P=V$, es decir $F=V P^{-1}$:
-$$F=\begin{pmatrix}4&4&0\\0&4&4\\4&8&-4\\8&8&8\end{pmatrix}\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}^{-1}=\begin{pmatrix}0&4&0\\0&0&4\\-4&8&0\\4&4&4\end{pmatrix}$$
-Es decir, $f(e_1)=(0,0,-4,4)$, $f(e_2)=(4,0,8,4)$, $f(e_3)=(0,4,0,4)$.</li>
-<li><b>Rango = dim Im f.</b> Las tres columnas son linealmente independientes: el menor formado por las filas 1, 2 y 4 no se anula:
-$$\begin{vmatrix}0&4&0\\0&0&4\\4&4&4\end{vmatrix}=-4\,(0-16)=64\neq0.$$
-Luego
-$$\operatorname{rg}F=3,\qquad \dim\operatorname{Im}f=3.$$</li>
-<li><b>Núcleo.</b> Por la fórmula de dimensiones, $\dim\ker f=3-3=0$, así que $\ker f=\{(0,0,0)\}$ (no contiene vectores no nulos).</li>
-<li><b>Ecuación de la imagen.</b> Es un subespacio de $\mathbb R^4$ de dimensión 3: un hiperplano $ax_1+bx_2+cx_3+dx_4=0$ con $(a,b,c,d)$ ortogonal a las tres columnas:
-$$\begin{cases}-4c+4d=0\\4a+8c+4d=0\\4b+4d=0\end{cases}\ \Rightarrow\ c=d,\ b=-d,\ a=-3d.$$
-Con $d=-1$: $(a,b,c,d)=(3,1,-1,-1)$, es decir
-$$3x_1+x_2-x_3-x_4=0.$$
-Comprobación con la 2.ª columna $(4,0,8,4)$: $12+0-8-4=0$ ✓.</li>
-<li><b>Valores concretos.</b> $f(x_1,x_2,x_3)=F\,x$:
-$$f(1,-1,0)=(-4,0,-12,0)\ne0,\quad f(1,1,1)=(4,4,4,12),\quad f(1,2,-1)=(8,-4,12,8),\quad f(0,0,0)=(0,0,0,0).$$</li>
-</ol>
-<div class="opt f"><span class="tag">FALSA</span><div><b>$\dim\operatorname{Im}f=1,\ 0,\ 4,\ 2$</b> — Es 3.</div></div>
-<div class="opt v"><span class="tag">VERDADERA</span><div><b>$\dim\operatorname{Im}f=3$</b> — Rango 3.</div></div>
-<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,-1,0)=(0,0,0,0)$</b> — Da $(-4,0,-12,0)$.</div></div>
-<div class="opt f"><span class="tag">FALSA</span><div><b>El núcleo contiene algún vector no nulo</b> — $\ker f=\{0\}$.</div></div>
-<div class="opt v"><span class="tag">VERDADERA</span><div><b>El núcleo de $f$ es $\{(0,0,0)\}$</b> — $f$ es inyectiva.</div></div>
-<div class="opt v"><span class="tag">VERDADERA</span><div><b>Imagen = hiperplano $3x_1+x_2-x_3-x_4=0$</b> — Paso 5.</div></div>
-<div class="opt f"><span class="tag">FALSA</span><div><b>Imagen = $x_1+x_2-x_3=0$</b> — No es la ecuación hallada (además es una ecuación en $\mathbb R^3$ sin $x_4$).</div></div>
-<div class="opt v"><span class="tag">VERDADERA</span><div><b>$f(0,0,0)=(0,0,0,0)$</b> — Toda aplicación lineal lleva 0 en 0.</div></div>
-<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,1,1)=(1,2,2,6)$</b> — Da $(4,4,4,12)$.</div></div>
-<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,2,-1)=(2,0,4,2)$</b> — Da $(8,-4,12,8)$.</div></div>
-<div class="opt f"><span class="tag">FALSA</span><div><b>«Ninguna de las demás es verdadera»</b> — Hay varias verdaderas.</div></div>
+<p class="enun">$f(1,1,0)=(2,0,2,4)$, $f(0,1,1)=(2,2,4,4)$, $f(1,0,1)=(0,2,-2,4)$. Determina qué afirmaciones son verdaderas.</p>
+<p><b>Idea clave.</b> Si los tres vectores del dominio forman una base de $\mathbb R^3$, la aplicación queda totalmente determinada y se puede calcular su matriz $F$ en las bases canónicas. A partir de $F$ salen todas las respuestas:
+$$\dim\operatorname{Im}f=\operatorname{rg}F,\qquad \dim\ker f=3-\operatorname{rg}F,\qquad f(x)=F\,x .$$</p>
 
-<div class="resp"><b class="t">Respuestas correctas:</b> $\dim\operatorname{Im}f=3$; la imagen es el hiperplano $3x_1+x_2-x_3-x_4=0$; $f(0,0,0)=(0,0,0,0)$; y el núcleo de $f$ es $\{(0,0,0)\}$.</div>
-<div class="recipe"><b>Receta:</b> si te dan $f$ sobre una base, calcula $F=VP^{-1}$; rango ⇒ dim Im; $\dim\ker=n-\operatorname{rg}$; la ecuación del hiperplano imagen sale del vector ortogonal a las columnas.</div>
+<h3>Paso 1. ¿Son base los vectores del dominio?</h3>
+<p>Si el determinante de la matriz que los tiene por columnas no es cero, son independientes y, al ser tres en $\mathbb R^3$, forman base:
+$$\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=1\cdot(1-0)-0+1\cdot(1-0)=2\neq0.$$</p>
+
+<h3>Paso 2. Matriz de $f$ en las bases canónicas</h3>
+<p>Sea $P$ la matriz con los vectores del dominio por columnas y $V$ la matriz con sus imágenes por columnas. Como $f$ lleva cada columna de $P$ en la correspondiente de $V$, se cumple $F\,P=V$, luego $F=V\,P^{-1}$:
+$$F=\begin{pmatrix}2&2&0\\0&2&2\\2&4&-2\\4&4&4\end{pmatrix}\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}^{-1}=\begin{pmatrix}0&2&0\\0&0&2\\-2&4&0\\2&2&2\end{pmatrix}.$$
+Es decir, $f(e_1)=(0,0,-2,2)$, $f(e_2)=(2,0,4,2)$, $f(e_3)=(0,2,0,2)$.</p>
+
+<h3>Paso 3. Rango y dimensión de la imagen</h3>
+<p>La imagen está generada por las tres columnas de $F$. Son independientes porque un menor $3\times3$ (filas 1, 2 y 4) no se anula:
+$$\begin{vmatrix}0&2&0\\0&0&2\\2&2&2\end{vmatrix}=-2\,(0-4)=8\neq0.$$
+Por tanto $\operatorname{rg}F=3$, es decir, $\dim\operatorname{Im}f=3$.</p>
+
+<h3>Paso 4. Núcleo</h3>
+<p>Por la fórmula de dimensiones, $\dim\ker f=3-\operatorname{rg}F=0$. El núcleo solo contiene al vector cero:
+$$\ker f=\{(0,0,0)\}.$$</p>
+
+<h3>Paso 5. Ecuación de la imagen</h3>
+<p>$\operatorname{Im}f$ es un subespacio de $\mathbb R^4$ de dimensión 3, o sea un hiperplano $ax_1+bx_2+cx_3+dx_4=0$. Sus puntos son combinaciones de las columnas de $F$, así que $(a,b,c,d)$ debe ser ortogonal a cada columna:
+$$\begin{cases}-2c+2d=0&\text{(columna 1)}\\ 2a+4c+2d=0&\text{(columna 2)}\\ 2b+2d=0&\text{(columna 3)}\end{cases}\ \Longrightarrow\ c=d,\quad b=-d,\quad a=-3d.$$
+Tomando $d=-1$ resulta $(a,b,c,d)=(3,1,-1,-1)$, es decir
+$$\operatorname{Im}f:\ 3x_1+x_2-x_3-x_4=0.$$
+Comprobación con la columna 2, $(2,0,4,2)$: $6+0-4-2=0$ ✓.</p>
+
+<h3>Paso 6. Imágenes concretas</h3>
+<p>Aplicamos $f(x)=F\,x$ a los vectores que aparecen en las opciones:
+$$\begin{aligned}f(1,-1,0)&=(-2,0,-6,0),\\ f(1,1,1)&=(2,2,2,6),\\ f(1,2,-1)&=(4,-2,6,4).\end{aligned}$$</p>
+
+<h3>Opción por opción</h3>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>$\dim(\operatorname{Im}f)=3$</b> — es el rango de $F$ (paso 3).</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$\dim(\operatorname{Im}f)=0,\ 1,\ 2$ o $4$</b> — la dimensión es 3. Además, no puede ser 4 porque la imagen está contenida en un hiperplano de $\mathbb R^4$.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>El núcleo de $f$ es $\{(0,0,0)\}$</b> — $\dim\ker f=0$ (paso 4), luego $f$ es inyectiva.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>El núcleo contiene algún vector no nulo</b> — es la negación de la anterior.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>$f(0,0,0)=(0,0,0,0)$</b> — toda aplicación lineal lleva el 0 en el 0, porque $f(0)=f(0\cdot v)=0\cdot f(v)=0$.</div></div>
+<div class="opt v"><span class="tag">VERDADERA</span><div><b>La imagen es el hiperplano $3x_1+x_2-x_3-x_4=0$</b> — es la ecuación obtenida en el paso 5.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>La imagen es el hiperplano $x_1+x_2-x_3=0$</b> — no es la ecuación hallada. Además, $f(e_1)=(0,0,-2,2)$ la incumple: $0+0+2\neq0$.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,-1,0)=(0,0,0,0)$</b> — da $(-2,0,-6,0)$ (paso 6). No es el vector nulo, como era de esperar si el núcleo es trivial.</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,1,1)=(1,2,2,6)$</b> — da $(2,2,2,6)$ (paso 6).</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>$f(1,2,-1)=(2,0,4,2)$</b> — da $(4,-2,6,4)$ (paso 6).</div></div>
+<div class="opt f"><span class="tag">FALSA</span><div><b>«Ninguna de las demás opciones es verdadera»</b> — hay cuatro verdaderas.</div></div>
+
+<div class="resp"><b class="t">Respuestas correctas:</b> $\dim(\operatorname{Im}f)=3$; el núcleo de $f$ es $\{(0,0,0)\}$; $f(0,0,0)=(0,0,0,0)$; y la imagen de $f$ es el hiperplano $3x_1+x_2-x_3-x_4=0$.</div>
+<div class="recipe"><b>Receta:</b> comprueba que el dominio es una base, calcula $F=VP^{-1}$; el rango da $\dim\operatorname{Im}f$, $\dim\ker f=n-\operatorname{rg}F$, y la ecuación del hiperplano imagen sale del vector ortogonal a las columnas.</div>
 
 <h2 id="p6"><span class="n">6</span>Matriz de $f\circ g$</h2>
 <p class="enun">$f:\mathbb R\to\mathbb R^2$ y $g:\mathbb R^3\to\mathbb R$ lineales, con $f(2)=(6,-4)$ y $g(1,1,0)=1$, $g(0,1,1)=3$, $g(1,0,1)=4$. Halla la matriz de $f\circ g$ respecto de las bases canónicas.</p>
