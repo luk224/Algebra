@@ -279,20 +279,30 @@
   - pasos:
     - |-
       <b>A) Demostración.</b> Sea $R=Q_{BB'}$, con $x_{B'}=Rx_B$ para todo $x$. Encadenando:
-            $$x_{B'}\xrightarrow{Q}x_B=Qx_{B'}\xrightarrow{R}RQ\,x_{B'}.$$
-            <p>Como volvemos al mismo vector en la misma base, $RQ\,x_{B'}=x_{B'}$ para <b>todo</b> $x_{B'}$; con los tres vectores de la base canónica de $\mathbb R^3$ se obtiene $RQ=I$. Igual en el otro orden: $QR=I$. Por la definición de inversa, $R=Q^{-1}$. $\square$</p>
+      $$x_{B'}\xrightarrow{Q}x_B=Qx_{B'}\xrightarrow{R}RQ\,x_{B'}.$$
+      <p>Como volvemos al mismo vector en la misma base, $RQ\,x_{B'}=x_{B'}$ para <b>todo</b> $x_{B'}$; con los tres vectores de la base canónica de $\mathbb R^3$ se obtiene $RQ=I$. Igual en el otro orden: $QR=I$. Por la definición de inversa, $R=Q^{-1}$. $\square$</p>
     - |-
-      <b>B) Cálculo.</b> Se usa el camino 1 del apartado 3 (despejar):
-            $$e_1=-e'_3,\qquad e_3=e'_1+e'_3,\qquad e_2=-e'_1+e'_2-e'_3.$$
-            <p>Por columnas:</p>
-            $$Q_{BB'}=Q^{-1}=\begin{pmatrix}0&-1&1\\0&1&0\\-1&-1&1\end{pmatrix}.$$
-            <p>(Cada columna se resuelve como un sistema; p. ej. $(1,0,0)=\alpha(1,0,1)+\beta(0,1,1)+\gamma(-1,0,0)$ da $(\alpha,\beta,\gamma)=(0,0,-1)$: son tres sistemas con la misma matriz $Q$. También sirve Gauss-Jordan o la adjunta, con el mismo resultado.)</p>
+      <b>B) Cálculo despejando la base antigua.</b> Las columnas de $Q_{BB'}$ son $e_1,e_2,e_3$ escritos en $B'$. Las relaciones de partida, leídas de las columnas de $Q$, son:
+      $$e'_1=e_1+e_3,\qquad e'_2=e_2+e_3,\qquad e'_3=-e_1.$$
+      <p>De la tercera se despeja directamente $e_1$:</p>
+      $$e_1=-e'_3.$$
+      <p>Llevándolo a la primera, $e_3=e'_1-e_1$:</p>
+      $$e_3=e'_1-(-e'_3)=e'_1+e'_3.$$
+      <p>Y de la segunda, $e_2=e'_2-e_3$:</p>
+      $$e_2=e'_2-(e'_1+e'_3)=-e'_1+e'_2-e'_3.$$
     - |-
-      <b>Comprobación $Q^{-1}Q=I$</b> (ver apartado 3) y con el vector de 3.33:
-            $$Q^{-1}(-2,2,3)^t=(0-2+3,\ 2,\ 2-2+3)=(1,2,3)\ ✓$$
+      <b>Coordenadas por columnas.</b>
+      $$e_1=(0,0,-1)_{B'},\qquad e_2=(-1,1,-1)_{B'},\qquad e_3=(1,0,1)_{B'},$$
+      $$Q_{BB'}=Q^{-1}=\begin{pmatrix}0&-1&1\\0&1&0\\-1&-1&1\end{pmatrix}.$$
+      <p>(También se obtiene resolviendo tres sistemas con la misma matriz $Q$, por Gauss-Jordan o por la adjunta, con el mismo resultado.)</p>
     - |-
-      <b>C) Ecuaciones de $B$ a $B'$</b> (filas de $x_{B'}=Q^{-1}x_B$):
-            $$x'_1=-x_2+x_3,\qquad x'_2=x_2,\qquad x'_3=-x_1-x_2+x_3.$$
+      <b>Comprobación $Q^{-1}Q=I$</b> (fila de $Q^{-1}$ por columna de $Q$; columnas de $Q$: $(1,0,1)$, $(0,1,1)$, $(-1,0,0)$):
+      $$Q^{-1}Q=\begin{pmatrix}0+0+1&0-1+1&0+0+0\\0&1&0\\-1+0+1&0-1+1&1+0+0\end{pmatrix}=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\ ✓$$
+      <p>Y con el vector de 3.33:</p>
+      $$Q^{-1}\begin{pmatrix}-2\\2\\3\end{pmatrix}=\begin{pmatrix}0-2+3\\2\\2-2+3\end{pmatrix}=\begin{pmatrix}1\\2\\3\end{pmatrix}\ ✓$$
+    - |-
+      <b>C) Ecuaciones de $B$ a $B'$</b> (cada fila de $x_{B'}=Q^{-1}x_B$):
+      $$\begin{cases}x'_1=-x_2+x_3\\x'_2=x_2\\x'_3=-x_1-x_2+x_3\end{cases}$$
   - receta: |-
       de antigua a nueva, <b>invierte</b> $Q$. En la práctica, despeja los vectores antiguos en función de los nuevos (U p.137) y pon sus coordenadas en columnas; comprueba siempre $Q^{-1}Q=I$.
   - error: |-
@@ -339,27 +349,28 @@
           Matriz $A$, cambios $Q,Q^{-1}$ y producto.
   - pasos:
     - |-
-      <b>Matriz en la canónica</b> (Def. 3.4):
-            $$f(1,0,0)=(1,1,-1),\quad f(0,1,0)=(0,-1,1),\quad f(0,0,1)=(0,0,0),$$
-            $$A=\begin{pmatrix}1&0&0\\1&-1&0\\-1&1&0\end{pmatrix}.$$
-    - |
-      <b>Diagrama</b> (Def. 3.15 con $P=Q$):
-            $$x_{B'}\xrightarrow{Q}x_B\xrightarrow{A}(f(x))_B\xrightarrow{Q^{-1}}(f(x))_{B'}\ \Rightarrow\ A'=Q^{-1}AQ.$$
+      <b>Matriz en la canónica</b> (Def. 3.4): columnas = imágenes de $e_1,e_2,e_3$.
+      $$f(1,0,0)=(1,1,-1),\quad f(0,1,0)=(0,-1,1),\quad f(0,0,1)=(0,0,0),$$
+      $$A=\begin{pmatrix}1&0&0\\1&-1&0\\-1&1&0\end{pmatrix}.$$
+    - |-
+      <b>Diagrama</b> (Def. 3.15 con $P=Q$, misma base en salida y llegada):
+      $$x_{B'}\xrightarrow{Q}x_B\xrightarrow{A}(f(x))_B\xrightarrow{Q^{-1}}(f(x))_{B'}\ \Rightarrow\ A'=Q^{-1}AQ.$$
     - |-
       <b>Matrices de cambio</b> (de 3.34 y 3.36):
-            $$Q=\begin{pmatrix}1&0&-1\\0&1&0\\1&1&0\end{pmatrix},\qquad Q^{-1}=\begin{pmatrix}0&-1&1\\0&1&0\\-1&-1&1\end{pmatrix}.$$
+      $$Q=\begin{pmatrix}1&0&-1\\0&1&0\\1&1&0\end{pmatrix},\qquad Q^{-1}=\begin{pmatrix}0&-1&1\\0&1&0\\-1&-1&1\end{pmatrix}.$$
     - |-
-      <b>Producto</b> (asociativo, pero sin cambiar el orden). Primero $Q^{-1}A$:
-            $$Q^{-1}A=\begin{pmatrix}-1-1&1+1&0\\1&-1&0\\-1-1-1&1+1&0\end{pmatrix}=\begin{pmatrix}-2&2&0\\1&-1&0\\-3&2&0\end{pmatrix}.$$
-            <p>Después por $Q$ (columnas $(1,0,1)$, $(0,1,1)$, $(-1,0,0)$):</p>
-            $$A'=(Q^{-1}A)Q=\begin{pmatrix}-2&2&2\\1&-1&-1\\-3&2&3\end{pmatrix}.$$
+      <b>Primer producto, $Q^{-1}A$</b> (asociativo, pero sin cambiar el orden). Filas de $Q^{-1}$: $(0,-1,1)$, $(0,1,0)$, $(-1,-1,1)$; columnas de $A$: $(1,1,-1)$, $(0,-1,1)$, $(0,0,0)$:
+      $$Q^{-1}A=\begin{pmatrix}0-1-1&0+1+1&0\\0+1+0&0-1+0&0\\-1-1-1&0+1+1&0\end{pmatrix}=\begin{pmatrix}-2&2&0\\1&-1&0\\-3&2&0\end{pmatrix}.$$
     - |-
-      <b>Ecuaciones en $B'$</b> ($Y'=A'X'$):
-            $$y'_1=-2x'_1+2x'_2+2x'_3,\qquad y'_2=x'_1-x'_2-x'_3,\qquad y'_3=-3x'_1+2x'_2+3x'_3.$$
+      <b>Segundo producto, $(Q^{-1}A)Q$.</b> Columnas de $Q$: $(1,0,1)$, $(0,1,1)$, $(-1,0,0)$:
+      $$A'=\begin{pmatrix}-2+0+0&0+2+0&2+0+0\\1+0+0&0-1+0&-1+0+0\\-3+0+0&0+2+0&3+0+0\end{pmatrix}=\begin{pmatrix}-2&2&2\\1&-1&-1\\-3&2&3\end{pmatrix}.$$
+    - |-
+      <b>Ecuaciones en $B'$</b> ($Y'=A'X'$, una por fila):
+      $$\begin{cases}y'_1=-2x'_1+2x'_2+2x'_3\\y'_2=x'_1-x'_2-x'_3\\y'_3=-3x'_1+2x'_2+3x'_3\end{cases}$$
     - |-
       <b>Comprobación por la Def. 3.4</b> (columna $j$ de $A'$ = $f(e'_j)$ en $B'$): $f(e'_1)=f(1,0,1)=(1,1,-1)$ y, con las ecuaciones de 3.36 C, sus coordenadas en $B'$ son
-            $$x'_1=-1-1=-2,\qquad x'_2=1,\qquad x'_3=-1-1-1=-3:$$
-            <p>columna $(-2,1,-3)$ ✓. Igual $f(e'_2)=(0,-1,1)\mapsto(2,-1,2)_{B'}$ ✓ y $f(e'_3)=(-1,-1,1)\mapsto(2,-1,3)_{B'}$ ✓.</p>
+      $$x'_1=-1-1=-2,\qquad x'_2=1,\qquad x'_3=-1-1-1=-3:$$
+      <p>columna $(-2,1,-3)$ ✓. Igual $f(e'_2)=(0,-1,1)\mapsto(2,-1,2)_{B'}$ ✓ y $f(e'_3)=(-1,-1,1)\mapsto(2,-1,3)_{B'}$ ✓.</p>
     - |-
       <b>Control:</b> $\det A=0$ (columna nula) y $\det A'=0$ (la fila 1 es $-2$ veces la fila 2), como debe ser.
   - receta: |-
@@ -738,23 +749,30 @@
           $A$ canónica, $Q$, $P$, $P^{-1}$ y producto.
   - pasos:
     - |-
-      <b>Canónicas:</b>
-            $$A=\begin{pmatrix}1&1\\2&0\\1&-1\end{pmatrix}\ (3\times2).$$
+      <b>Canónicas</b> (Def. 3.4: columnas $f(1,0)=(1,2,1)$ y $f(0,1)=(1,0,-1)$):
+      $$A=\begin{pmatrix}1&1\\2&0\\1&-1\end{pmatrix}\ (3\times2).$$
     - |-
-      <b>Cambios:</b> salida y llegada,
-            $$Q=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad P=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}\ (\text{triangular},\ \det P=1).$$
+      <b>Cambios:</b> salida y llegada (vectores de cada base nueva por columnas),
+      $$Q=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad P=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}\ (\text{triangular},\ \det P=1).$$
     - |-
-      <b>$P^{-1}$ despejando</b> (U p.137): $e_1=s'_1$; $e_2=s'_2-s'_1$; $e_3=s'_3-e_2=s'_1-s'_2+s'_3$. Por columnas:
-            $$P^{-1}=\begin{pmatrix}1&-1&1\\0&1&-1\\0&0&1\end{pmatrix}\quad(PP^{-1}=I\ ✓).$$
+      <b>$P^{-1}$ despejando</b> (U p.137). Las relaciones son $s'_1=e_1$, $s'_2=e_1+e_2$, $s'_3=e_2+e_3$:
+      $$e_1=s'_1,$$
+      $$e_2=s'_2-e_1=-s'_1+s'_2,$$
+      $$e_3=s'_3-e_2=s'_1-s'_2+s'_3.$$
+      <p>Por columnas:</p>
+      $$P^{-1}=\begin{pmatrix}1&-1&1\\0&1&-1\\0&0&1\end{pmatrix}\quad(PP^{-1}=I\ ✓).$$
     - |-
-      <b>$AQ$</b> (columnas $f(1,1)$, $f(0,1)$):
-            $$AQ=\begin{pmatrix}2&1\\2&0\\0&-1\end{pmatrix},\qquad A'=P^{-1}AQ=\begin{pmatrix}2-2+0&1-0-1\\2-0&0+1\\0&-1\end{pmatrix}=\begin{pmatrix}0&0\\2&1\\0&-1\end{pmatrix}.$$
+      <b>$AQ$</b> (filas de $A$ por columnas $(1,1)$ y $(0,1)$ de $Q$; sus columnas son $f(1,1)$ y $f(0,1)$):
+      $$AQ=\begin{pmatrix}1+1&0+1\\2+0&0+0\\1-1&0-1\end{pmatrix}=\begin{pmatrix}2&1\\2&0\\0&-1\end{pmatrix}.$$
+    - |-
+      <b>$A'=P^{-1}(AQ)$</b> (filas de $P^{-1}$: $(1,-1,1)$, $(0,1,-1)$, $(0,0,1)$):
+      $$A'=\begin{pmatrix}2-2+0&1-0-1\\0+2-0&0+0+1\\0+0+0&0+0-1\end{pmatrix}=\begin{pmatrix}0&0\\2&1\\0&-1\end{pmatrix}.$$
     - |-
       <b>Def. 3.4 (columna 2):</b> $f(0,1)=(1,0,-1)=\alpha(1,0,0)+\beta(1,1,0)+\gamma(0,1,1)$ da $\gamma=-1$, $\beta+\gamma=0\Rightarrow\beta=1$, $\alpha+\beta=1\Rightarrow\alpha=0$: $(0,1,-1)$ ✓.
     - |-
       <b>(b)</b>
-            $$A'\binom2{-1}=\begin{pmatrix}0\\3\\1\end{pmatrix}_{S'},$$
-            <p>que en canónicas es $3(1,1,0)+1(0,1,1)=(3,4,1)$. Directamente: $(2,-1)_{B'}=2(1,1)-(0,1)=(2,1)$ y $f(2,1)=(3,4,1)$ ✓.</p>
+      $$A'\binom2{-1}=\begin{pmatrix}0\cdot2+0\cdot(-1)\\2\cdot2+1\cdot(-1)\\0\cdot2+(-1)(-1)\end{pmatrix}=\begin{pmatrix}0\\3\\1\end{pmatrix}_{S'},$$
+      <p>que en canónicas es $3(1,1,0)+1(0,1,1)=(3,4,1)$. Directamente: $(2,-1)_{B'}=2(1,1)-(0,1)=(2,1)$ y $f(2,1)=(3,4,1)$ ✓.</p>
   - receta: |-
       $A$ en canónicas; $Q$ y $P$ por columnas; $P^{-1}$ despejando; $A'=P^{-1}AQ$; comprueba con un vector (como $A'$ no es cuadrada no sirve comparar determinantes).
   - error: |-
@@ -862,13 +880,20 @@
           Coordenadas de los $\bar u'_j$ en $U$ por columnas y determinante.
   - redaccion:
     - |-
-      <b>Coordenadas de los vectores nuevos en la base antigua</b> (los coeficientes de las relaciones, con los ceros): $$\bar u'_1=(1,0,1)_U,\qquad\bar u'_2=(1,-1,0)_U,\qquad\bar u'_3=(0,1,0)_U.$$
+      <p><b>Coordenadas de los vectores nuevos en la base antigua.</b> Cada relación expresa un vector de $U'$ como combinación de $\bar u_1,\bar u_2,\bar u_3$; sus coeficientes (escribiendo los ceros de los vectores que no aparecen) son sus coordenadas en $U$ (Def. 2.10):</p>
+      $$\bar u'_1=1\,\bar u_1+0\,\bar u_2+1\,\bar u_3=(1,0,1)_U,$$
+      $$\bar u'_2=1\,\bar u_1-1\,\bar u_2+0\,\bar u_3=(1,-1,0)_U,$$
+      $$\bar u'_3=0\,\bar u_1+1\,\bar u_2+0\,\bar u_3=(0,1,0)_U.$$
     - |-
-      <b>Matriz de cambio de $U'$ a $U$</b> (Def. 3.14), esas coordenadas por columnas, $x_U=Q\,x_{U'}$: $$Q=\begin{pmatrix}1&1&0\\0&-1&1\\1&0&0\end{pmatrix}.$$
+      <p><b>Matriz de cambio de $U'$ a $U$</b> (Def. 3.14): sus columnas son esas coordenadas, en el mismo orden, y cumple $x_U=Q\,x_{U'}$:</p>
+      $$Q=\begin{pmatrix}1&1&0\\0&-1&1\\1&0&0\end{pmatrix}.$$
     - |-
-      <b>Determinante</b>, desarrollando por la 3.ª fila (un solo elemento no nulo, el $1$ de la posición $(3,1)$, signo $(-1)^{3+1}=+1$): $$\det Q=1\cdot\begin{vmatrix}1&0\\-1&1\end{vmatrix}=1.$$
+      <p><b>Determinante de $Q$.</b> Desarrollo por la 3.ª fila, que solo tiene un elemento no nulo: el $1$ de la posición $(3,1)$, con signo $(-1)^{3+1}=+1$. Su menor se obtiene tachando la fila 3 y la columna 1:</p>
+      $$\det Q=(+1)\cdot1\cdot\begin{vmatrix}1&0\\-1&1\end{vmatrix}=1\cdot(1\cdot1-0\cdot(-1))=1.$$
     - |-
-      <b>Sentido pedido.</b> El cambio «de $U$ a $U'$» es el contrario, $x_{U'}=Q^{-1}x_U$, y $$\det Q^{-1}=\frac1{\det Q}=1.$$ <b>Respuesta: A) 1</b> (con cualquiera de las dos lecturas del enunciado).
+      <p><b>Sentido pedido.</b> El cambio «de la base $U$ a la base $U'$» es el contrario, $x_{U'}=Q^{-1}x_U$. Como $\det(Q^{-1})\det Q=\det(Q^{-1}Q)=\det I=1$:</p>
+      $$\det Q^{-1}=\frac1{\det Q}=\frac11=1.$$
+      <p>Con cualquiera de las dos lecturas del sentido el determinante vale $1$. <b>Respuesta: A) 1.</b></p>
   - comentarios:
     - |-
       No hace falta saber qué vectores son los $\bar u_j$: la matriz de cambio solo usa los <b>coeficientes</b> de las relaciones.
@@ -923,11 +948,17 @@
           Matriz y determinante por la fila con más ceros.
   - redaccion:
     - |-
-      <b>Coordenadas de los vectores de $\mathcal B'$ en $\mathcal B$</b> (los coeficientes de las relaciones, con los ceros): $$\bar u_1=(2,-1,0)_{\mathcal B},\qquad\bar u_2=(5,0,-1)_{\mathcal B},\qquad\bar u_3=(0,4,0)_{\mathcal B}.$$
+      <p><b>Coordenadas de los vectores de $\mathcal B'$ en $\mathcal B$.</b> Cada relación da un $\bar u_j$ como combinación de $\bar v_1,\bar v_2,\bar v_3$; los coeficientes, con los ceros de los vectores que faltan, son sus coordenadas en $\mathcal B$ (Def. 2.10):</p>
+      $$\bar u_1=2\,\bar v_1-1\,\bar v_2+0\,\bar v_3=(2,-1,0)_{\mathcal B},$$
+      $$\bar u_2=5\,\bar v_1+0\,\bar v_2-1\,\bar v_3=(5,0,-1)_{\mathcal B},$$
+      $$\bar u_3=0\,\bar v_1+4\,\bar v_2+0\,\bar v_3=(0,4,0)_{\mathcal B}.$$
     - |-
-      <b>Matriz de cambio de $\mathcal B'$ a $\mathcal B$</b> (Def. 3.14), esas coordenadas por columnas, $x_{\mathcal B}=Q\,x_{\mathcal B'}$: $$Q=\begin{pmatrix}2&5&0\\-1&0&4\\0&-1&0\end{pmatrix}.$$
+      <p><b>Matriz de cambio de $\mathcal B'$ a $\mathcal B$</b> (Def. 3.14): esas coordenadas por columnas, de modo que $x_{\mathcal B}=Q\,x_{\mathcal B'}$:</p>
+      $$Q=\begin{pmatrix}2&5&0\\-1&0&4\\0&-1&0\end{pmatrix}.$$
     - |-
-      <b>Determinante</b>, desarrollando por la 3.ª fila (único elemento no nulo, el $-1$ de la posición $(3,2)$, signo $(-1)^{3+2}=-1$): $$\det Q=(-1)\cdot(-1)\cdot\begin{vmatrix}2&0\\-1&4\end{vmatrix}=8.$$ <b>Respuesta: $8$.</b>
+      <p><b>Determinante.</b> Desarrollo por la 3.ª fila: su único elemento no nulo es el $-1$ de la posición $(3,2)$, con signo $(-1)^{3+2}=-1$. Su menor se obtiene tachando la fila 3 y la columna 2:</p>
+      $$\det Q=(-1)\cdot(-1)\cdot\begin{vmatrix}2&0\\-1&4\end{vmatrix}=1\cdot\big(2\cdot4-0\cdot(-1)\big)=8.$$
+      <p><b>Respuesta: $\det Q=8$.</b></p>
   - comentarios:
     - |-
       <b>Por qué la matriz se construye así.</b> Si $w=\alpha_1\bar u_1+\alpha_2\bar u_2+\alpha_3\bar u_3$, sustituyendo las relaciones queda $w=(2\alpha_1+5\alpha_2)\bar v_1+(-\alpha_1+4\alpha_3)\bar v_2+(-\alpha_2)\bar v_3$: los coeficientes, fila a fila, son el producto $Q\,(\alpha_1,\alpha_2,\alpha_3)^t$.
@@ -979,15 +1010,26 @@
           $A$, $Q$, $Q^{-1}$ y producto.
   - redaccion:
     - |-
-      <b>Matriz de $f$ en la base canónica</b> (Def. 3.4, columnas = imágenes de $e_1,e_2$): $$A=\begin{pmatrix}-7&6\\-9&8\end{pmatrix}.$$
+      <p><b>Matriz de $f$ en la base canónica</b> (Def. 3.4): sus columnas son las imágenes de $e_1$ y $e_2$.</p>
+      $$f(1,0)=(-7,-9),\qquad f(0,1)=(6,8)\ \Rightarrow\ A=\begin{pmatrix}-7&6\\-9&8\end{pmatrix}.$$
     - |-
-      <b>Matriz de cambio</b> de $B$ (nueva) a la canónica (antigua), vectores de $B$ por columnas: $$Q=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad\det Q=1+1=2\neq0,$$ luego $B$ es base.
+      <p><b>Matriz de cambio</b> de $B$ (nueva) a la canónica (antigua): los vectores de $B$ por columnas (Def. 3.14), $x_C=Q\,x_B$.</p>
+      $$Q=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad\det Q=1\cdot1-1\cdot(-1)=2\neq0,$$
+      <p>luego los dos vectores son independientes y $B$ es base.</p>
     - |-
-      <b>Fórmula</b> (Def. 3.15, misma base $B$ en salida y llegada): $A_B=Q^{-1}AQ$.
+      <p><b>Fórmula.</b> $f$ es un endomorfismo y se pide la misma base $B$ en la salida y en la llegada, así que (Def. 3.15):</p>
+      $$x_B\xrightarrow{\ Q\ }x_C\xrightarrow{\ A\ }f(x)_C\xrightarrow{\ Q^{-1}\ }f(x)_B\quad\Rightarrow\quad A_B=Q^{-1}AQ.$$
     - |-
-      <b>Inversa</b> ($2\times2$, por la adjunta): $$Q^{-1}=\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}.$$
+      <p><b>Inversa de $Q$</b> ($2\times2$: se intercambian los elementos de la diagonal, se cambia el signo de los otros dos y se divide por el determinante):</p>
+      $$Q^{-1}=\frac1{2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.$$
     - |-
-      <b>Producto</b>, primero $Q^{-1}A$ y el resultado por $Q$: $$Q^{-1}A=\frac12\begin{pmatrix}-7+9&6-8\\-7-9&6+8\end{pmatrix}=\begin{pmatrix}1&-1\\-8&7\end{pmatrix},\qquad A_B=\begin{pmatrix}1&-1\\-8&7\end{pmatrix}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\begin{pmatrix}2&0\\-15&-1\end{pmatrix}.$$ <b>Respuesta:</b> $A_B=\begin{pmatrix}2&0\\-15&-1\end{pmatrix}$.
+      <p><b>Primer producto, $Q^{-1}A$</b> (fila de $Q^{-1}$ por columna de $A$):</p>
+      $$Q^{-1}A=\frac12\begin{pmatrix}1\cdot(-7)+(-1)(-9)&1\cdot6+(-1)\cdot8\\1\cdot(-7)+1\cdot(-9)&1\cdot6+1\cdot8\end{pmatrix}=\frac12\begin{pmatrix}2&-2\\-16&14\end{pmatrix}=\begin{pmatrix}1&-1\\-8&7\end{pmatrix}.$$
+    - |-
+      <p><b>Segundo producto, $(Q^{-1}A)Q$</b> (el orden no se cambia; el producto es asociativo):</p>
+      $$A_B=\begin{pmatrix}1&-1\\-8&7\end{pmatrix}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\begin{pmatrix}1\cdot1+(-1)(-1)&1\cdot1+(-1)\cdot1\\(-8)\cdot1+7\cdot(-1)&(-8)\cdot1+7\cdot1\end{pmatrix}=\begin{pmatrix}2&0\\-15&-1\end{pmatrix}.$$
+      <p><b>Respuesta:</b></p>
+      $$\boxed{A_B=\begin{pmatrix}2&0\\-15&-1\end{pmatrix}}$$
   - comentarios:
     - |-
       «La matriz respecto a la base $B$» significa $B$ en la salida <b>y</b> en la llegada ($f$ es un endomorfismo). El mismo apartado está resuelto por la Def. 3.4 en el <a href="tema_3_3_ecuaciones_matriz_asociada.html#ex-feb26-2p8">tema 3.3</a>; las columnas $(2,-15)_B$ y $(0,-1)_B$ salen iguales por las dos vías.

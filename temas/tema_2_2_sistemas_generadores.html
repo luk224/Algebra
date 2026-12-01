@@ -790,18 +790,22 @@ Es frecuente llamar a $\langle S\rangle$ la <b>envoltura lineal</b> de $S$.</p>
     <dt>Por dónde empiezo</dt><dd>Veo si hay un vector sobrante; planteo el sistema; resuelvo con las ecuaciones que no tienen parámetros y sustituyo en las otras.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Detectar un vector dependiente.</b>
-      $$u_1-u_2=(1,-1,4,2)=u_3.$$
-      <p>Por el Teor. 2.1 (supresión), $\langle S\rangle=\langle u_1,u_2\rangle$. Ahora hay solo dos incógnitas.</p></li>
-    <li><b>Plantear la pertenencia</b> $w=\alpha u_1+\beta u_2$ (Def. 2.4):
-      $$\begin{cases}2\alpha+\beta=1\\ \alpha+2\beta=-1\\ 3\alpha-\beta=m\\ 4\alpha+2\beta=n\end{cases}$$</li>
-    <li><b>Las dos primeras ecuaciones (sin $m,n$) fijan $\alpha,\beta$.</b>
-      <p>De la 1.ª, $\beta=1-2\alpha$. En la 2.ª:</p>
-      $$\alpha+2-4\alpha=-1\ \Longrightarrow\ \alpha=1,\quad\beta=-1.$$
-      <p>La solución es única: $\begin{vmatrix}2&1\\1&2\end{vmatrix}=3\neq0$.</p></li>
-    <li><b>Las otras dos deben cumplirse</b> con esos valores (si no, sistema incompatible):
-      $$m=3\cdot1-(-1)=4,\qquad n=4\cdot1+2\cdot(-1)=2.$$</li>
-    <li><b>Conclusión.</b> $w\in\langle S\rangle\iff m=4,\ n=2$. Entonces $w=(1,-1,4,2)=u_1-u_2$, que es justamente $u_3$.</li>
+    <li><p><b>Detectar un vector dependiente.</b> Llamo $u_1=(2,1,3,4)$, $u_2=(1,2,-1,2)$, $u_3=(1,-1,4,2)$. Restando los dos primeros:</p>
+$$u_1-u_2=(2-1,\ 1-2,\ 3-(-1),\ 4-2)=(1,-1,4,2)=u_3.$$
+<p>Por el Teor. 2.1 (supresión), $\langle S\rangle=\langle u_1,u_2\rangle$. Ahora hay solo dos incógnitas.</p></li>
+    <li><p><b>Plantear la pertenencia</b> $w=\alpha u_1+\beta u_2$ (Def. 2.4), con $w=(1,-1,m,n)$. El segundo miembro es $(2\alpha+\beta,\ \alpha+2\beta,\ 3\alpha-\beta,\ 4\alpha+2\beta)$:</p>
+$$\begin{cases}2\alpha+\beta=1\\ \alpha+2\beta=-1\\ 3\alpha-\beta=m\\ 4\alpha+2\beta=n\end{cases}$$</li>
+    <li><p><b>Las dos primeras ecuaciones (sin $m,n$) fijan $\alpha,\beta$.</b> De la 1.ª:</p>
+$$\beta=1-2\alpha.$$
+<p>Sustituyo en la 2.ª:</p>
+$$\alpha+2(1-2\alpha)=-1\ \Longrightarrow\ \alpha+2-4\alpha=-1\ \Longrightarrow\ -3\alpha=-3\ \Longrightarrow\ \alpha=1,$$
+$$\beta=1-2\cdot1=-1.$$
+<p>La solución es única, porque $\begin{vmatrix}2&1\\1&2\end{vmatrix}=4-1=3\neq0$.</p></li>
+    <li><p><b>Las otras dos deben cumplirse</b> con esos valores (si no, el sistema es incompatible):</p>
+$$m=3\alpha-\beta=3\cdot1-(-1)=4,\qquad n=4\alpha+2\beta=4\cdot1+2\cdot(-1)=2.$$</li>
+    <li><p><b>Conclusión.</b></p>
+$$\boxed{w\in\langle S\rangle\iff m=4,\ n=2}.$$
+<p>Entonces $w=(1,-1,4,2)=u_1-u_2$, que es justamente $u_3$.</p></li>
   </ol>
   <p><b>Solución alternativa (Gauss, sin ver la dependencia).</b> Matriz ampliada de $\alpha u_1+\beta u_2+\gamma u_3=w$ (vectores en columnas):
   $$\left(\begin{array}{ccc|c}2&1&1&1\\1&2&-1&-1\\3&-1&4&m\\4&2&2&n\end{array}\right)$$
@@ -989,21 +993,27 @@ Es frecuente llamar a $\langle S\rangle$ la <b>envoltura lineal</b> de $S$.</p>
     <dt>Por dónde empiezo</dt><dd>Escalono por filas, leo el rango, identifico los dependientes y planteo la pertenencia con los generadores libres.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Escalonar</b> la matriz con los vectores en filas (las operaciones de fila no cambian el rango, U p.22). Primero $F_2\to F_2-2F_1$ y $F_4\to F_4-F_1$:
-      $$\begin{pmatrix}1&1&0&2\\2&1&1&3\\0&1&-1&1\\1&0&1&1\end{pmatrix}\ \longrightarrow\ \begin{pmatrix}1&1&0&2\\0&-1&1&-1\\0&1&-1&1\\0&-1&1&-1\end{pmatrix}.$$
-      <p>Después $F_3\to F_3+F_2$ y $F_4\to F_4-F_2$:</p>
-      $$\longrightarrow\ \begin{pmatrix}1&1&0&2\\0&-1&1&-1\\0&0&0&0\\0&0&0&0\end{pmatrix}.$$
-      <p><b>Rango 2</b>. Con 4 vectores y rango 2, $S$ es ligado.</p></li>
-    <li><b>Relaciones explícitas.</b> Las filas anuladas indican que $u_3$ y $u_4$ dependen de $u_1,u_2$:
-      $$u_3=2u_1-u_2:\ (2-2,\ 2-1,\ 0-1,\ 4-3)=(0,1,-1,1)\ ✓$$
-      $$u_4=u_2-u_1:\ (1,0,1,1)\ ✓$$</li>
-    <li><b>Suprimir</b> $u_3$ y luego $u_4$ (Teor. 2.1; cada uno es combinación de $u_1,u_2$, que se quedan): $\langle S\rangle=\langle u_1,u_2\rangle$. $\{u_1,u_2\}$ es libre: $u_2=k\,u_1$ exigiría en la 3.ª componente $1=k\cdot0$, imposible, y $u_1\neq0$. <b>Respuesta (a):</b> rango 2 y sistema libre generador $\{u_1,u_2\}$.</li>
-    <li><b>(b)</b> Planteo $(1,2,-1,3)=\alpha u_1+\beta u_2$:
-      $$\alpha+2\beta=1,\qquad\alpha+\beta=2,\qquad\beta=-1,\qquad2\alpha+3\beta=3.$$
-      <p>De la 3.ª, $\beta=-1$. De la 2.ª, $\alpha=3$. Compruebo la 1.ª ($3-2=1$ ✓) y la 4.ª ($6-3=3$ ✓). <b>Sí:</b> $(1,2,-1,3)=3u_1-u_2$.</p></li>
-    <li>Para $(1,2,-1,4)$ las tres primeras ecuaciones dan lo mismo ($\alpha=3$, $\beta=-1$), pero la 4.ª exigiría
-      $$2\alpha+3\beta=4,$$
-      <p>y vale $3$. <b>No pertenece.</b></p></li>
+    <li><p><b>Escalonar</b> la matriz con los vectores en filas (las operaciones de fila no cambian el rango, U p.22). Primero anulo la 1.ª columna con $F_2\to F_2-2F_1$ y $F_4\to F_4-F_1$:</p>
+$$F_2-2F_1=(2-2,\ 1-2,\ 1-0,\ 3-4)=(0,-1,1,-1),\qquad F_4-F_1=(1-1,\ 0-1,\ 1-0,\ 1-2)=(0,-1,1,-1).$$
+$$\begin{pmatrix}1&1&0&2\\2&1&1&3\\0&1&-1&1\\1&0&1&1\end{pmatrix}\ \underset{F_4\to F_4-F_1}{\underset{F_2\to F_2-2F_1}{\sim}}\ \begin{pmatrix}1&1&0&2\\0&-1&1&-1\\0&1&-1&1\\0&-1&1&-1\end{pmatrix}.$$
+<p>Después anulo bajo el pivote $-1$ con $F_3\to F_3+F_2$ y $F_4\to F_4-F_2$ (ambas filas dan $(0,0,0,0)$):</p>
+$$\sim\ \begin{pmatrix}1&1&0&2\\0&-1&1&-1\\0&0&0&0\\0&0&0&0\end{pmatrix}.$$
+<p><b>Rango 2</b>. Con 4 vectores y rango 2, $S$ es ligado.</p></li>
+    <li><p><b>Relaciones explícitas.</b> Siguiendo las operaciones: la fila 3 final es $u_3+(u_2-2u_1)=\bar0$ y la fila 4 final es $(u_4-u_1)-(u_2-2u_1)=\bar0$. Luego</p>
+$$u_3=2u_1-u_2,\qquad u_4=u_2-u_1.$$
+<p>Comprobación componente a componente:</p>
+$$2u_1-u_2=(2-2,\ 2-1,\ 0-1,\ 4-3)=(0,1,-1,1)=u_3\ ✓$$
+$$u_2-u_1=(2-1,\ 1-1,\ 1-0,\ 3-2)=(1,0,1,1)=u_4\ ✓$$</li>
+    <li><p><b>Suprimir</b> $u_3$ y luego $u_4$ (Teor. 2.1; cada uno es combinación de $u_1,u_2$, que se quedan): $\langle S\rangle=\langle u_1,u_2\rangle$. $\{u_1,u_2\}$ es libre: $u_2=k\,u_1$ exigiría en la 3.ª componente $1=k\cdot0$, imposible, y $u_1\neq\bar0$.</p>
+<p><b>Respuesta (a):</b> rango 2 y sistema libre generador $\{u_1,u_2\}$.</p></li>
+    <li><p><b>(b)</b> Planteo $(1,2,-1,3)=\alpha u_1+\beta u_2=(\alpha+2\beta,\ \alpha+\beta,\ \beta,\ 2\alpha+3\beta)$:</p>
+$$\begin{cases}\alpha+2\beta=1\\ \alpha+\beta=2\\ \beta=-1\\ 2\alpha+3\beta=3\end{cases}$$
+<p>De la 3.ª, $\beta=-1$. De la 2.ª, $\alpha=2-\beta=3$. Compruebo las restantes:</p>
+$$\alpha+2\beta=3-2=1\ ✓,\qquad 2\alpha+3\beta=6-3=3\ ✓.$$
+<p><b>Sí pertenece:</b> $(1,2,-1,3)=3u_1-u_2$.</p></li>
+    <li><p>Para $(1,2,-1,4)$ las tres primeras ecuaciones son las mismas y dan otra vez $\alpha=3$, $\beta=-1$; pero la 4.ª exigiría</p>
+$$2\alpha+3\beta=4,\qquad\text{y vale}\quad 2\cdot3+3\cdot(-1)=3\neq4.$$
+<p>Sistema incompatible: <b>$(1,2,-1,4)$ no pertenece</b> a $\langle S\rangle$.</p></li>
   </ol>
   <div class="recipe"><b>Receta global del tema:</b> escalonar la matriz de coordenadas da a la vez el <b>rango</b>, <b>qué vectores sobran</b> (supresión) y, resolviendo $\sum\lambda_iu_i=w$, <b>si un vector pertenece</b> al subespacio generado.</div>
 </details>
@@ -1027,16 +1037,27 @@ Es frecuente llamar a $\langle S\rangle$ la <b>envoltura lineal</b> de $S$.</p>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>C) ¿Es libre $\{\bar u,\bar v\}$?</b> Por la caracterización de la independencia (U p.74), miro si $\lambda\bar u+\mu\bar v=0$ obliga a $\lambda=\mu=0$:
-$$\lambda(1,2,-1)+\mu(3,1,0)=(0,0,0)\iff\begin{cases}\lambda+3\mu=0\\ 2\lambda+\mu=0\\ -\lambda=0\end{cases}$$
-La 3.ª da $\lambda=0$; en la 1.ª, $3\mu=0$, o sea $\mu=0$. Solo la solución nula: <b>libre. C) es cierta.</b></li>
-    <li><b>A) ¿Generan $\mathbb R^3$?</b> Habría que probar que <b>todo</b> vector de $\mathbb R^3$ es combinación suya; para refutarlo basta un contraejemplo. Con $e_3=(0,0,1)$:
-$$\lambda(1,2,-1)+\mu(3,1,0)=(0,0,1)\iff\begin{cases}\lambda+3\mu=0\\ 2\lambda+\mu=0\\ -\lambda=1\end{cases}$$
-De la 3.ª, $\lambda=-1$. De la 1.ª, $\mu=\frac13$. En la 2.ª:
-$$2(-1)+\tfrac13=-\tfrac53\neq0.$$
-Incompatible, luego $(0,0,1)\notin\langle\bar u,\bar v\rangle$. <b>A) es falsa.</b></li>
-    <li><b>B) ¿Base?</b> Una base es un sistema libre <b>y</b> generador. Como falla «generador», <b>B) es falsa</b>.</li>
-    <li><b>Respuesta:</b> A) falsa, B) falsa, C) cierta.</li>
+    <li><p><b>C) ¿Es libre $\{\bar u,\bar v\}$?</b> Por la definición de sistema libre (U p.74), tengo que ver si la igualdad $\lambda\bar u+\mu\bar v=\bar0$ obliga a $\lambda=\mu=0$. Planteo la combinación nula:</p>
+$$\lambda(1,2,-1)+\mu(3,1,0)=(\lambda+3\mu,\ 2\lambda+\mu,\ -\lambda)=(0,0,0).$$
+<p>Igualando componente a componente:</p>
+$$\begin{cases}\lambda+3\mu=0\\ 2\lambda+\mu=0\\ -\lambda=0\end{cases}$$</li>
+    <li><p>Resuelvo empezando por la ecuación más sencilla. De la 3.ª:</p>
+$$-\lambda=0\ \Longrightarrow\ \lambda=0.$$
+<p>Sustituyendo en la 1.ª:</p>
+$$0+3\mu=0\ \Longrightarrow\ \mu=0.$$
+<p>La 2.ª se cumple: $2\cdot0+0=0$. La única solución es la nula, luego $\{\bar u,\bar v\}$ es <b>libre</b>: <b>C) es cierta.</b></p></li>
+    <li><p><b>A) ¿Generan $\mathbb R^3$?</b> Para que lo generen, <b>todo</b> vector de $\mathbb R^3$ debe ser combinación lineal de $\bar u,\bar v$ (Def. 2.4). Para refutarlo basta un vector que no lo sea. Pruebo con $e_3=(0,0,1)$:</p>
+$$\lambda(1,2,-1)+\mu(3,1,0)=(0,0,1)\iff\begin{cases}\lambda+3\mu=0\\ 2\lambda+\mu=0\\ -\lambda=1\end{cases}$$</li>
+    <li><p>De la 3.ª ecuación:</p>
+$$-\lambda=1\ \Longrightarrow\ \lambda=-1.$$
+<p>Sustituyendo en la 1.ª:</p>
+$$-1+3\mu=0\ \Longrightarrow\ \mu=\frac13.$$
+<p>Compruebo la 2.ª con esos valores:</p>
+$$2\lambda+\mu=2(-1)+\frac13=-\frac53\neq0.$$
+<p>La 2.ª no se cumple: el sistema es incompatible y $(0,0,1)\notin\langle\bar u,\bar v\rangle$. Por tanto $\{\bar u,\bar v\}$ no genera $\mathbb R^3$: <b>A) es falsa.</b></p></li>
+    <li><p><b>B) ¿Es base?</b> Una base es un sistema a la vez libre <b>y</b> generador. Es libre (apartado C), pero no generador (apartado A), luego <b>B) es falsa.</b></p></li>
+    <li><p><b>Respuesta:</b></p>
+$$\boxed{\text{A) falsa},\qquad\text{B) falsa},\qquad\text{C) cierta.}}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1064,15 +1085,20 @@ Incompatible, luego $(0,0,1)\notin\langle\bar u,\bar v\rangle$. <b>A) es falsa.<
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Qué se pide.</b> Un $S$ con $\langle S\rangle=U$ (Def. 2.4): es pasar de <b>ecuaciones cartesianas a paramétricas</b>, es decir, resolver el sistema homogéneo.</li>
-    <li><b>Rango.</b> La matriz de coeficientes es
-$$\begin{pmatrix}1&1&-1\\1&2&0\end{pmatrix},\qquad\begin{vmatrix}1&1\\1&2\end{vmatrix}=1\neq0.$$
-Tiene rango 2 y hay 3 incógnitas: compatible indeterminado con $3-2=1$ parámetro (Rouché, U p.30).</li>
-    <li><b>Despejar.</b> De la 2.ª, $x=-2y$. En la 1.ª:
-$$-2y+y-z=0\ \Longrightarrow\ z=-y.$$
-Con $y=\alpha$:
+    <li><p><b>Qué se pide.</b> Un sistema $S$ con $\langle S\rangle=U$ (Def. 2.4). $U$ viene dado por ecuaciones (cartesianas); hay que pasarlo a paramétricas, es decir, <b>resolver el sistema homogéneo</b>:</p>
+$$\begin{cases}x+y-z=0\\ x+2y=0\end{cases}$$</li>
+    <li><p><b>Rango de la matriz de coeficientes.</b> Calculo un menor de orden 2:</p>
+$$\begin{pmatrix}1&1&-1\\1&2&0\end{pmatrix},\qquad\begin{vmatrix}1&1\\1&2\end{vmatrix}=1\cdot2-1\cdot1=1\neq0.$$
+<p>Rango 2 con 3 incógnitas: por Rouché (U p.30) el sistema es compatible indeterminado con $3-2=1$ parámetro.</p></li>
+    <li><p><b>Despejar.</b> De la 2.ª ecuación:</p>
+$$x+2y=0\ \Longrightarrow\ x=-2y.$$
+<p>Sustituyo en la 1.ª:</p>
+$$-2y+y-z=0\ \Longrightarrow\ -y-z=0\ \Longrightarrow\ z=-y.$$</li>
+    <li><p><b>Paramétricas.</b> Tomo $y=\alpha$ como parámetro. Entonces $x=-2\alpha$, $z=-\alpha$:</p>
 $$(x,y,z)=(-2\alpha,\ \alpha,\ -\alpha)=\alpha(-2,1,-1),\qquad\alpha\in\mathbb R.$$</li>
-    <li><b>Conclusión.</b> Todo vector de $U$ es múltiplo de $(-2,1,-1)$, y este vector está en $U$. Luego <b>$S=\{(-2,1,-1)\}$ y $U=\langle(-2,1,-1)\rangle$</b>: $U$ es una recta (intersección de dos planos no paralelos).</li>
+    <li><p><b>Conclusión.</b> Todo vector de $U$ es múltiplo de $(-2,1,-1)$, y todo múltiplo suyo está en $U$ (sale con $\alpha$ arbitrario). Luego</p>
+$$\boxed{S=\{(-2,1,-1)\},\qquad U=\langle(-2,1,-1)\rangle},$$
+<p>una recta (intersección de dos planos no paralelos).</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1098,19 +1124,23 @@ $$(x,y,z)=(-2\alpha,\ \alpha,\ -\alpha)=\alpha(-2,1,-1),\qquad\alpha\in\mathbb R
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Traducir la definición</b> (Def. 2.3): existen $\alpha,\beta,\gamma$ con
+    <li><p><b>Traducir la definición</b> (Def. 2.3): $w$ es combinación lineal de $v_1,v_2,v_3$ si existen $\alpha,\beta,\gamma$ con</p>
 $$\alpha(3,0,1,5)+\beta(1,1,1,0)+\gamma(0,-4,0,t)=(1,-14,-1,11).$$</li>
-    <li><b>Igualar componente a componente:</b>
+    <li><p><b>Igualar componente a componente.</b> El primer miembro es $(3\alpha+\beta,\ \beta-4\gamma,\ \alpha+\beta,\ 5\alpha+t\gamma)$:</p>
 $$\begin{cases}3\alpha+\beta=1&(1)\\ \beta-4\gamma=-14&(2)\\ \alpha+\beta=-1&(3)\\ 5\alpha+t\gamma=11&(4)\end{cases}$$
-Las ecuaciones (1)-(3) no contienen $t$ y tienen 3 incógnitas: se resuelven primero; la (4) decide $t$.</li>
-    <li><b>(1) y (3).</b> Restando:
-$$2\alpha=2\ \Longrightarrow\ \alpha=1.$$
-De (3), $\beta=-2$. <b>(2):</b>
-$$-2-4\gamma=-14\ \Longrightarrow\ \gamma=3.$$
-Estos valores son los únicos que cumplen (1)-(3).</li>
-    <li><b>Imponer (4).</b>
-$$5\cdot1+3t=11\ \Longrightarrow\ t=2.$$
-<b>Respuesta:</b> $t=2$, con $w=v_1-2v_2+3v_3$.</li>
+<p>Las ecuaciones (1), (2) y (3) no contienen $t$: con ellas calculo $\alpha,\beta,\gamma$, y la (4) decidirá $t$.</p></li>
+    <li><p><b>De (1) y (3).</b> Resto (3) de (1) para eliminar $\beta$:</p>
+$$(3\alpha+\beta)-(\alpha+\beta)=1-(-1)\ \Longrightarrow\ 2\alpha=2\ \Longrightarrow\ \alpha=1.$$
+<p>Sustituyo en (3):</p>
+$$1+\beta=-1\ \Longrightarrow\ \beta=-2.$$</li>
+    <li><p><b>De (2).</b> Con $\beta=-2$:</p>
+$$-2-4\gamma=-14\ \Longrightarrow\ -4\gamma=-12\ \Longrightarrow\ \gamma=3.$$
+<p>Estos son los únicos valores que cumplen (1), (2) y (3).</p></li>
+    <li><p><b>Imponer (4).</b> Para que el sistema sea compatible, la terna $(1,-2,3)$ debe cumplir también (4):</p>
+$$5\cdot1+t\cdot3=11\ \Longrightarrow\ 3t=6\ \Longrightarrow\ t=2.$$</li>
+    <li><p><b>Respuesta:</b></p>
+$$\boxed{t=2},\qquad w=v_1-2v_2+3v_3.$$
+<p>Para $t\neq2$ el sistema es incompatible y $w$ no es combinación lineal.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1138,16 +1168,29 @@ $$(3,0,1,5)-2(1,1,1,0)+3(0,-4,0,2)=(3-2,\ -2-12,\ 1-2,\ 5+6)=(1,-14,-1,11)\ ✓$
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Plan.</b> Notación: $u_1=(0,3,0,-2)$, $u_2=(1,2,-1,-5)$, $u_3=(1,0,0,0)$, $w=(1,1,-2,k)$. Por el lema práctico, si $\{u_1,u_2,u_3\}$ es <b>libre</b>, $w\in\langle u_1,u_2,u_3\rangle\iff\{u_1,u_2,u_3,w\}$ es ligado $\iff\det=0$ (U p.27).</li>
-    <li><b>Hipótesis: $\{u_1,u_2,u_3\}$ libre.</b> Con las tres primeras componentes, desarrollando por la 3.ª fila (solo tiene un elemento no nulo, $-1$ en la posición $(3,2)$, signo $(-1)^{3+2}=-1$):
-$$\begin{vmatrix}0&1&1\\3&2&0\\0&-1&0\end{vmatrix}=(-1)(-1)\begin{vmatrix}0&1\\3&0\end{vmatrix}=0-3=-3\neq0.$$
-Rango 3 = nº de vectores: libre (Def. 2.7).</li>
-    <li><b>Determinante de los cuatro</b> (columnas $w,u_1,u_2,u_3$):
-$$D=\begin{vmatrix}1&0&1&1\\1&3&2&0\\-2&0&-1&0\\k&-2&-5&0\end{vmatrix}=-\begin{vmatrix}1&3&2\\-2&0&-1\\k&-2&-5\end{vmatrix},$$
-pues la 4.ª columna solo tiene un $1$ en la posición $(1,4)$, de signo $(-1)^{1+4}=-1$. El $3\times3$, por la 1.ª fila:
-$$1\cdot(0\cdot(-5)-(-1)(-2))-3\cdot((-2)(-5)-(-1)k)+2\cdot((-2)(-2)-0\cdot k)=-2-3(10+k)+8=-3k-24.$$
-Luego $D=3k+24$.</li>
-    <li><b>Imponer $D=0$:</b> <b>$k=-8$.</b></li>
+    <li><p><b>Notación y criterio.</b> Llamo</p>
+$$u_1=(0,3,0,-2),\quad u_2=(1,2,-1,-5),\quad u_3=(1,0,0,0),\quad w=(1,1,-2,k).$$
+<p>Si $\{u_1,u_2,u_3\}$ es <b>libre</b>, entonces $w\in\langle u_1,u_2,u_3\rangle\iff\{u_1,u_2,u_3,w\}$ es ligado $\iff$ el determinante $4\times4$ de los cuatro vectores es $0$ (U p.27). Primero compruebo la hipótesis.</p></li>
+    <li><p><b>$\{u_1,u_2,u_3\}$ es libre.</b> Tomo el menor formado por las tres primeras componentes (vectores en columnas). Desarrollo por la 3.ª fila, que solo tiene un elemento no nulo, el $-1$ de la posición $(3,2)$, con signo $(-1)^{3+2}=-1$:</p>
+$$\begin{vmatrix}0&1&1\\3&2&0\\0&-1&0\end{vmatrix}=(-1)\cdot(-1)^{3+2}\begin{vmatrix}0&1\\3&0\end{vmatrix}=(-1)(-1)(0\cdot0-1\cdot3)=-3\neq0.$$
+<p>Hay un menor de orden 3 no nulo: rango 3 = número de vectores, luego son libres (Def. 2.7).</p></li>
+    <li><p><b>Determinante de los cuatro vectores</b> (en columnas, en el orden $w,u_1,u_2,u_3$):</p>
+$$D=\begin{vmatrix}1&0&1&1\\1&3&2&0\\-2&0&-1&0\\k&-2&-5&0\end{vmatrix}.$$
+<p>Desarrollo por la 4.ª columna: su único elemento no nulo es el $1$ de la posición $(1,4)$, con signo $(-1)^{1+4}=-1$. Quito la fila 1 y la columna 4:</p>
+$$D=1\cdot(-1)^{1+4}\begin{vmatrix}1&3&2\\-2&0&-1\\k&-2&-5\end{vmatrix}=-\begin{vmatrix}1&3&2\\-2&0&-1\\k&-2&-5\end{vmatrix}.$$</li>
+    <li><p><b>El determinante $3\times3$</b>, desarrollando por la 1.ª fila (signos $+,-,+$):</p>
+$$\begin{vmatrix}1&3&2\\-2&0&-1\\k&-2&-5\end{vmatrix}=1\begin{vmatrix}0&-1\\-2&-5\end{vmatrix}-3\begin{vmatrix}-2&-1\\k&-5\end{vmatrix}+2\begin{vmatrix}-2&0\\k&-2\end{vmatrix}.$$
+<p>Cada menor:</p>
+$$\begin{vmatrix}0&-1\\-2&-5\end{vmatrix}=0\cdot(-5)-(-1)(-2)=-2,$$
+$$\begin{vmatrix}-2&-1\\k&-5\end{vmatrix}=(-2)(-5)-(-1)k=10+k,$$
+$$\begin{vmatrix}-2&0\\k&-2\end{vmatrix}=(-2)(-2)-0\cdot k=4.$$
+<p>Sumando:</p>
+$$1\cdot(-2)-3(10+k)+2\cdot4=-2-30-3k+8=-3k-24.$$
+<p>Por tanto</p>
+$$D=-(-3k-24)=3k+24.$$</li>
+    <li><p><b>Imponer $D=0$:</b></p>
+$$3k+24=0\ \Longrightarrow\ \boxed{k=-8}.$$
+<p>Para $k\neq-8$, $D\neq0$, los cuatro vectores son libres y $w$ no es combinación lineal de $u_1,u_2,u_3$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1176,14 +1219,26 @@ $$(1,1,-2,-8)=-u_1+2u_2-u_3.$$</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Reducir a pertenencia.</b> Dos matrices son iguales si coinciden sus 4 entradas, así que todo se reduce a sistemas de 4 ecuaciones. $\{B,C\}$ es libre: $C=cB$ daría en la entrada $(1,1)$ $0=c$ y $C$ sería nula, falso; $B=cC$ daría $1=c\cdot0$, imposible. Por el lema práctico, $\{A,B,C\}$ es ligado $\iff A=\alpha B+\beta C$ para ciertos $\alpha,\beta$.</li>
-    <li><b>Plantear el sistema</b> entrada a entrada:
+    <li><p><b>Reducir a pertenencia.</b> Primero veo que $\{B,C\}$ es libre. Dos vectores son ligados solo si uno es múltiplo del otro:</p>
+<ul><li>$C=cB$: la entrada $(1,1)$ da $0=c\cdot1$, o sea $c=0$, y entonces $C$ sería la matriz nula, falso.</li>
+<li>$B=cC$: la entrada $(1,1)$ da $1=c\cdot0$, imposible.</li></ul>
+<p>Como $\{B,C\}$ es libre, $\{A,B,C\}$ es ligado $\iff A$ es combinación lineal de $B$ y $C$ (lema práctico):</p>
+$$A=\alpha B+\beta C.$$</li>
+    <li><p><b>Calcular $\alpha B+\beta C$:</b></p>
+$$\alpha\begin{pmatrix}1&2\\-1&3\end{pmatrix}+\beta\begin{pmatrix}0&1\\2&-7\end{pmatrix}=\begin{pmatrix}\alpha&2\alpha+\beta\\-\alpha+2\beta&3\alpha-7\beta\end{pmatrix}.$$
+<p>Dos matrices son iguales si coinciden sus cuatro entradas. Igualando a $A$:</p>
 $$\begin{cases}x=\alpha&(1,1)\\ y=2\alpha+\beta&(1,2)\\ 5=-\alpha+2\beta&(2,1)\\ -18=3\alpha-7\beta&(2,2)\end{cases}$$</li>
-    <li><b>Las entradas sin $x,y$ fijan $\alpha,\beta$.</b> De $5=-\alpha+2\beta$: $\alpha=2\beta-5$. En la última:
-$$-18=3(2\beta-5)-7\beta=-\beta-15\ \Longrightarrow\ \beta=3,\quad\alpha=1.$$</li>
-    <li><b>Obtener $x,y$:</b>
-$$x=\alpha=1,\qquad y=2\cdot1+3=5.$$
-<b>Respuesta:</b> $x=1$, $y=5$ (y son los únicos valores).</li>
+    <li><p><b>Las entradas $(2,1)$ y $(2,2)$ no llevan $x,y$: fijan $\alpha,\beta$.</b> De la $(2,1)$:</p>
+$$5=-\alpha+2\beta\ \Longrightarrow\ \alpha=2\beta-5.$$
+<p>Sustituyo en la $(2,2)$:</p>
+$$-18=3(2\beta-5)-7\beta=6\beta-15-7\beta=-\beta-15\ \Longrightarrow\ \beta=3.$$
+<p>Y entonces</p>
+$$\alpha=2\cdot3-5=1.$$</li>
+    <li><p><b>Obtener $x,y$</b> de las dos primeras entradas:</p>
+$$x=\alpha=1,\qquad y=2\alpha+\beta=2\cdot1+3=5.$$</li>
+    <li><p><b>Respuesta:</b></p>
+$$\boxed{x=1,\quad y=5},\qquad A=B+3C.$$
+<p>Son los únicos valores: $\alpha,\beta$ quedan determinados de forma única por las entradas de la 2.ª fila.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1211,16 +1266,24 @@ Así $A-B-3C=0$ es una combinación nula no trivial: ligado.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Criterio.</b> Son 3 vectores: ligado $\iff$ rango $<3$ (Def. 2.7). Escalono la matriz con los vectores por filas (las operaciones de fila no cambian el rango, U p.22):
+    <li><p><b>Criterio.</b> Son 3 vectores: el sistema es ligado $\iff$ su rango es menor que 3 (Def. 2.7). Calculo el rango escalonando la matriz con los vectores por filas (las operaciones elementales de fila no cambian el rango, U p.22):</p>
 $$\begin{pmatrix}1&1&0&a\\3&-1&b&-1\\-3&5&a&-4\end{pmatrix}$$</li>
-    <li><b>Anular la 1.ª columna:</b> $F_2\to F_2-3F_1$ y $F_3\to F_3+3F_1$:
-$$\begin{pmatrix}1&1&0&a\\0&-4&b&-1-3a\\0&8&a&-4+3a\end{pmatrix}$$
-<b>Anular la 2.ª columna bajo el pivote $-4$:</b> $F_3\to F_3+2F_2$ (porque $8+2(-4)=0$):
-$$\begin{pmatrix}1&1&0&a\\0&-4&b&-1-3a\\0&0&a+2b&-6-3a\end{pmatrix}$$</li>
-    <li><b>Discutir.</b> Las dos primeras filas tienen pivotes $1$ y $-4$, independientes de los parámetros: el rango es al menos 2. Es exactamente 2 (ligado) $\iff$ la 3.ª fila es <b>nula</b>:
-$$a+2b=0\quad\text{y}\quad-6-3a=0\ \Longrightarrow\ a=-2,\quad b=1.$$
-En otro caso, rango 3 y libre.</li>
-    <li><b>Elegir opción.</b> A) cierta. B) falsa: con $a=-2$, $b=0$ la 3.ª fila es $(0,0,-2,0)\neq0$, libre. C) falsa (con $a=b=0$ rango 3). D) falsa porque A es cierta. <b>Respuesta: A</b> ($a=-2$ <b>y</b> $b=1$, y solo entonces).</li>
+    <li><p><b>Anular la 1.ª columna bajo el pivote $1$.</b> Hago $F_2\to F_2-3F_1$ y $F_3\to F_3+3F_1$:</p>
+$$F_2-3F_1=(3-3,\ -1-3,\ b-0,\ -1-3a)=(0,-4,b,-1-3a),$$
+$$F_3+3F_1=(-3+3,\ 5+3,\ a+0,\ -4+3a)=(0,8,a,-4+3a).$$
+$$\begin{pmatrix}1&1&0&a\\3&-1&b&-1\\-3&5&a&-4\end{pmatrix}\ \underset{F_3\to F_3+3F_1}{\underset{F_2\to F_2-3F_1}{\sim}}\ \begin{pmatrix}1&1&0&a\\0&-4&b&-1-3a\\0&8&a&-4+3a\end{pmatrix}.$$</li>
+    <li><p><b>Anular la 2.ª columna bajo el pivote $-4$.</b> Como $8+2\cdot(-4)=0$, hago $F_3\to F_3+2F_2$:</p>
+$$F_3+2F_2=(0,\ 8-8,\ a+2b,\ -4+3a-2-6a)=(0,0,a+2b,-6-3a).$$
+$$\sim\ \begin{pmatrix}1&1&0&a\\0&-4&b&-1-3a\\0&0&a+2b&-6-3a\end{pmatrix}.$$</li>
+    <li><p><b>Discutir el rango.</b> Las dos primeras filas tienen pivotes $1$ y $-4$, que no dependen de $a,b$: el rango es al menos 2. Es exactamente 2 (sistema ligado) $\iff$ la 3.ª fila es nula:</p>
+$$\begin{cases}a+2b=0\\ -6-3a=0\end{cases}\ \Longrightarrow\ a=-2,\qquad b=-\frac a2=1.$$
+<p>En cualquier otro caso la 3.ª fila tiene un elemento no nulo, el rango es 3 y el sistema es libre.</p></li>
+    <li><p><b>Elegir la opción.</b></p>
+<ul><li>A) cierta: con $a=-2$ <b>y</b> $b=1$ es ligado.</li>
+<li>B) falsa: con $a=-2$, $b=0$ la 3.ª fila es $(0,0,-2,0)\neq\bar0$ y el sistema es libre.</li>
+<li>C) falsa: con $a=b=0$ la 3.ª fila es $(0,0,0,-6)\neq\bar0$, rango 3.</li>
+<li>D) falsa, porque A es cierta.</li></ul>
+$$\boxed{\text{Respuesta: A}}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1247,14 +1310,16 @@ $$v_3=3v_1-2v_2.$$</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Qué objeto es.</b> «Dimensión 1» significa, a este nivel, generado por <b>un</b> vector no nulo:
-$$U=\langle u\rangle=\{\lambda u:\lambda\in\mathbb R\}\quad\text{(Def. 2.4)},\qquad u\neq\bar0.$$
-Es una <b>recta por el origen</b>.</li>
-    <li><b>Paramétricas.</b> Elijo $u=(1,-2)$: $(x_1,x_2)=\lambda(1,-2)$, es decir,
+    <li><p><b>Qué objeto es.</b> Un subespacio de dimensión 1 está generado por <b>un</b> vector no nulo $u$ (Def. 2.4):</p>
+$$U=\langle u\rangle=\{\lambda u:\ \lambda\in\mathbb R\},\qquad u\neq\bar0.$$
+<p>Geométricamente es una recta que pasa por el origen. Elijo $u=(1,-2)$, que es no nulo y por tanto libre.</p></li>
+    <li><p><b>Ecuaciones paramétricas.</b> $(x_1,x_2)=\lambda(1,-2)=(\lambda,-2\lambda)$, es decir,</p>
 $$U:\ \begin{cases}x_1=\lambda\\ x_2=-2\lambda\end{cases}\qquad\lambda\in\mathbb R.$$</li>
-    <li><b>Cartesianas.</b> Un generador libre en $\mathbb R^2$ deja $2-1=1$ ecuación. Por rango, $(x_1,x_2)\in U\iff$
-$$\begin{vmatrix}1&x_1\\-2&x_2\end{vmatrix}=x_2+2x_1=0.$$
-Luego <b>$U=\{(x_1,x_2):2x_1+x_2=0\}=\langle(1,-2)\rangle$</b>. Vale cualquier $ax_1+bx_2=0$ con $(a,b)\neq(0,0)$.</li>
+    <li><p><b>Ecuación cartesiana.</b> Hay $n-r=2-1=1$ ecuación. Como $\{(1,-2)\}$ es libre, $(x_1,x_2)\in U\iff\{(1,-2),(x_1,x_2)\}$ es ligado $\iff$ su determinante es nulo:</p>
+$$\begin{vmatrix}1&x_1\\-2&x_2\end{vmatrix}=1\cdot x_2-x_1\cdot(-2)=2x_1+x_2=0.$$</li>
+    <li><p><b>Respuesta:</b></p>
+$$\boxed{U=\langle(1,-2)\rangle:\quad\begin{cases}x_1=\lambda\\ x_2=-2\lambda\end{cases}\quad\Longleftrightarrow\quad 2x_1+x_2=0.}$$
+<p>Vale cualquier ecuación $ax_1+bx_2=0$ con $(a,b)\neq(0,0)$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1281,14 +1346,15 @@ Luego <b>$U=\{(x_1,x_2):2x_1+x_2=0\}=\langle(1,-2)\rangle$</b>. Vale cualquier $
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Elegir el subespacio.</b> El enunciado es libre: elijo
+    <li><p><b>Elegir el subespacio.</b> El enunciado deja libre la elección; tomo un plano de $\mathbb R^3$:</p>
 $$U=\langle(1,0,2),(0,1,-1)\rangle.$$
-Los dos generadores no son proporcionales: libres, rango 2.</li>
-    <li><b>Paramétricas.</b> $(x,y,z)=\alpha(1,0,2)+\beta(0,1,-1)$, es decir,
-$$x=\alpha,\quad y=\beta,\quad z=2\alpha-\beta,\qquad\alpha,\beta\in\mathbb R.$$</li>
-    <li><b>Cartesianas.</b> Número de ecuaciones: $n-r=3-2=1$. Eliminando los parámetros ($\alpha=x$, $\beta=y$), la tercera da $z=2x-y$, es decir,
-$$2x-y-z=0.$$
-<b>Respuesta:</b> $U:\ 2x-y-z=0$.</li>
+<p>Los dos generadores no son proporcionales (el primero tiene $0$ en la 2.ª componente y el segundo no; el segundo tiene $0$ en la 1.ª y el primero no), así que son libres y el rango es 2.</p></li>
+    <li><p><b>Ecuaciones paramétricas.</b> Un vector de $U$ es $(x,y,z)=\alpha(1,0,2)+\beta(0,1,-1)=(\alpha,\ \beta,\ 2\alpha-\beta)$:</p>
+$$U:\ \begin{cases}x=\alpha\\ y=\beta\\ z=2\alpha-\beta\end{cases}\qquad\alpha,\beta\in\mathbb R.$$</li>
+    <li><p><b>Ecuaciones cartesianas.</b> Habrá $n-r=3-2=1$ ecuación. Elimino los parámetros: de las dos primeras, $\alpha=x$ y $\beta=y$; sustituyo en la tercera:</p>
+$$z=2x-y\ \Longrightarrow\ 2x-y-z=0.$$</li>
+    <li><p><b>Respuesta:</b></p>
+$$\boxed{U:\ \begin{cases}x=\alpha\\ y=\beta\\ z=2\alpha-\beta\end{cases}\quad\Longleftrightarrow\quad 2x-y-z=0.}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1318,18 +1384,35 @@ $$(1,0,2):\ 2-0-2=0\ ✓,\qquad(0,1,-1):\ 0-1+1=0\ ✓$$</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Notación.</b> $w_1=(1,3,1)$, $w_2=(3,8,2)$, $w_3=(2,9,5)$; como $B$ es la canónica, las coordenadas son las propias componentes.</li>
-    <li><b>(i) Libertad.</b> Un sistema de $p$ vectores es libre $\iff$ su rango es $p$ (Def. 2.7); aquí $p=3$. Escalono con los vectores por filas:
-$$\begin{pmatrix}1&3&1\\3&8&2\\2&9&5\end{pmatrix}\xrightarrow[F_3\to F_3-2F_1]{F_2\to F_2-3F_1}\begin{pmatrix}1&3&1\\0&-1&-1\\0&3&3\end{pmatrix}\xrightarrow{F_3\to F_3+3F_2}\begin{pmatrix}1&3&1\\0&-1&-1\\0&0&0\end{pmatrix}.$$
-Dos filas no nulas: rango $2<3$, luego $E$ es <b>ligado</b>. Busco $w_3=\lambda w_1+\mu w_2$:
-$$\lambda+3\mu=2,\qquad3\lambda+8\mu=9.$$
-Restando 3 veces la 1.ª a la 2.ª, $-\mu=3$, así $\mu=-3$ y $\lambda=11$. Tercera componente: $11\cdot1-3\cdot2=5$ ✓. Así:
-$$w_3=11w_1-3w_2\iff11w_1-3w_2-w_3=\bar0.$$</li>
-    <li><b>(ii) Paramétricas.</b> Por el Teorema 2.1 (U p.79), como $w_3$ es c.l. de $w_1,w_2$: $U=\langle w_1,w_2\rangle$, y $\{w_1,w_2\}$ es libre (no proporcionales, $3/1\neq8/3$). Entonces $(x_1,x_2,x_3)=\alpha(1,3,1)+\beta(3,8,2)$:
-$$x_1=\alpha+3\beta,\quad x_2=3\alpha+8\beta,\quad x_3=\alpha+2\beta,\qquad\alpha,\beta\in\mathbb R.$$</li>
-    <li><b>(iii) Implícitas.</b> Número de ecuaciones: $n-r=3-2=1$. Como $\{w_1,w_2\}$ es libre, $x\in U\iff\{w_1,w_2,x\}$ es ligado $\iff$
-$$\begin{vmatrix}x_1&1&3\\x_2&3&8\\x_3&1&2\end{vmatrix}=x_1(6-8)-x_2(2-3)+x_3(8-9)=-2x_1+x_2-x_3=0.$$
-<b>Respuesta:</b> (i) ligado, $w_3=11w_1-3w_2$; (ii) las paramétricas de arriba; (iii) <b>$2x_1-x_2+x_3=0$</b> ($U$ es un plano).</li>
+    <li><p><b>Notación.</b> $w_1=(1,3,1)$, $w_2=(3,8,2)$, $w_3=(2,9,5)$. Como $B$ es la base canónica, las coordenadas de cada vector son sus propias componentes.</p></li>
+    <li><p><b>(i) ¿Es libre $E$?</b> Un sistema de $p$ vectores es libre $\iff$ su rango es $p$ (Def. 2.7); aquí $p=3$. Escalono con los vectores por filas. Primero anulo la 1.ª columna:</p>
+$$F_2-3F_1=(3-3,\ 8-9,\ 2-3)=(0,-1,-1),\qquad F_3-2F_1=(2-2,\ 9-6,\ 5-2)=(0,3,3).$$
+$$\begin{pmatrix}1&3&1\\3&8&2\\2&9&5\end{pmatrix}\ \underset{F_3\to F_3-2F_1}{\underset{F_2\to F_2-3F_1}{\sim}}\ \begin{pmatrix}1&3&1\\0&-1&-1\\0&3&3\end{pmatrix}.$$
+<p>Después anulo bajo el pivote $-1$ con $F_3\to F_3+3F_2$: $(0,\ 3-3,\ 3-3)=(0,0,0)$:</p>
+$$\sim\ \begin{pmatrix}1&3&1\\0&-1&-1\\0&0&0\end{pmatrix}.$$
+<p>Quedan dos filas no nulas: rango $2<3$, luego <b>$E$ es ligado</b>.</p></li>
+    <li><p><b>Relación de dependencia.</b> Busco $w_3=\lambda w_1+\mu w_2$:</p>
+$$\begin{cases}\lambda+3\mu=2\\ 3\lambda+8\mu=9\\ \lambda+2\mu=5\end{cases}$$
+<p>Resto a la 2.ª ecuación el triple de la 1.ª:</p>
+$$(3\lambda+8\mu)-3(\lambda+3\mu)=9-6\ \Longrightarrow\ -\mu=3\ \Longrightarrow\ \mu=-3.$$
+<p>En la 1.ª:</p>
+$$\lambda=2-3\mu=2+9=11.$$
+<p>Compruebo la 3.ª: $11+2(-3)=5$ ✓. Por tanto</p>
+$$w_3=11w_1-3w_2\iff 11w_1-3w_2-w_3=\bar0.$$</li>
+    <li><p><b>(ii) Ecuaciones paramétricas.</b> Como $w_3$ es combinación lineal de $w_1,w_2$, por el Teorema 2.1 (U p.79) se puede suprimir: $U=\langle w_1,w_2\rangle$. Además $\{w_1,w_2\}$ es libre (no son proporcionales: $\tfrac31\neq\tfrac83$). Un vector de $U$ es</p>
+$$(x_1,x_2,x_3)=\alpha(1,3,1)+\beta(3,8,2)=(\alpha+3\beta,\ 3\alpha+8\beta,\ \alpha+2\beta):$$
+$$U:\ \begin{cases}x_1=\alpha+3\beta\\ x_2=3\alpha+8\beta\\ x_3=\alpha+2\beta\end{cases}\qquad\alpha,\beta\in\mathbb R.$$</li>
+    <li><p><b>(iii) Ecuaciones implícitas.</b> Habrá $n-r=3-2=1$ ecuación. Como $\{w_1,w_2\}$ es libre, $x\in U\iff\{w_1,w_2,x\}$ es ligado $\iff$ el determinante es nulo. Desarrollo por la 1.ª columna (signos $+,-,+$):</p>
+$$\begin{vmatrix}x_1&1&3\\x_2&3&8\\x_3&1&2\end{vmatrix}=x_1\begin{vmatrix}3&8\\1&2\end{vmatrix}-x_2\begin{vmatrix}1&3\\1&2\end{vmatrix}+x_3\begin{vmatrix}1&3\\3&8\end{vmatrix}.$$
+<p>Cada menor:</p>
+$$\begin{vmatrix}3&8\\1&2\end{vmatrix}=6-8=-2,\qquad\begin{vmatrix}1&3\\1&2\end{vmatrix}=2-3=-1,\qquad\begin{vmatrix}1&3\\3&8\end{vmatrix}=8-9=-1.$$
+<p>Luego el determinante vale</p>
+$$-2x_1-(-1)x_2+(-1)x_3=-2x_1+x_2-x_3,$$
+<p>e igualando a $0$ y cambiando el signo: $2x_1-x_2+x_3=0$.</p></li>
+    <li><p><b>Respuesta:</b></p>
+<ul><li>(i) $E$ es ligado: $w_3=11w_1-3w_2$.</li>
+<li>(ii) $x_1=\alpha+3\beta,\ x_2=3\alpha+8\beta,\ x_3=\alpha+2\beta$.</li>
+<li>(iii) $\boxed{U:\ 2x_1-x_2+x_3=0}$ (un plano).</li></ul></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">

@@ -38,14 +38,17 @@
           Calculo $AX_0-B$ y sumo cuadrados.
   - pasos:
     - |-
-      <b>Qué se pide.</b> Por la Definición 5.14 (U p.227), el error cuadrático es la norma de $AX_0-B$: mide «cuánto falla» $X_0$ como solución.
+      <p><b>Qué se pide.</b> Por la Definición 5.14 (U p.227), el error cuadrático cometido al tomar $X_0$ es la norma del residuo $\|AX_0-B\|$. No hay que minimizar nada: solo evaluar en $X_0=(1,-1)^t$.</p>
     - |-
-      <p><b>Calcular $AX_0$:</b></p>
-            $$AX_0=\begin{pmatrix}2\cdot1+1\cdot(-1)\\1\cdot1+(-2)(-1)\\3\cdot1+1\cdot(-1)\end{pmatrix}=\begin{pmatrix}1\\3\\2\end{pmatrix}.$$
+      <p><b>Producto $AX_0$</b> (cada fila de $A$ por el vector $X_0$):</p>
+      $$AX_0=\begin{pmatrix}2&1\\1&-2\\3&1\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}2\cdot1+1\cdot(-1)\\1\cdot1+(-2)(-1)\\3\cdot1+1\cdot(-1)\end{pmatrix}=\begin{pmatrix}1\\3\\2\end{pmatrix}.$$
     - |-
-      <b>Restar $B$:</b> $AX_0-B=(1-3,\ 3+1,\ 2-2)=(-2,4,0)$.
+      <p><b>Residuo</b> (restar $B$ componente a componente):</p>
+      $$AX_0-B=\begin{pmatrix}1-3\\3-(-1)\\2-2\end{pmatrix}=\begin{pmatrix}-2\\4\\0\end{pmatrix}.$$
     - |-
-      <b>Norma:</b> $\sqrt{4+16+0}=\sqrt{20}=2\sqrt5\approx4{,}4721$.
+      <p><b>Norma</b> (raíz de la suma de cuadrados):</p>
+      $$\|AX_0-B\|=\sqrt{(-2)^2+4^2+0^2}=\sqrt{4+16+0}=\sqrt{20}=2\sqrt5\approx4{,}472.$$
+      <p>Error cuadrático $=\boxed{2\sqrt5}$.</p>
   - resultado: |-
       error $=2\sqrt5\approx4{,}472$.
   - receta: |-
@@ -257,22 +260,31 @@
           Formo $A^tA$ y $A^tB$, resuelvo y calculo el residuo.
   - pasos:
     - |-
-      <p><b>¿Incompatible?</b> Ampliada</p>
-            $$\left(\begin{array}{cc|c}2&1&3\\1&-2&-1\\3&1&2\end{array}\right):$$
-            <p>$\det=2(-4+1)-1(2+3)+3(1+6)=-6-5+21=10\neq0$. El rango de la ampliada es $3$ y el de $A$, a lo sumo $2$: incompatible. Por eso tiene sentido buscar una solución aproximada.</p>
+      <p><b>¿Es incompatible?</b> Si la ampliada $3\times3$ tiene determinante no nulo, su rango es $3$, mientras que $\operatorname{rang}A\le2$ ($A$ solo tiene dos columnas). Desarrollo por la primera fila:</p>
+      $$\begin{vmatrix}2&1&3\\1&-2&-1\\3&1&2\end{vmatrix}=2\begin{vmatrix}-2&-1\\1&2\end{vmatrix}-1\begin{vmatrix}1&-1\\3&2\end{vmatrix}+3\begin{vmatrix}1&-2\\3&1\end{vmatrix}$$
+      $$=2(-4+1)-(2+3)+3(1+6)=-6-5+21=10\neq0.$$
+      <p>$\operatorname{rang}(A\mid B)=3>\operatorname{rang}A$: el sistema es incompatible (Rouché-Frobenius) y tiene sentido buscar la solución por mínimos cuadrados.</p>
     - |-
-      <b>¿Única?</b> Las columnas $(2,1,3)$ y $(1,-2,1)$ no son proporcionales ⇒ independientes ⇒ $A^tA$ regular y solución por mínimos cuadrados <b>única</b> (U p.229).
+      <p><b>¿Será única?</b> Las columnas $C_1=(2,1,3)$ y $C_2=(1,-2,1)$ no son proporcionales, luego son linealmente independientes: $A^tA$ es regular y la solución por mínimos cuadrados es <b>única</b> (U p.229).</p>
     - |-
-      <p><b>Ecuaciones normales</b> (productos escalares de columnas):</p>
-            $$A^tA=\begin{pmatrix}4+1+9&2-2+3\\3&1+4+1\end{pmatrix}=\begin{pmatrix}14&3\\3&6\end{pmatrix},$$
-            $$A^tB=\begin{pmatrix}6-1+6\\3+2+2\end{pmatrix}=\begin{pmatrix}11\\7\end{pmatrix}.$$
+      <p><b>Ecuaciones normales</b> $A^tAX=A^tB$. Cada entrada de $A^tA$ es el producto escalar de dos columnas, y cada entrada de $A^tB$, el de una columna por $B$:</p>
+      $$A^tA=\begin{pmatrix}C_1\cdot C_1&C_1\cdot C_2\\C_2\cdot C_1&C_2\cdot C_2\end{pmatrix}=\begin{pmatrix}4+1+9&2-2+3\\2-2+3&1+4+1\end{pmatrix}=\begin{pmatrix}14&3\\3&6\end{pmatrix},$$
+      $$A^tB=\begin{pmatrix}C_1\cdot B\\C_2\cdot B\end{pmatrix}=\begin{pmatrix}2\cdot3+1\cdot(-1)+3\cdot2\\1\cdot3+(-2)(-1)+1\cdot2\end{pmatrix}=\begin{pmatrix}11\\7\end{pmatrix}.$$
+      <p>Sistema a resolver:</p>
+      $$\begin{cases}14x_1+3x_2=11\\3x_1+6x_2=7\end{cases}$$
     - |-
-      <b>Resolver</b> $14x_1+3x_2=11,\ 3x_1+6x_2=7$. $\det=84-9=75$. Cramer: $x_1=\frac{66-21}{75}=\frac35$, $x_2=\frac{98-33}{75}=\frac{13}{15}$.
+      <p><b>Resolver por Cramer</b> (determinante del sistema y determinantes con la columna de términos independientes):</p>
+      $$\det A^tA=\begin{vmatrix}14&3\\3&6\end{vmatrix}=84-9=75,$$
+      $$x_1=\frac{\begin{vmatrix}11&3\\7&6\end{vmatrix}}{75}=\frac{66-21}{75}=\frac{45}{75}=\frac35,\qquad x_2=\frac{\begin{vmatrix}14&11\\3&7\end{vmatrix}}{75}=\frac{98-33}{75}=\frac{65}{75}=\frac{13}{15}.$$
+      <p>Solución por mínimos cuadrados: $X_0=\left(\frac35,\frac{13}{15}\right)^t$.</p>
     - |-
-      <b>Error.</b> $AX_0=\left(\frac{31}{15},-\frac{17}{15},\frac83\right)$, $AX_0-B=\left(-\frac{14}{15},-\frac2{15},\frac23\right)$,
-          $$\|AX_0-B\|=\sqrt{\tfrac{196+4+100}{225}}=\sqrt{\tfrac43}=\tfrac2{\sqrt3}=\tfrac{2\sqrt3}3\approx1{,}1547.$$
+      <p><b>Error cuadrático</b> (Def. 5.14): primero $AX_0$, pasando todo a quinceavos ($\frac35=\frac9{15}$):</p>
+      $$AX_0=\begin{pmatrix}2\cdot\frac9{15}+\frac{13}{15}\\\frac9{15}-2\cdot\frac{13}{15}\\3\cdot\frac9{15}+\frac{13}{15}\end{pmatrix}=\begin{pmatrix}\frac{31}{15}\\-\frac{17}{15}\\\frac{40}{15}\end{pmatrix},\qquad AX_0-B=\begin{pmatrix}\frac{31-45}{15}\\\frac{-17+15}{15}\\\frac{40-30}{15}\end{pmatrix}=\begin{pmatrix}-\frac{14}{15}\\-\frac2{15}\\\frac{10}{15}\end{pmatrix}.$$
+      $$\|AX_0-B\|=\sqrt{\frac{196+4+100}{225}}=\sqrt{\frac{300}{225}}=\sqrt{\frac43}=\frac2{\sqrt3}=\frac{2\sqrt3}3\approx1{,}155.$$
     - |-
-      <b>Comprobación</b> (caracterización 2 de U p.229): el residuo $B-AX_0=\left(\frac{14}{15},\frac2{15},-\frac23\right)$ es ortogonal a las columnas: $\frac{28+2-30}{15}=0$ y $\frac{14-4-10}{15}=0$ ✓. Y $1{,}1547<4{,}472$ (error de E 5.35), como debe ser: $X_0=(1,-1)$ era peor.
+      <p><b>Comprobación</b> (U p.229: el residuo debe ser ortogonal a las columnas). Con $B-AX_0=\frac1{15}(14,2,-10)$:</p>
+      $$C_1\cdot(B-AX_0)=\frac{28+2-30}{15}=0,\qquad C_2\cdot(B-AX_0)=\frac{14-4-10}{15}=0\ ✓.$$
+      <p>Además $1{,}155<4{,}472$ (error de E 5.35): el $X_0=(1,-1)$ de aquel ejercicio era peor. <b>Resultado:</b> $\boxed{X_0=\left(\tfrac35,\tfrac{13}{15}\right)^t,\ \text{error}=\tfrac{2\sqrt3}3}$.</p>
   - resultado: |-
       $X_0=\left(\frac35,\frac{13}{15}\right)^t$, error $\frac2{\sqrt3}$.
   - receta: |-
@@ -321,23 +333,33 @@
           Calculo $Q^tB$ y sustituyo hacia atrás.
   - pasos:
     - |-
-      <b>Incompatible.</b> $\det(A\mid B)=-1\neq0$ (como matriz $4\times4$ la ampliada): rango $4$ frente a $\operatorname{rang}A=3$ ⇒ incompatible. Se busca la solución por mínimos cuadrados.
+      <p><b>Incompatible.</b> Escalono la ampliada $(A\mid B)$, que es $4\times4$:</p>
+      $$\left(\begin{array}{ccc|c}1&0&1&0\\0&1&2&1\\-1&2&1&1\\0&1&1&1\end{array}\right)\xrightarrow{F_3+F_1}\left(\begin{array}{ccc|c}1&0&1&0\\0&1&2&1\\0&2&2&1\\0&1&1&1\end{array}\right)\xrightarrow[F_4-F_2]{F_3-2F_2}\left(\begin{array}{ccc|c}1&0&1&0\\0&1&2&1\\0&0&-2&-1\\0&0&-1&0\end{array}\right)\xrightarrow{F_4-\frac12F_3}\left(\begin{array}{ccc|c}1&0&1&0\\0&1&2&1\\0&0&-2&-1\\0&0&0&\frac12\end{array}\right).$$
+      <p>La última fila es $(0\ 0\ 0\mid\frac12)$: $\operatorname{rang}A=3<4=\operatorname{rang}(A\mid B)$, incompatible (de paso, $\det(A\mid B)=1\cdot1\cdot(-2)\cdot\frac12=-1$). Se busca la solución por mínimos cuadrados, que es única porque las tres columnas son independientes ($\operatorname{rang}A=3$).</p>
     - |-
-      <b>Por qué vale $RX=Q^tB$</b> (sección 4): $A^tA=R^tR$ y $A^tB=R^tQ^tB$; se cancela $R^t$ (regular). La solución es única (columnas independientes).
+      <p><b>La factorización de E 5.23</b> (tema 5.2):</p>
+      $$Q=\begin{pmatrix}\frac1{\sqrt2}&\frac12&-\frac1{2\sqrt3}\\0&\frac12&\frac{\sqrt3}2\\-\frac1{\sqrt2}&\frac12&-\frac1{2\sqrt3}\\0&\frac12&-\frac1{2\sqrt3}\end{pmatrix},\qquad R=\begin{pmatrix}\sqrt2&-\sqrt2&0\\0&2&\frac52\\0&0&\frac{\sqrt3}2\end{pmatrix}.$$
     - |-
-      <p><b>Calcular $Q^tB$</b> (cada columna de $Q$ por $B=(0,1,1,1)$): $q_1\cdot B=-\frac1{\sqrt2}$; $q_2\cdot B=\frac12+\frac12+\frac12=\frac32$;</p>
-            $$q_3\cdot B=\frac{\sqrt3}2-\frac1{2\sqrt3}-\frac1{2\sqrt3}=\frac{\sqrt3}2-\frac1{\sqrt3}=\frac1{2\sqrt3}=\frac{\sqrt3}6.$$
+      <p><b>Por qué basta resolver $RX=Q^tB$</b> (sección 4). Como $A=QR$ y $Q^tQ=I$:</p>
+      $$A^tA=R^tQ^tQR=R^tR,\qquad A^tB=R^tQ^tB.$$
+      <p>Las normales quedan $R^tRX=R^tQ^tB$, y como $R^t$ es regular (diagonal sin ceros) se cancela: $RX=Q^tB$.</p>
     - |-
-      <b>Sistema triangular</b> $RX=Q^tB$:
-          $$\begin{cases}\sqrt2\,x-\sqrt2\,y=-\frac1{\sqrt2}\\[2pt]2y+\frac52z=\frac32\\[2pt]\frac{\sqrt3}2z=\frac{\sqrt3}6\end{cases}$$
+      <p><b>Calcular $Q^tB$:</b> cada columna $q_i$ de $Q$ por $B=(0,1,1,1)^t$:</p>
+      $$q_1\cdot B=\frac1{\sqrt2}\cdot0+0\cdot1-\frac1{\sqrt2}\cdot1+0\cdot1=-\frac1{\sqrt2},\qquad q_2\cdot B=0+\frac12+\frac12+\frac12=\frac32,$$
+      $$q_3\cdot B=0+\frac{\sqrt3}2-\frac1{2\sqrt3}-\frac1{2\sqrt3}=\frac{\sqrt3}2-\frac1{\sqrt3}=\frac{3-2}{2\sqrt3}=\frac1{2\sqrt3}=\frac{\sqrt3}6.$$
     - |-
-      <p><b>Sustitución regresiva</b> (de abajo arriba): $z=\frac{\sqrt3/6}{\sqrt3/2}=\frac13$.</p>
-            $$2y=\frac32-\frac52\cdot\frac13=\frac32-\frac56=\frac23\Rightarrow y=\frac13.$$
-            $$\sqrt2(x-y)=-\frac1{\sqrt2}\Rightarrow x-y=-\frac12\Rightarrow x=\frac13-\frac12=-\frac16.$$
+      <p><b>Sistema triangular</b> $RX=Q^tB$ con $X=(x,y,z)^t$:</p>
+      $$\begin{cases}\sqrt2\,x-\sqrt2\,y=-\frac1{\sqrt2}\\[2pt]2y+\frac52z=\frac32\\[2pt]\frac{\sqrt3}2z=\frac{\sqrt3}6\end{cases}$$
     - |-
-      <p><b>Comprobación con las normales:</b></p>
-            $$A^tA=\begin{pmatrix}2&-2&0\\-2&6&5\\0&5&7\end{pmatrix},$$
-            <p>$A^tB=(-1,4,4)^t$; con $\left(-\frac16,\frac13,\frac13\right)$: $-\frac13-\frac23=-1$ ✓, $\frac13+2+\frac53=4$ ✓, $\frac53+\frac73=4$ ✓. Residuo $B-AX=\left(-\frac16,0,-\frac16,\frac13\right)$, error $\frac1{\sqrt6}\approx0{,}408$.</p>
+      <p><b>Sustitución regresiva</b> (de abajo arriba):</p>
+      $$z=\frac{\sqrt3/6}{\sqrt3/2}=\frac26=\frac13,$$
+      $$2y=\frac32-\frac52\cdot\frac13=\frac96-\frac56=\frac46=\frac23\ \Rightarrow\ y=\frac13,$$
+      $$\sqrt2(x-y)=-\frac1{\sqrt2}\ \Rightarrow\ x-y=-\frac12\ \Rightarrow\ x=\frac13-\frac12=-\frac16.$$
+      <p><b>Solución:</b> $\boxed{(x,y,z)=\left(-\tfrac16,\tfrac13,\tfrac13\right)}$.</p>
+    - |-
+      <p><b>Comprobación con las normales</b> (productos escalares de columnas):</p>
+      $$A^tA=\begin{pmatrix}2&-2&0\\-2&6&5\\0&5&7\end{pmatrix},\qquad A^tB=\begin{pmatrix}-1\\4\\4\end{pmatrix}.$$
+      <p>Con $\left(-\frac16,\frac13,\frac13\right)$: $-\frac26-\frac23=-1$ ✓, $\frac26+2+\frac53=4$ ✓, $\frac53+\frac73=4$ ✓. Residuo $B-AX=\left(-\frac16,0,-\frac16,\frac13\right)$, error $\sqrt{\frac{1+0+1+4}{36}}=\frac1{\sqrt6}\approx0{,}408$.</p>
   - resultado: |-
       $x=-\frac16,\ y=\frac13,\ z=\frac13$.
   - receta: |-
@@ -384,26 +406,37 @@
           Ecuaciones normales, solución general con parámetro.
   - pasos:
     - |-
-      <b>Incompatible:</b> las dos primeras ecuaciones piden que el mismo número $x_1+x_2+x_3+x_4$ valga $4$ y $-1$. (Rangos: $\operatorname{rang}A=2$, $\operatorname{rang}(A\mid B)=3$.)
+      <p><b>Matrices del sistema:</b></p>
+      $$A=\begin{pmatrix}1&1&1&1\\1&1&1&1\\0&1&0&1\\1&0&1&0\end{pmatrix},\qquad B=\begin{pmatrix}4\\-1\\2\\1\end{pmatrix}.$$
     - |-
-      <p><b>Matrices.</b></p>
-            $$A=\begin{pmatrix}1&1&1&1\\1&1&1&1\\0&1&0&1\\1&0&1&0\end{pmatrix},$$
-            <p>$B=(4,-1,2,1)^t$. Columnas: $C_1=C_3=(1,1,0,1)$, $C_2=C_4=(1,1,1,0)$: <b>dependientes</b> (rango $2$) ⇒ la solución por mínimos cuadrados <b>no es única</b>.</p>
+      <p><b>Incompatible.</b> Escalono la ampliada:</p>
+      $$\left(\begin{array}{cccc|c}1&1&1&1&4\\1&1&1&1&-1\\0&1&0&1&2\\1&0&1&0&1\end{array}\right)\xrightarrow[F_4-F_1]{F_2-F_1}\left(\begin{array}{cccc|c}1&1&1&1&4\\0&0&0&0&-5\\0&1&0&1&2\\0&-1&0&-1&-3\end{array}\right)\xrightarrow{F_4+F_3}\left(\begin{array}{cccc|c}1&1&1&1&4\\0&0&0&0&-5\\0&1&0&1&2\\0&0&0&0&-1\end{array}\right).$$
+      <p>La fila $(0\ 0\ 0\ 0\mid-5)$ es imposible: $\operatorname{rang}A=2$ (filas no nulas a la izquierda: la 1.ª y la 3.ª) y $\operatorname{rang}(A\mid B)=3$. Incompatible.</p>
     - |-
-      <b>Ecuaciones normales</b> (productos escalares de columnas): $C_1\cdot C_1=3$, $C_1\cdot C_2=2$, $C_2\cdot C_2=3$; $C_1\cdot B=4-1+0+1=4$, $C_2\cdot B=4-1+2+0=5$:
-          $$A^tA=\begin{pmatrix}3&2&3&2\\2&3&2&3\\3&2&3&2\\2&3&2&3\end{pmatrix},\ A^tB=\begin{pmatrix}4\\5\\4\\5\end{pmatrix}\ \Longrightarrow\ \begin{cases}3x_1+2x_2+3x_3+2x_4=4\\2x_1+3x_2+2x_3+3x_4=5\end{cases}$$
-          (las ecuaciones 3.ª y 4.ª repiten la 1.ª y la 2.ª). Hasta aquí E es correcto.
+      <p><b>¿Única?</b> Las columnas son $C_1=C_3=(1,1,0,1)$ y $C_2=C_4=(1,1,1,0)$: <b>dependientes</b> ($\operatorname{rang}A=2<4$). Por U p.229 la solución por mínimos cuadrados <b>no es única</b>: habrá infinitas.</p>
     - |-
-      <b>Resolver (truco: agrupar).</b> Las incógnitas solo aparecen como $u=x_1+x_3$ y $v=x_2+x_4$: $3u+2v=4,\ 2u+3v=5$. Restando, $u-v=-1$; sumando, $5u+5v=9$. Luego $u=\frac25$, $v=\frac75$.
+      <p><b>Ecuaciones normales</b> (productos escalares de columnas):</p>
+      $$C_1\cdot C_1=1+1+0+1=3,\quad C_1\cdot C_2=1+1+0+0=2,\quad C_2\cdot C_2=1+1+1+0=3,$$
+      $$C_1\cdot B=4-1+0+1=4,\quad C_2\cdot B=4-1+2+0=5.$$
+      <p>Como $C_3=C_1$ y $C_4=C_2$:</p>
+      $$A^tA=\begin{pmatrix}3&2&3&2\\2&3&2&3\\3&2&3&2\\2&3&2&3\end{pmatrix},\qquad A^tB=\begin{pmatrix}4\\5\\4\\5\end{pmatrix}.$$
+      <p>La 3.ª y 4.ª ecuaciones repiten la 1.ª y la 2.ª; queda:</p>
+      $$\begin{cases}3x_1+2x_2+3x_3+2x_4=4\\2x_1+3x_2+2x_3+3x_4=5\end{cases}$$
     - |-
-      <b>Conjunto de soluciones:</b> $x_1=\frac25-x_3$, $x_2=\frac75-x_4$, con $x_3,x_4$ libres:
-          $$(x_1,x_2,x_3,x_4)=\left(\tfrac25,\tfrac75,0,0\right)+\lambda(-1,0,1,0)+\mu(0,-1,0,1).$$
+      <p><b>Resolver.</b> Las incógnitas solo aparecen agrupadas como $u=x_1+x_3$ y $v=x_2+x_4$:</p>
+      $$\begin{cases}3u+2v=4\\2u+3v=5\end{cases}\ \xrightarrow{3E_1-2E_2}\ 9u-4u=12-10\ \Rightarrow\ 5u=2\ \Rightarrow\ u=\frac25,$$
+      $$v=\frac{4-3u}2=\frac{4-\frac65}2=\frac{14/5}2=\frac75.$$
     - |-
-      <b>En términos de espacios vectoriales.</b> Es $x_p+\operatorname{Nuc}(A)$ con $x_p=(\frac25,\frac75,0,0)$ y $\operatorname{Nuc}A=\langle(-1,0,1,0),(0,-1,0,1)\rangle$ (dimensión $4-2=2$). Es un <b>plano afín (variedad lineal de dimensión 2) de $\mathbb R^4$</b> que <b>no es un subespacio</b>: no contiene al $0$ (porque $A^tA\cdot0=0\neq A^tB$).
+      <p><b>Conjunto de soluciones.</b> Tomando $x_3=\lambda$, $x_4=\mu$ libres: $x_1=\frac25-\lambda$, $x_2=\frac75-\mu$, es decir,</p>
+      $$(x_1,x_2,x_3,x_4)=\left(\tfrac25,\tfrac75,0,0\right)+\lambda(-1,0,1,0)+\mu(0,-1,0,1),\qquad\lambda,\mu\in\mathbb R.$$
     - |-
-      <p><b>Comprobación.</b> Todas comparten</p>
-            $$Ax_0=\left(\frac95,\frac95,\frac75,\frac25\right)=\operatorname{Proy}_{\langle\operatorname{Col}A\rangle}B$$
-            <p>y el residuo $B-Ax_0=\left(\frac{11}5,-\frac{14}5,\frac35,\frac35\right)$ es ortogonal a $C_1$ ($\frac{11-14+3}5=0$) y a $C_2$ ($\frac{11-14+3}5=0$) ✓. Error común $\frac{\sqrt{335}}5\approx3{,}661$.</p>
+      <p><b>En términos de espacios vectoriales.</b> El conjunto es $x_p+\operatorname{Nuc}(A)$, con</p>
+      $$x_p=\left(\tfrac25,\tfrac75,0,0\right),\qquad\operatorname{Nuc}A=\langle(-1,0,1,0),(0,-1,0,1)\rangle\quad(\dim=4-2=2).$$
+      <p>Es un <b>plano afín (variedad lineal de dimensión 2) de $\mathbb R^4$</b>, que <b>no es un subespacio</b>: no contiene al $0$ (pues $A^tA\cdot0=0\neq A^tB$).</p>
+    - |-
+      <p><b>Comprobación y error.</b> Todas las soluciones dan el mismo $Ax$ (las de $\operatorname{Nuc}A$ no cambian el producto):</p>
+      $$Ax_p=\begin{pmatrix}\frac25+\frac75\\\frac25+\frac75\\\frac75\\\frac25\end{pmatrix}=\begin{pmatrix}\frac95\\\frac95\\\frac75\\\frac25\end{pmatrix}=\operatorname{Proy}_{\langle\operatorname{Col}A\rangle}B,\qquad B-Ax_p=\begin{pmatrix}\frac{11}5\\-\frac{14}5\\\frac35\\\frac35\end{pmatrix}.$$
+      <p>Residuo ortogonal a $C_1$: $\frac{11-14+0+3}5=0$ ✓, y a $C_2$: $\frac{11-14+3+0}5=0$ ✓. Error común $\sqrt{\frac{121+196+9+9}{25}}=\frac{\sqrt{335}}5\approx3{,}661$.</p>
   - receta: |-
       columnas dependientes ⇒ las normales son compatibles indeterminadas: resuélvelas por Gauss; el conjunto de soluciones es «una solución particular + $\operatorname{Nuc}A$», con $n-\operatorname{rang}A$ parámetros.
   - error: |-
@@ -448,18 +481,25 @@
           Formo $A$ y $B$ y resuelvo las normales.
   - pasos:
     - |-
-      <b>Modelo.</b> Se busca $y=mx+n$. Si pasara por los $5$ puntos: $mx_i+n=y_i$, una fila $(x_i,1)$ por dato:
-          $$\underbrace{\begin{pmatrix}1&1\\2&1\\3&1\\4&1\\5&1\end{pmatrix}}_{A}\begin{pmatrix}m\\n\end{pmatrix}=\underbrace{\begin{pmatrix}2\\1{,}5\\2{,}5\\1\\2\end{pmatrix}}_{B}.$$
-          Los puntos no están alineados: incompatible. Minimizar $\sum e_i^2$ (U p.233) es minimizar $\|AX-B\|^2$.
+      <p><b>Modelo.</b> Se busca $y=mx+n$. Si la recta pasara por los $5$ puntos, cada dato daría una ecuación $mx_i+n=y_i$, es decir, una fila $(x_i,1)$:</p>
+      $$\underbrace{\begin{pmatrix}1&1\\2&1\\3&1\\4&1\\5&1\end{pmatrix}}_{A}\begin{pmatrix}m\\n\end{pmatrix}=\underbrace{\begin{pmatrix}2\\1{,}5\\2{,}5\\1\\2\end{pmatrix}}_{B}.$$
+      <p>Los puntos no están alineados (de $x=1$ a $x=2$ la $y$ baja y de $x=2$ a $x=3$ sube): incompatible. Minimizar $\sum e_i^2$ (U p.233) es minimizar $\|AX-B\|^2$.</p>
     - |-
-      <b>Normales.</b> Las columnas son independientes (los $x_i$ no son todos iguales) ⇒ solución única. Sumas: $\sum x=15$, $\sum x^2=55$, $\sum y=9$, $\sum xy=2+3+7{,}5+4+10=26{,}5$:
-          $$A^tA=\begin{pmatrix}55&15\\15&5\end{pmatrix},\qquad A^tB=\begin{pmatrix}26{,}5\\9\end{pmatrix}.$$
+      <p><b>Unicidad.</b> Las columnas $(1,2,3,4,5)$ y $(1,1,1,1,1)$ no son proporcionales (los $x_i$ no son todos iguales) ⇒ independientes ⇒ solución única (U p.229).</p>
     - |-
-      <p><b>Resolver.</b> $\det=275-225=50$;</p>
-            $$m=\frac{5\cdot26{,}5-15\cdot9}{50}=\frac{132{,}5-135}{50}=-\frac1{20};$$
-            $$n=\frac{55\cdot9-15\cdot26{,}5}{50}=\frac{495-397{,}5}{50}=\frac{39}{20}.$$
+      <p><b>Sumas</b> que forman las normales:</p>
+      $$\textstyle\sum x_i=1+2+3+4+5=15,\qquad\sum x_i^2=1+4+9+16+25=55,$$
+      $$\textstyle\sum y_i=2+1{,}5+2{,}5+1+2=9,\qquad\sum x_iy_i=2+3+7{,}5+4+10=26{,}5.$$
+      <p>Ecuaciones normales $A^tAX=A^tB$:</p>
+      $$\begin{pmatrix}\sum x_i^2&\sum x_i\\\sum x_i&N\end{pmatrix}\begin{pmatrix}m\\n\end{pmatrix}=\begin{pmatrix}\sum x_iy_i\\\sum y_i\end{pmatrix}:\qquad\begin{pmatrix}55&15\\15&5\end{pmatrix}\begin{pmatrix}m\\n\end{pmatrix}=\begin{pmatrix}26{,}5\\9\end{pmatrix}.$$
     - |-
-      <b>Recta:</b> $y=-\frac1{20}x+\frac{39}{20}$. <b>Comprobación:</b> la 2.ª normal dice $\sum(y_i-mx_i-n)=0$: $9+\frac{15}{20}-5\cdot\frac{39}{20}=9+0{,}75-9{,}75=0$ ✓. (Con la forma centrada: $\bar x=3$, $\sum(x-3)y=-4-1{,}5+0+1+4=-0{,}5$, $\sum(x-3)^2=10$, $m=-0{,}05$ ✓.)
+      <p><b>Resolver por Cramer:</b></p>
+      $$\det=\begin{vmatrix}55&15\\15&5\end{vmatrix}=275-225=50,$$
+      $$m=\frac{\begin{vmatrix}26{,}5&15\\9&5\end{vmatrix}}{50}=\frac{132{,}5-135}{50}=\frac{-2{,}5}{50}=-\frac1{20},\qquad n=\frac{\begin{vmatrix}55&26{,}5\\15&9\end{vmatrix}}{50}=\frac{495-397{,}5}{50}=\frac{97{,}5}{50}=\frac{39}{20}.$$
+    - |-
+      <p><b>Recta de mínimos cuadrados:</b></p>
+      $$\boxed{y=-\frac1{20}x+\frac{39}{20}}\qquad(y=-0{,}05x+1{,}95).$$
+      <p><b>Comprobación:</b> la 2.ª normal dice que los residuos suman $0$: $\sum y_i-m\sum x_i-5n=9+\frac{15}{20}-5\cdot\frac{39}{20}=9+0{,}75-9{,}75=0$ ✓.</p>
   - resultado: |-
       $y=-0{,}05x+1{,}95$.
   - html: |-
@@ -506,24 +546,28 @@
           Normales y evaluación.
   - pasos:
     - |-
-      <b>Variable $x$.</b> Numeramos los meses: nov. 2011 $\to x=1$, …, mar. 2012 $\to x=5$. Julio 2012 es $x=9$ (abr. 6, may. 7, jun. 8, jul. 9).
+      <p><b>Variable $x$.</b> Numeramos los meses: nov. 2011 $\to x=1$, dic. $\to2$, ene. $\to3$, feb. $\to4$, mar. 2012 $\to x=5$. Siguiendo: abr. $6$, may. $7$, jun. $8$, <b>jul. 2012 $\to x=9$</b>. Se busca la recta $y=mx+n$ (filas $(x_i,1)$) y luego se evalúa en $x=9$.</p>
     - |-
-      <p><b>Sistema.</b> Mismas $x_i$ que en E 5.40, luego</p>
-            $$A^tA=\begin{pmatrix}55&15\\15&5\end{pmatrix}$$
-            $$A^tB=\begin{pmatrix}\sum x_iy_i\\\sum y_i\end{pmatrix}$$
-            <p>con $\sum y_i=504{,}741$ y</p>
-            $$\sum x_iy_i=101{,}120+203{,}024+301{,}269+402{,}268+505{,}595=1513{,}276.$$
+      <p><b>Sumas.</b> Las $x_i$ son las de E 5.40: $\sum x_i=15$, $\sum x_i^2=55$, $N=5$. Con los datos del IPC:</p>
+      $$\textstyle\sum y_i=101{,}120+101{,}512+100{,}423+100{,}567+101{,}119=504{,}741,$$
+      $$\textstyle\sum x_iy_i=1(101{,}120)+2(101{,}512)+3(100{,}423)+4(100{,}567)+5(101{,}119)$$
+      $$=101{,}120+203{,}024+301{,}269+402{,}268+505{,}595=1513{,}276.$$
     - |-
-      <p><b>Solución por Cramer</b> ($\det=50$):</p>
-            $$m=\frac{5\cdot1513{,}276-15\cdot504{,}741}{50}=\frac{7566{,}38-7571{,}115}{50}=\frac{-4{,}735}{50}=-0{,}0947.$$
+      <p><b>Ecuaciones normales:</b></p>
+      $$\begin{pmatrix}55&15\\15&5\end{pmatrix}\begin{pmatrix}m\\n\end{pmatrix}=\begin{pmatrix}1513{,}276\\504{,}741\end{pmatrix},\qquad\det=275-225=50.$$
     - |-
-      <p><b>Atajo (centrar).</b> $\bar x=3$:</p>
-            $$\sum(x_i-3)y_i=-2(101{,}120)-101{,}512+0+100{,}567+2(101{,}119)=-0{,}947$$
-            <p>y $\sum(x_i-3)^2=10$ ⇒ $m=-0{,}0947$ (mismo valor, sin restar números grandes).</p>
+      <p><b>Cramer:</b></p>
+      $$m=\frac{5\cdot1513{,}276-15\cdot504{,}741}{50}=\frac{7566{,}380-7571{,}115}{50}=\frac{-4{,}735}{50}=-0{,}0947,$$
+      $$n=\frac{55\cdot504{,}741-15\cdot1513{,}276}{50}=\frac{27760{,}755-22699{,}140}{50}=\frac{5061{,}615}{50}=101{,}2323.$$
     - |-
-      <b>$n$</b> de la 2.ª normal $15m+5n=\sum y_i$: $n=\bar y-3m=100{,}9482+0{,}2841=101{,}2323$.
+      <p><b>Recta y pronóstico:</b></p>
+      $$y=-0{,}0947x+101{,}2323,$$
+      $$y(9)=-0{,}0947\cdot9+101{,}2323=-0{,}8523+101{,}2323=100{,}38.$$
+      <p><b>IPC estimado para julio de 2012:</b> $\boxed{\approx100{,}38}$.</p>
     - |-
-      <b>Recta:</b> $y=-0{,}0947x+101{,}2323$. <b>Pronóstico</b> julio 2012: $y(9)=101{,}2323-0{,}8523=100{,}38$.
+      <p><b>Atajo para comprobar $m$ (centrar).</b> Con $\bar x=3$, las diferencias $x_i-3$ son $-2,-1,0,1,2$ y $\sum(x_i-3)^2=10$:</p>
+      $$\textstyle\sum(x_i-3)y_i=-2(101{,}120)-101{,}512+0+100{,}567+2(101{,}119)=-0{,}947,\qquad m=\frac{-0{,}947}{10}=-0{,}0947\ ✓,$$
+      <p>y $n=\bar y-3m=100{,}9482+0{,}2841=101{,}2323$ ✓ (sin restar números grandes).</p>
   - resultado: |-
       IPC estimado $\approx100{,}38$ (exactos: $m=-\frac{947}{10000}$, $n=\frac{1012323}{10000}$, $y(9)=\frac{5019}{50}$).
   - receta: |-
@@ -570,21 +614,41 @@
           Normales $3\times3$ y raíz de la parábola.
   - pasos:
     - |-
-      <b>Modelo.</b> $y=ax^2+bx+c$ es <b>lineal en las incógnitas</b> $a,b,c$: cada dato da $a x_i^2+b x_i+c=y_i$, fila $(x_i^2,x_i,1)$:
-          $$\begin{pmatrix}1&1&1\\6{,}25&2{,}5&1\\12{,}25&3{,}5&1\\16&4&1\\30{,}25&5{,}5&1\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}5\\8\\12\\6\\5\end{pmatrix}.$$
-          Incompatible (rango $A=3$, ampliada $4$). Cinco abscisas distintas ⇒ columnas independientes ⇒ solución única.
+      <p><b>Modelo.</b> $y=ax^2+bx+c$ es <b>lineal en las incógnitas</b> $a,b,c$: cada dato da $ax_i^2+bx_i+c=y_i$, fila $(x_i^2,x_i,1)$:</p>
+      $$\begin{pmatrix}1&1&1\\6{,}25&2{,}5&1\\12{,}25&3{,}5&1\\16&4&1\\30{,}25&5{,}5&1\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}5\\8\\12\\6\\5\end{pmatrix}.$$
+      <p>Cinco abscisas distintas ⇒ las tres columnas son independientes ⇒ solución por mínimos cuadrados única (U p.229). (Que el sistema es incompatible se ve al final: el residuo no es nulo.)</p>
     - |-
-      <p><b>Normales</b> (sumas de potencias de $x$):</p>
-            $$A^tA=\begin{pmatrix}\sum x^4&\sum x^3&\sum x^2\\\sum x^3&\sum x^2&\sum x\\\sum x^2&\sum x&5\end{pmatrix}=\begin{pmatrix}1361{,}1875&289{,}875&65{,}75\\289{,}875&65{,}75&16{,}5\\65{,}75&16{,}5&5\end{pmatrix},$$
-            $$A^tB=\begin{pmatrix}449{,}25\\118{,}5\\36\end{pmatrix}.$$
+      <p><b>Truco para trabajar con enteros.</b> Las abscisas son medios: $t=2x$ vale $2,5,7,8,11$. Como $x=t/2$,</p>
+      $$y=ax^2+bx+c=\frac a4t^2+\frac b2t+c=\alpha t^2+\beta t+c,\qquad\alpha=\frac a4,\ \beta=\frac b2.$$
+      <p>Ajusto $y=\alpha t^2+\beta t+c$ (mismos residuos, luego mismo mínimo) y al final deshago el cambio.</p>
     - |-
-      <b>Solución</b> (exacta, con Gauss o sympy): $a=-\frac{6694}{7917}\approx-0{,}8455$, $b=\frac{14325}{2639}\approx5{,}4282$, $c=\frac{247}{609}\approx0{,}4056$. Coinciden con E.
+      <p><b>Sumas de potencias</b> de $t=2,5,7,8,11$ e $y=5,8,12,6,5$:</p>
+      $$\textstyle\sum t=33,\quad\sum t^2=4+25+49+64+121=263,\quad\sum t^3=8+125+343+512+1331=2319,$$
+      $$\textstyle\sum t^4=16+625+2401+4096+14641=21779,\quad\sum y=36,$$
+      $$\textstyle\sum ty=10+40+84+48+55=237,\quad\sum t^2y=20+200+588+384+605=1797.$$
     - |-
-      <p><b>Dónde toca el suelo:</b> $y=0$: $-0{,}8455x^2+5{,}4282x+0{,}4056=0$,</p>
-            $$x=\dfrac{-5{,}4282\pm\sqrt{5{,}4282^2+4\cdot0{,}8455\cdot0{,}4056}}{2(-0{,}8455)}=\dfrac{-5{,}4282\pm5{,}5531}{-1{,}6910}.$$
-            <p>Raíces: $x\approx-0{,}0739$ y $x\approx6{,}4938$.</p>
+      <p><b>Ecuaciones normales</b>, ordenando las incógnitas como $(c,\beta,\alpha)$ para que el pivote sea pequeño:</p>
+      $$\left(\begin{array}{ccc|c}5&33&263&36\\33&263&2319&237\\263&2319&21779&1797\end{array}\right)$$
     - |-
-      <b>Elegir la raíz.</b> El proyectil avanza hacia $x$ crecientes (datos de $x=1$ a $5{,}5$); la raíz negativa es el otro corte de la parábola completa. Toca el suelo en $x\approx6{,}494$.
+      <p><b>Gauss</b> (sin fracciones: $F_2\to5F_2-33F_1$, $F_3\to5F_3-263F_1$):</p>
+      $$5F_2-33F_1:\ (0,\ 1315-1089,\ 11595-8679\mid1185-1188)=(0,\ 226,\ 2916\mid-3),$$
+      $$5F_3-263F_1:\ (0,\ 11595-8679,\ 108895-69169\mid8985-9468)=(0,\ 2916,\ 39726\mid-483).$$
+      <p>Ahora $F_3\to226F_3-2916F_2$:</p>
+      $$(0,\ 0,\ 226\cdot39726-2916^2\mid226\cdot(-483)-2916\cdot(-3))=(0,\ 0,\ 475020\mid-100410).$$
+    - |-
+      <p><b>Sustitución regresiva:</b></p>
+      $$\alpha=-\frac{100410}{475020}=-\frac{3347}{15834},$$
+      $$226\beta=-3-2916\alpha=-3+\frac{2916\cdot3347}{15834}\ \Rightarrow\ \beta=\frac{14325}{5278},$$
+      $$5c=36-33\beta-263\alpha\ \Rightarrow\ c=\frac{247}{609}.$$
+      <p>Deshaciendo el cambio, $a=4\alpha$, $b=2\beta$:</p>
+      $$a=-\frac{6694}{7917}\approx-0{,}8455,\qquad b=\frac{14325}{2639}\approx5{,}4282,\qquad c=\frac{247}{609}\approx0{,}4056.$$
+      <p>Parábola: $y\approx-0{,}8455x^2+5{,}4282x+0{,}4056$. (En $x=1$ da $4{,}988\neq5$: el residuo no es nulo, el sistema era incompatible.)</p>
+    - |-
+      <p><b>Dónde toca el suelo:</b> $y=0$, ecuación de segundo grado:</p>
+      $$x=\frac{-5{,}4282\pm\sqrt{5{,}4282^2+4\cdot0{,}8455\cdot0{,}4056}}{2(-0{,}8455)}=\frac{-5{,}4282\pm\sqrt{29{,}465+1{,}372}}{-1{,}6910}=\frac{-5{,}4282\pm5{,}5531}{-1{,}6910}.$$
+      $$x_1=\frac{0{,}1249}{-1{,}6910}\approx-0{,}0739,\qquad x_2=\frac{-10{,}9813}{-1{,}6910}\approx6{,}494.$$
+    - |-
+      <p><b>Elegir la raíz.</b> El proyectil avanza hacia $x$ crecientes (datos de $x=1$ a $5{,}5$); la raíz negativa es el otro corte de la parábola completa, anterior al lanzamiento. <b>Toca el suelo en</b> $\boxed{x\approx6{,}49}$.</p>
   - receta: |-
       ajuste polinómico = mínimos cuadrados con una columna por potencia ($x^2$, $x$, $1$); las normales tienen las sumas $\sum x^k$; luego usa la curva (aquí, resolver $y=0$ y escoger la raíz con sentido físico).
   - error: |-
@@ -629,17 +693,33 @@
           Filas $(x,y,1)$ y normales.
   - pasos:
     - |-
-      <b>Modelo</b> (U p.237): $z=ax+by+c$; fila $(x_i,y_i,1)$ por punto:
-          $$\begin{pmatrix}1&3&1\\2&2&1\\3&1&1\\5&4&1\\6&5&1\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}1\\3\\-1\\2\\2\end{pmatrix}.$$
-          Incompatible (rango $3$ frente a $4$ de la ampliada); columnas independientes ⇒ solución única.
+      <p><b>Modelo</b> (U p.237): $z=ax+by+c$; cada punto da una fila $(x_i,y_i,1)$:</p>
+      $$\begin{pmatrix}1&3&1\\2&2&1\\3&1&1\\5&4&1\\6&5&1\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}1\\3\\-1\\2\\2\end{pmatrix}.$$
     - |-
-      <b>Normales</b> (productos escalares de columnas): $\sum x^2=75$, $\sum xy=3+4+3+20+30=60$, $\sum x=17$, $\sum y^2=55$, $\sum y=15$, $N=5$; $\sum xz=1+6-3+10+12=26$, $\sum yz=3+6-1+8+10=26$, $\sum z=7$:
-          $$\begin{pmatrix}75&60&17\\60&55&15\\17&15&5\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}26\\26\\7\end{pmatrix}.$$
+      <p><b>Incompatible.</b> Escalono las cuatro primeras filas de la ampliada:</p>
+      $$\left(\begin{array}{ccc|c}1&3&1&1\\2&2&1&3\\3&1&1&-1\\5&4&1&2\end{array}\right)\xrightarrow[F_4-5F_1]{F_2-2F_1,\ F_3-3F_1}\left(\begin{array}{ccc|c}1&3&1&1\\0&-4&-1&1\\0&-8&-2&-4\\0&-11&-4&-3\end{array}\right)\xrightarrow{F_3-2F_2}\left(\begin{array}{ccc|c}1&3&1&1\\0&-4&-1&1\\0&0&0&-6\\0&-11&-4&-3\end{array}\right).$$
+      <p>La fila $(0\ 0\ 0\mid-6)$ es imposible: incompatible. Las columnas de $A$ son independientes (la 4.ª fila da un tercer pivote, $\operatorname{rang}A=3$) ⇒ solución por mínimos cuadrados única.</p>
     - |-
-      <b>Resolver por Cramer</b> ($\det A^tA=455$; $\Delta_a,\Delta_b,\Delta_c$ = determinantes con la columna correspondiente cambiada por $(26,26,7)^t$): $\Delta_a=-115$, $\Delta_b=331$, $\Delta_c=35$ ⇒ $a=-\frac{115}{455}=-\frac{23}{91}$, $b=\frac{331}{455}$, $c=\frac{35}{455}=\frac1{13}$.
+      <p><b>Sumas</b> (productos escalares de columnas):</p>
+      $$\textstyle\sum x^2=1+4+9+25+36=75,\quad\sum xy=3+4+3+20+30=60,\quad\sum x=17,$$
+      $$\textstyle\sum y^2=9+4+1+16+25=55,\quad\sum y=15,\quad N=5,$$
+      $$\textstyle\sum xz=1+6-3+10+12=26,\quad\sum yz=3+6-1+8+10=26,\quad\sum z=1+3-1+2+2=7.$$
+      <p>Normales:</p>
+      $$\begin{pmatrix}75&60&17\\60&55&15\\17&15&5\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}26\\26\\7\end{pmatrix}.$$
     - |-
-      <p><b>Estimación</b> en $(7,8)$:</p>
-            $$z=-\frac{23}{91}\cdot7+\frac{331}{455}\cdot8+\frac1{13}=\frac{-805+2648+35}{455}=\frac{1878}{455}\approx4{,}1275.$$
+      <p><b>Determinante del sistema</b> (Sarrus):</p>
+      $$\begin{vmatrix}75&60&17\\60&55&15\\17&15&5\end{vmatrix}=75\cdot55\cdot5+60\cdot15\cdot17+17\cdot60\cdot15-17\cdot55\cdot17-75\cdot15\cdot15-60\cdot60\cdot5$$
+      $$=20625+15300+15300-15895-16875-18000=51225-50770=455.$$
+    - |-
+      <p><b>Cramer:</b> cambio cada columna por $(26,26,7)^t$ y aplico Sarrus:</p>
+      $$\Delta_a=\begin{vmatrix}26&60&17\\26&55&15\\7&15&5\end{vmatrix}=7150+6300+6630-6545-5850-7800=-115,$$
+      $$\Delta_b=\begin{vmatrix}75&26&17\\60&26&15\\17&7&5\end{vmatrix}=9750+6630+7140-7514-7875-7800=331,$$
+      $$\Delta_c=\begin{vmatrix}75&60&26\\60&55&26\\17&15&7\end{vmatrix}=28875+26520+23400-24310-29250-25200=35.$$
+      $$a=-\frac{115}{455}=-\frac{23}{91},\qquad b=\frac{331}{455},\qquad c=\frac{35}{455}=\frac1{13}.$$
+      <p>Plano: $z=-\frac{23}{91}x+\frac{331}{455}y+\frac1{13}$.</p>
+    - |-
+      <p><b>Estimación</b> en $(7,8)$ (denominador común $455=5\cdot91$):</p>
+      $$z=-\frac{23}{91}\cdot7+\frac{331}{455}\cdot8+\frac1{13}=\frac{-805+2648+35}{455}=\frac{1878}{455}\approx\boxed{4{,}13}.$$
   - resultado: |-
       $z=-\frac{23}{91}x+\frac{331}{455}y+\frac1{13}$; $z(7,8)\approx4{,}128$.
   - receta: |-
@@ -686,18 +766,21 @@
           Normales y proyección sobre $\operatorname{Col}A$.
   - pasos:
     - |-
-      $$A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix},$$
-            <p>$B=(1,1,3)^t$. Incompatible: de las dos primeras $x+y=2\neq3$.</p>
+      <p><b>Matrices.</b> Incógnitas $(x,y)$, una fila por ecuación:</p>
+      $$A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix},\qquad B=\begin{pmatrix}1\\1\\3\end{pmatrix}.$$
+      <p>Incompatible: las dos primeras dan $x+y=2$, y la tercera pide $x+y=3$.</p>
     - |-
-      <p>Columnas independientes ⇒ solución única.</p>
-            $$A^tA=\begin{pmatrix}2&1\\1&2\end{pmatrix},$$
-            $$A^tB=\begin{pmatrix}4\\4\end{pmatrix}.$$
+      <p><b>Normales.</b> Columnas $C_1=(1,0,1)$, $C_2=(0,1,1)$ independientes ⇒ solución única:</p>
+      $$A^tA=\begin{pmatrix}1+0+1&0+0+1\\0+0+1&0+1+1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A^tB=\begin{pmatrix}1+0+3\\0+1+3\end{pmatrix}=\begin{pmatrix}4\\4\end{pmatrix}.$$
     - |-
-      $2x+y=4,\ x+2y=4$ ⇒ (restando) $x=y$; $3x=4$: $x=y=\frac43$.
+      <p><b>Resolver</b>:</p>
+      $$\begin{cases}2x+y=4\\x+2y=4\end{cases}\ \xrightarrow{E_1-E_2}\ x-y=0\ \Rightarrow\ x=y,\qquad 2x+x=4\ \Rightarrow\ x=y=\frac43.$$
     - |-
-      $AX_0=\left(\frac43,\frac43,\frac83\right)$; residuo $B-AX_0=\left(-\frac13,-\frac13,\frac13\right)$, ortogonal a $(1,0,1)$ y a $(0,1,1)$ ✓. Error $=\frac1{\sqrt3}$.
+      <p><b>Error.</b></p>
+      $$AX_0=\begin{pmatrix}\frac43\\\frac43\\\frac83\end{pmatrix},\qquad B-AX_0=\begin{pmatrix}-\frac13\\-\frac13\\\frac13\end{pmatrix},\qquad\|B-AX_0\|=\sqrt{\frac19+\frac19+\frac19}=\frac1{\sqrt3}.$$
+      <p>Control: residuo ortogonal a $C_1$ ($-\frac13+\frac13=0$) y a $C_2$ ($-\frac13+\frac13=0$) ✓.</p>
     - |-
-      <b>Interpretación:</b> la medida $x+y=3$ «tira» de la solución; cada ecuación falla en $\frac13$: el reparto más equilibrado posible.
+      <p><b>Interpretación:</b> la medida $x+y=3$ «tira» de la solución; cada ecuación falla en $\frac13$: el reparto más equilibrado posible. Resultado: $\boxed{x=y=\tfrac43,\ \text{error}=\tfrac1{\sqrt3}}$.</p>
   - receta: |-
       sistema pequeño: normales, resolver y comprobar la ortogonalidad del residuo.
 - id: ej-propio-2
@@ -740,15 +823,23 @@
           Ecuaciones normales con datos dados.
   - pasos:
     - |-
-      Filas $(x_i,1)$: $\sum x=6$, $\sum x^2=14$, $\sum y=8$, $\sum xy=0+1+4+12=17$, $N=4$.
+      <p><b>Sistema</b> $y=mx+n$, una fila $(x_i,1)$ por punto:</p>
+      $$\begin{pmatrix}0&1\\1&1\\2&1\\3&1\end{pmatrix}\begin{pmatrix}m\\n\end{pmatrix}=\begin{pmatrix}1\\1\\2\\4\end{pmatrix}.$$
     - |-
-      <p>Normales</p>
-            $$\begin{pmatrix}14&6\\6&4\end{pmatrix}\binom mn=\binom{17}8;$$
-            <p>$\det=56-36=20$; $m=\frac{4\cdot17-6\cdot8}{20}=1$, $n=\frac{14\cdot8-6\cdot17}{20}=\frac12$.</p>
+      <p><b>Sumas:</b></p>
+      $$\textstyle\sum x=0+1+2+3=6,\quad\sum x^2=0+1+4+9=14,\quad\sum y=1+1+2+4=8,\quad\sum xy=0+1+4+12=17,\quad N=4.$$
+      <p>Normales:</p>
+      $$\begin{pmatrix}14&6\\6&4\end{pmatrix}\begin{pmatrix}m\\n\end{pmatrix}=\begin{pmatrix}17\\8\end{pmatrix}.$$
     - |-
-      Recta $y=x+\frac12$. Residuos $y_i-(x_i+\frac12)$: $\frac12,-\frac12,-\frac12,\frac12$ (suman $0$ ✓); error $=\sqrt{4\cdot\frac14}=1$.
+      <p><b>Cramer:</b></p>
+      $$\det=56-36=20,\qquad m=\frac{4\cdot17-6\cdot8}{20}=\frac{68-48}{20}=1,\qquad n=\frac{14\cdot8-6\cdot17}{20}=\frac{112-102}{20}=\frac12.$$
+      <p>Recta $y=x+\frac12$.</p>
     - |-
-      Pronóstico: $y(4)=4{,}5$.
+      <p><b>Error.</b> Residuos $e_i=y_i-(x_i+\frac12)$:</p>
+      $$e=\left(1-\tfrac12,\ 1-\tfrac32,\ 2-\tfrac52,\ 4-\tfrac72\right)=\left(\tfrac12,-\tfrac12,-\tfrac12,\tfrac12\right),\qquad\|e\|=\sqrt{4\cdot\tfrac14}=1.$$
+      <p>Control: suman $0$ ✓ (2.ª normal).</p>
+    - |-
+      <p><b>Pronóstico:</b> $y(4)=4+\frac12=\boxed{4{,}5}$.</p>
   - receta: |-
       sumas → normales → Cramer → residuos (deben sumar $0$) → error.
 - id: ej-propio-3
@@ -789,16 +880,26 @@
         - Normales.
   - pasos:
     - |-
-      <p>Filas $(x_i^2,x_i,1)$:</p>
-            $$A=\begin{pmatrix}1&-1&1\\0&0&1\\1&1&1\\4&2&1\end{pmatrix},$$
-            <p>$B=(2,1,0,3)^t$. Incompatible (rango $3$, ampliada $4$).</p>
+      <p><b>Sistema.</b> Filas $(x_i^2,x_i,1)$:</p>
+      $$A=\begin{pmatrix}1&-1&1\\0&0&1\\1&1&1\\4&2&1\end{pmatrix},\qquad B=\begin{pmatrix}2\\1\\0\\3\end{pmatrix}.$$
+      <p>Incompatible: $\det(A\mid B)=-8\neq0$, luego $\operatorname{rang}(A\mid B)=4>3\ge\operatorname{rang}A$. Columnas independientes (abscisas distintas) ⇒ solución única.</p>
     - |-
-      Sumas: $\sum x^4=18$, $\sum x^3=8$, $\sum x^2=6$, $\sum x=2$, $N=4$; $\sum x^2y=2+0+0+12=14$, $\sum xy=-2+0+0+6=4$, $\sum y=6$. Normales (dividiendo por $2$):
-          $$\begin{pmatrix}18&8&6\\8&6&2\\6&2&4\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}14\\4\\6\end{pmatrix}\ \xrightarrow{\ \div2\ }\ \left(\begin{array}{ccc|c}9&4&3&7\\4&3&1&2\\3&1&2&3\end{array}\right).$$
+      <p><b>Normales</b> (productos escalares de las columnas $C_1=(1,0,1,4)$, $C_2=(-1,0,1,2)$, $C_3=(1,1,1,1)$):</p>
+      $$A^tA=\begin{pmatrix}1+0+1+16&-1+0+1+8&1+0+1+4\\8&1+0+1+4&-1+0+1+2\\6&2&4\end{pmatrix}=\begin{pmatrix}18&8&6\\8&6&2\\6&2&4\end{pmatrix},$$
+      $$A^tB=\begin{pmatrix}2+0+0+12\\-2+0+0+6\\2+1+0+3\end{pmatrix}=\begin{pmatrix}14\\4\\6\end{pmatrix}.$$
+      <p>Divido cada ecuación por $2$ y pongo primero la 3.ª (pivote más cómodo):</p>
+      $$\left(\begin{array}{ccc|c}3&1&2&3\\4&3&1&2\\9&4&3&7\end{array}\right)$$
     - |-
-      Gauss: de la 3.ª, $b=3-3a-2c$. En la 2.ª: $4a+3(3-3a-2c)+c=2\Rightarrow-5a-5c=-7$. En la 1.ª: $9a+4(3-3a-2c)+3c=7\Rightarrow-3a-5c=-5$. Restando, $-2a=-2$: $a=1$; $c=\frac{7-5}5=\frac25$; $b=3-3-\frac45=-\frac45$.
+      <p><b>Gauss:</b></p>
+      $$\xrightarrow[F_3-3F_1]{3F_2-4F_1}\left(\begin{array}{ccc|c}3&1&2&3\\0&5&-5&-6\\0&1&-3&-2\end{array}\right)\xrightarrow{5F_3-F_2}\left(\begin{array}{ccc|c}3&1&2&3\\0&5&-5&-6\\0&0&-10&-4\end{array}\right).$$
     - |-
-      $y=x^2-\frac45x+\frac25$. Residuos $B-AX=\left(-\frac15,\frac35,-\frac35,\frac15\right)$ (ortogonales a las tres columnas), error $\sqrt{\frac{20}{25}}=\frac2{\sqrt5}$.
+      <p><b>Sustitución regresiva:</b></p>
+      $$c=\frac{-4}{-10}=\frac25,\qquad 5b=-6+5c=-6+2=-4\Rightarrow b=-\frac45,\qquad 3a=3-b-2c=3+\frac45-\frac45=3\Rightarrow a=1.$$
+      <p>Parábola: $\boxed{y=x^2-\frac45x+\frac25}$.</p>
+    - |-
+      <p><b>Error.</b> Valores de la parábola en $x=-1,0,1,2$: $\frac{11}5,\frac25,\frac35,\frac{14}5$. Residuos y norma:</p>
+      $$B-AX=\left(2-\tfrac{11}5,\ 1-\tfrac25,\ 0-\tfrac35,\ 3-\tfrac{14}5\right)=\left(-\tfrac15,\tfrac35,-\tfrac35,\tfrac15\right),\qquad\|B-AX\|=\sqrt{\tfrac{1+9+9+1}{25}}=\frac2{\sqrt5}.$$
+      <p>Control: ortogonal a $C_3$ ($\frac{-1+3-3+1}5=0$), a $C_2$ ($\frac{1+0-3+2}5=0$) y a $C_1$ ($\frac{-1+0-3+4}5=0$) ✓.</p>
   - receta: |-
       una columna por potencia; las normales llevan $\sum x^k$ hasta $k=2\cdot(\text{grado})$.
 - id: ej-propio-4
@@ -840,26 +941,30 @@
           Normales y recta de soluciones.
   - pasos:
     - |-
-      $C_3=C_1+C_2$ ⇒ $\operatorname{rang}A=2$ ⇒ <b>no hay solución única</b> (U p.229) y $A^tA$ es singular.
+      <p><b>Rango.</b> $C_3=C_1+C_2$ ⇒ $\operatorname{rang}A=2$ ⇒ <b>no hay solución única</b> (U p.229) y $A^tA$ es singular.</p>
     - |-
-      Incompatible: en $(A\mid B)$, $F_3-F_1-F_2$ da $(0\ 0\ 0\mid-1)$.
+      <p><b>Incompatible:</b></p>
+      $$\left(\begin{array}{ccc|c}1&0&1&1\\0&1&1&1\\1&1&2&1\end{array}\right)\xrightarrow{F_3-F_1-F_2}\left(\begin{array}{ccc|c}1&0&1&1\\0&1&1&1\\0&0&0&-1\end{array}\right).$$
     - |-
-      <p>Normales:</p>
-            $$A^tA=\begin{pmatrix}2&1&3\\1&2&3\\3&3&6\end{pmatrix},$$
-            $$A^tB=\begin{pmatrix}2\\2\\4\end{pmatrix}.$$
-            <p>La 3.ª ecuación es suma de las dos primeras. De $2x_1+x_2+3x_3=2$ y $x_1+2x_2+3x_3=2$: restando, $x_1=x_2$; luego $3x_1+3x_3=2$.</p>
+      <p><b>Normales</b> (productos escalares de $C_1=(1,0,1)$, $C_2=(0,1,1)$, $C_3=(1,1,2)$ y $B$):</p>
+      $$A^tA=\begin{pmatrix}2&1&3\\1&2&3\\3&3&6\end{pmatrix},\qquad A^tB=\begin{pmatrix}2\\2\\4\end{pmatrix}.$$
     - |-
-      Soluciones: $(x_1,x_2,x_3)=\left(\frac23,\frac23,0\right)+t(-1,-1,1)$, $t\in\mathbb R$: una <b>recta afín</b> $=x_p+\operatorname{Nuc}A$, con $\operatorname{Nuc}A=\langle(-1,-1,1)\rangle$.
+      <p><b>Gauss</b> (intercambio $F_1\leftrightarrow F_2$ para tener pivote $1$):</p>
+      $$\left(\begin{array}{ccc|c}1&2&3&2\\2&1&3&2\\3&3&6&4\end{array}\right)\xrightarrow[F_3-3F_1]{F_2-2F_1}\left(\begin{array}{ccc|c}1&2&3&2\\0&-3&-3&-2\\0&-3&-3&-2\end{array}\right)\xrightarrow{F_3-F_2}\left(\begin{array}{ccc|c}1&2&3&2\\0&-3&-3&-2\\0&0&0&0\end{array}\right).$$
+      <p>Con $x_3=t$ libre: $x_2=\frac23-t$ y $x_1=2-2x_2-3t=2-\frac43+2t-3t=\frac23-t$.</p>
     - |-
-      <p>Todas dan el mismo</p>
-            $$AX=\left(\frac23,\frac23,\frac43\right)=\operatorname{Proy}B$$
-            <p>y el mismo error $\frac1{\sqrt3}$ (residuo $(\frac13,\frac13,-\frac13)$).</p>
+      <p><b>Soluciones:</b></p>
+      $$(x_1,x_2,x_3)=\left(\tfrac23,\tfrac23,0\right)+t(-1,-1,1),\quad t\in\mathbb R,$$
+      <p>una <b>recta afín</b> $=x_p+\operatorname{Nuc}A$, con $\operatorname{Nuc}A=\langle(-1,-1,1)\rangle$.</p>
+    - |-
+      <p><b>Todas dan el mismo $AX$ y el mismo error:</b></p>
+      $$AX=\left(\tfrac23,\tfrac23,\tfrac43\right)=\operatorname{Proy}B,\qquad B-AX=\left(\tfrac13,\tfrac13,-\tfrac13\right),\qquad\|B-AX\|=\frac1{\sqrt3}.$$
     - |-
       <p><i>Método geométrico (U p.229):</i></p>
-            $$\langle\operatorname{Col}A\rangle=\langle(1,0,1),(0,1,1)\rangle$$
-            <p>es el plano $x+y-z=0$, de normal $n=(1,1,-1)$.</p>
-            $$\operatorname{Proy}B=B-\frac{B\cdot n}{\|n\|^2}n=(1,1,1)-\frac13(1,1,-1)=\left(\frac23,\frac23,\frac43\right)$$
-            <p>✓. Después se resuelve el sistema compatible $Ax=\operatorname{Proy}B$.</p>
+      $$\langle\operatorname{Col}A\rangle=\langle(1,0,1),(0,1,1)\rangle$$
+      <p>es el plano $x+y-z=0$, de normal $n=(1,1,-1)$.</p>
+      $$\operatorname{Proy}B=B-\frac{B\cdot n}{\|n\|^2}n=(1,1,1)-\frac13(1,1,-1)=\left(\frac23,\frac23,\frac43\right)$$
+      <p>✓. Después se resuelve el sistema compatible $Ax=\operatorname{Proy}B$.</p>
   - receta: |-
       dependencia de columnas ⇒ normales indeterminadas ⇒ $x_p+\operatorname{Nuc}A$; el error y $Ax_0$ no cambian.
 - id: ej-propio-5
@@ -901,17 +1006,24 @@
           $Q$, $R$, $RX=Q^tB$.
   - pasos:
     - |-
-      Gram-Schmidt: $\|a_1\|=2$, $q_1=\frac12(1,1,1,1)$. $a_2\cdot q_1=1$; $e_2=a_2-q_1=\left(-\frac12,\frac12,\frac12,-\frac12\right)$, $\|e_2\|=1$, $q_2=e_2$.
+      <p><b>Gram-Schmidt</b> sobre $a_1=(1,1,1,1)$, $a_2=(0,1,1,0)$:</p>
+      $$\|a_1\|=\sqrt4=2,\qquad q_1=\tfrac12(1,1,1,1).$$
+      $$a_2\cdot q_1=\tfrac12(0+1+1+0)=1,\qquad e_2=a_2-(a_2\cdot q_1)q_1=(0,1,1,0)-\left(\tfrac12,\tfrac12,\tfrac12,\tfrac12\right)=\left(-\tfrac12,\tfrac12,\tfrac12,-\tfrac12\right),$$
+      $$\|e_2\|=\sqrt{4\cdot\tfrac14}=1,\qquad q_2=e_2.$$
     - |-
-      $$R=Q^tA=\begin{pmatrix}q_1\cdot a_1&q_1\cdot a_2\\0&q_2\cdot a_2\end{pmatrix}=\begin{pmatrix}2&1\\0&1\end{pmatrix}.$$
+      <p><b>$R=Q^tA$</b>, entradas $r_{ij}=q_i\cdot a_j$:</p>
+      $$R=\begin{pmatrix}q_1\cdot a_1&q_1\cdot a_2\\0&q_2\cdot a_2\end{pmatrix}=\begin{pmatrix}2&1\\0&\frac12+\frac12\end{pmatrix}=\begin{pmatrix}2&1\\0&1\end{pmatrix}.$$
     - |-
-      $Q^tB=\left(\frac{1+2+4+3}2,\ \frac{-1+2+4-3}2\right)=(5,1)$.
+      <p><b>$Q^tB$</b> con $B=(1,2,4,3)$:</p>
+      $$q_1\cdot B=\frac{1+2+4+3}2=5,\qquad q_2\cdot B=\frac{-1+2+4-3}2=1.$$
     - |-
-      $RX=Q^tB$: $y=1$; $2x+1=5\Rightarrow x=2$. Solución $(2,1)$.
+      <p><b>Sistema triangular</b> $RX=Q^tB$:</p>
+      $$\begin{cases}2x+y=5\\y=1\end{cases}\ \Rightarrow\ y=1,\quad 2x=5-1\Rightarrow x=2.$$
+      <p>Solución: $\boxed{(x,y)=(2,1)}$.</p>
     - |-
-      <p><b>Comprobación con normales:</b></p>
-            $$A^tA=\begin{pmatrix}4&2\\2&2\end{pmatrix},$$
-            <p>$A^tB=(10,6)^t$: $8+2=10$ ✓, $4+2=6$ ✓. Residuo $B-AX=(-1,-1,1,1)$ (ortogonal a $C_1$ y a $C_2$), error $2$.</p>
+      <p><b>Comprobación con las normales:</b></p>
+      $$A^tA=\begin{pmatrix}4&2\\2&2\end{pmatrix},\qquad A^tB=\begin{pmatrix}10\\6\end{pmatrix}:\quad 4\cdot2+2\cdot1=10\ ✓,\quad 2\cdot2+2\cdot1=6\ ✓.$$
+      <p>Residuo $B-AX=(1,2,4,3)-(2,3,3,2)=(-1,-1,1,1)$ (ortogonal a $C_1$ y a $C_2$), error $\sqrt4=2$.</p>
   - receta: |-
       Gram-Schmidt → $Q$; $R=Q^tA$; $Q^tB$; sustitución regresiva. Comprueba con normales.
 - id: autoeval-10

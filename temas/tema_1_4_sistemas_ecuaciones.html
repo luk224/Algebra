@@ -680,11 +680,17 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Es un sistema homogéneo con 2 incógnitas: será indeterminado cuando el rango de $A$ sea menor que 2. Fuerza que todos los menores de orden 2 de la matriz de coeficientes se anulen.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Homogéneo, $m=3$, $n=2$: siempre compatible (Ejercicio 1.30); solo falta ver cuándo es indeterminado, es decir, $\operatorname{rang}(A)<2$ con $A=\begin{pmatrix}a-1&2\\a+b&-1\\b&-4\end{pmatrix}$.</li>
-    <li>El rango no puede ser $0$ (columna 2 no nula), así que hace falta $\operatorname{rang}(A)=1$: los tres menores de orden 2 deben anularse.
-    $$\begin{vmatrix}a-1&2\\a+b&-1\end{vmatrix}=-3a-2b+1=0,\quad\begin{vmatrix}a-1&2\\b&-4\end{vmatrix}=-4a-2b+4=0,\quad\begin{vmatrix}a+b&-1\\b&-4\end{vmatrix}=-4a-3b=0.$$</li>
-    <li>Restando las dos primeras: $a-3=0\Rightarrow a=3$; sustituyendo en la primera: $b=-4$. Se comprueba en la tercera: $-12+12=0$ ✓.</li>
-    <li>$a+b=3-4=-1$. <b>Respuesta: B.</b></li>
+    <li><p>Sistema <b>homogéneo</b> de $m=3$ ecuaciones y $n=2$ incógnitas: siempre compatible (Ejercicio 1.30). Solo falta ver cuándo es indeterminado, es decir, cuándo $\operatorname{rang}(A)\lt2$, con</p>
+$$A=\begin{pmatrix}a-1&2\\a+b&-1\\b&-4\end{pmatrix}.$$</li>
+    <li><p>El rango no puede ser $0$ (la columna 2 no es nula), así que hace falta $\operatorname{rang}(A)=1$: <b>los tres menores de orden 2 deben anularse</b>. Los calculo:</p>
+$$\begin{vmatrix}a-1&2\\a+b&-1\end{vmatrix}=-(a-1)-2(a+b)=-3a-2b+1,$$
+$$\begin{vmatrix}a-1&2\\b&-4\end{vmatrix}=-4(a-1)-2b=-4a-2b+4,$$
+$$\begin{vmatrix}a+b&-1\\b&-4\end{vmatrix}=-4(a+b)+b=-4a-3b.$$</li>
+    <li><p>Igualo los dos primeros a cero y resto la segunda ecuación de la primera:</p>
+$$\begin{cases}-3a-2b+1=0\\-4a-2b+4=0\end{cases}\ \Rightarrow\ (-3a+4a)+(1-4)=0\ \Rightarrow\ a=3.$$
+<p>En la primera: $-9-2b+1=0\Rightarrow b=-4$. Compruebo el tercer menor: $-4\cdot3-3\cdot(-4)=-12+12=0$ ✓.</p></li>
+    <li><p>Solo para $a=3$, $b=-4$ es indeterminado, y entonces</p>
+$$a+b=3-4=-1.\qquad\textbf{Respuesta: B.}$$</li>
   </ol>
   <div class="box warn" style="margin-top:.6em"><span class="h">Matiz</span><p>B es una condición <b>necesaria</b>, no suficiente: $a=0,b=-1$ también cumple $a+b=-1$ pero el menor $\begin{vmatrix}-1&2\\-1&-1\end{vmatrix}=3\neq0$ y el sistema es determinado. La única pareja que realmente da rango 1 es $a=3,b=-4$.</p></div>
   <div class="recipe"><b>Receta:</b> homogéneo con $n$ incógnitas: indeterminado $\iff\operatorname{rang}(A)\lt n$. Si $A$ no es cuadrada, anular <b>todos</b> los menores de orden $n$ y resolver ese sistema de parámetros.</div>
@@ -698,11 +704,22 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Estudia el rango de $A$ y el de la ampliada según $a$ y $b$. Empieza por el determinante de $A$ (cuadrada $3\times3$) para separar los valores que dan el caso determinado.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$A=\begin{pmatrix}2&3&-1\\b&a&2\\5&5&1\end{pmatrix}$, $n=3$. Desarrollando por la primera fila: $|A|=7a-8b+10$.</li>
-    <li>$\operatorname{rang}(A)\ge2$ siempre (el menor $\begin{vmatrix}2&3\\5&5\end{vmatrix}=-5\neq0$ no depende de los parámetros).</li>
-    <li><b>A)</b> $a=2,b\neq3$: $|A|=8(3-b)\neq0\Rightarrow$ determinado, no indeterminado. <b>Falsa.</b></li>
-    <li><b>B)</b> $a\neq2,b=3$: $|A|=7(a-2)\neq0\Rightarrow\operatorname{rang}(A)=3=\operatorname{rang}(A\mid B)=n\Rightarrow$ compatible determinado. <b>Cierta.</b></li>
-    <li><b>C)</b> $a=2,b=5$: $|A|=14-40+10=-16\neq0\Rightarrow$ determinado, no incompatible. <b>Falsa.</b></li>
+    <li><p>Matriz de coeficientes y ampliada ($n=3$):</p>
+$$A=\begin{pmatrix}2&3&-1\\b&a&2\\5&5&1\end{pmatrix},\qquad B=\begin{pmatrix}2\\0\\0\end{pmatrix}.$$</li>
+    <li><p><b>Determinante</b>, desarrollando por la primera fila (signos $+,-,+$):</p>
+$$|A|=2\begin{vmatrix}a&2\\5&1\end{vmatrix}-3\begin{vmatrix}b&2\\5&1\end{vmatrix}+(-1)\begin{vmatrix}b&a\\5&5\end{vmatrix}=2(a-10)-3(b-10)-(5b-5a)$$
+$$=2a-20-3b+30-5b+5a=7a-8b+10.$$</li>
+    <li><p>$\operatorname{rang}(A)\ge2$ siempre: el menor de las filas 1, 3 y columnas 1, 2 no depende de los parámetros:</p>
+$$\begin{vmatrix}2&3\\5&5\end{vmatrix}=10-15=-5\neq0.$$</li>
+    <li><p><b>A)</b> $a=2$, $b\neq3$:</p>
+$$|A|=14-8b+10=24-8b=8(3-b)\neq0\ \Rightarrow\ \operatorname{rang}A=3=n:$$
+<p>compatible <b>determinado</b>, no indeterminado. <b>Falsa.</b></p></li>
+    <li><p><b>B)</b> $a\neq2$, $b=3$:</p>
+$$|A|=7a-24+10=7a-14=7(a-2)\neq0\ \Rightarrow\ \operatorname{rang}A=3.$$
+<p>La ampliada es $3\times4$, así que $3\le\operatorname{rang}(A\mid B)\le3$; por Rouché-Frobenius, $\operatorname{rang}A=\operatorname{rang}(A\mid B)=3=n$: compatible determinado. <b>Cierta.</b></p></li>
+    <li><p><b>C)</b> $a=2$, $b=5$:</p>
+$$|A|=14-40+10=-16\neq0\ \Rightarrow\ \text{compatible determinado, no incompatible.}\quad\textbf{Falsa.}$$
+<p><b>Respuesta: B.</b></p></li>
   </ol>
   <p><b>Respuesta: B.</b> (Se puede comprobar además que el único caso realmente indeterminado es $a=b=10$, que anula $|A|$ y hace coincidir los rangos en 2; para el resto de valores que anulan $|A|$ es incompatible.)</p>
   <!-- Aviso de extracción de texto: el PDF pierde el símbolo ≠ al extraer texto (queda «=»); con esa versión mal leída, las opciones A y B parecerían idénticas («a=2,b=3») y llevarían a una conclusión distinta e incorrecta. El enunciado correcto de arriba se verificó contra la página como imagen. -->
@@ -717,13 +734,23 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Una vez clasificado, para cada valor crítico de los parámetros sustituye y resuelve con Gauss ese caso concreto; para los demás, el sistema es determinado y se resuelve en general.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li><b>1.31, caso $a=3,b=-4$</b> (indeterminado): las tres ecuaciones son múltiplos de $x+y=0$ (Teorema 1.5); con $x=\alpha$: $\{(\alpha,-\alpha):\alpha\in\mathbb R\}$.</li>
-    <li><b>1.31, resto de casos:</b> $\operatorname{rang}(A)=2=n\Rightarrow$ solo la solución trivial $\{(0,0)\}$.</li>
-    <li><b>1.32, caso $7a-8b+10\neq0$</b> (determinado, sistema cuadrado con $|A|\neq0$): por Cramer,
-    $$x=\frac{2a-20}{7a-8b+10},\quad y=\frac{20-2b}{7a-8b+10},\quad z=\frac{10b-10a}{7a-8b+10}.$$</li>
-    <li><b>1.32, caso $a=b=10$</b> (indeterminado): la 2ª ecuación es el doble de la 3ª; el sistema equivale a $2x+3y-z=2,\ 5x+5y+z=0$. Con $z=5\mu$: $x+y=-\mu$ y $7x+8y=2$ dan $y=2+7\mu,\ x=-2-8\mu$:
-    $$\{(-2-8\mu,\,2+7\mu,\,5\mu):\mu\in\mathbb R\}.$$</li>
-    <li><b>1.32, caso $7a-8b+10=0$ y $a\neq10$</b> (incompatible): conjunto de soluciones $\varnothing$.</li>
+    <li><p><b>Sistema del 1.31, caso $a=3$, $b=-4$</b> (indeterminado). Sustituyendo, las ecuaciones son</p>
+$$2x+2y=0,\qquad -x-y=0,\qquad -4x-4y=0,$$
+<p>las tres múltiplos de $x+y=0$ (sistema equivalente, Teorema 1.5). Tomo $x=\alpha$ como parámetro:</p>
+$$\{(\alpha,-\alpha):\alpha\in\mathbb R\}.$$</li>
+    <li><p><b>Sistema del 1.31, resto de casos:</b> $\operatorname{rang}(A)=2=n$, compatible determinado; como es homogéneo, la única solución es la trivial $\{(0,0)\}$.</p></li>
+    <li><p><b>Sistema del 1.32, caso $|A|=7a-8b+10\neq0$</b> (cuadrado y regular, compatible determinado). Por la regla de Cramer (U p.33), sustituyo cada columna por $B=(2,0,0)^t$ y desarrollo por esa columna (solo el $2$ de la fila 1 contribuye):</p>
+$$|A_x|=\begin{vmatrix}2&3&-1\\0&a&2\\0&5&1\end{vmatrix}=2(a-10)=2a-20,\qquad|A_y|=\begin{vmatrix}2&2&-1\\b&0&2\\5&0&1\end{vmatrix}=-2(b-10)=20-2b,$$
+$$|A_z|=\begin{vmatrix}2&3&2\\b&a&0\\5&5&0\end{vmatrix}=2(5b-5a)=10b-10a.$$
+$$x=\frac{2a-20}{7a-8b+10},\qquad y=\frac{20-2b}{7a-8b+10},\qquad z=\frac{10b-10a}{7a-8b+10}.$$</li>
+    <li><p><b>Sistema del 1.32, caso $7a-8b+10=0$.</b> Ahora $\operatorname{rang}A=2$ (el menor $-5$). Para la ampliada miro los menores de orden 3 que contienen la columna $B$; son, salvo signo, los $|A_x|,|A_y|,|A_z|$ anteriores: $2a-20$, $20-2b$, $10b-10a$.</p>
+<ul><li>Si $a\neq10$: $|A_x|=2a-20\neq0$, $\operatorname{rang}(A\mid B)=3\neq2$: <b>incompatible</b>, conjunto de soluciones $\varnothing$.</li>
+<li>Si $a=10$: de $70-8b+10=0$ sale $b=10$, y los tres menores valen $0$: $\operatorname{rang}(A\mid B)=2=\operatorname{rang}A\lt3$, <b>compatible indeterminado</b>.</li></ul></li>
+    <li><p><b>Caso $a=b=10$.</b> La 2ª ecuación $10x+10y+2z=0$ es el doble de la 3ª $5x+5y+z=0$, así que se suprime:</p>
+$$\begin{cases}2x+3y-z=2\\5x+5y+z=0\end{cases}$$
+<p>Tomo $z=5\mu$ (múltiplo de 5 para evitar fracciones). La 2ª da $5x+5y=-5\mu$, es decir $x+y=-\mu$; la 1ª da $2x+3y=2+5\mu$. Restando el doble de la primera:</p>
+$$(2x+3y)-2(x+y)=2+5\mu+2\mu\ \Rightarrow\ y=2+7\mu,\qquad x=-\mu-y=-2-8\mu.$$
+$$\{(-2-8\mu,\ 2+7\mu,\ 5\mu):\mu\in\mathbb R\}.$$</li>
   </ol>
   <div class="recipe"><b>Receta:</b> primero clasifica por rangos; determinado cuadrado → Cramer o Gauss; indeterminado → elimina ecuaciones redundantes, escalona y toma como parámetros las incógnitas sin pivote; incompatible → $\varnothing$.</div>
   <p><b>Error típico:</b> aplicar Cramer con $|A|=0$, u olvidar mencionar el caso incompatible ($\varnothing$) al dar la lista completa según los parámetros.</p>
@@ -736,11 +763,19 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Dos sistemas son equivalentes si tienen exactamente las mismas soluciones. Resuelve (o escalona) cada uno y compara los conjuntos de soluciones.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Dos sistemas son equivalentes si tienen las mismas soluciones (Definición 1.7); basta llevar una ampliada a la otra por operaciones elementales (Teorema 1.5).</li>
-    <li>$S_1\equiv S_2$: partiendo de $(A_1\mid B_1)$, con $F_1\to F_1+F_2$, luego $F_2\to2F_2$, luego $F_3\to F_3-F_1$, se llega exactamente a $(A_2\mid B_2)$.</li>
-    <li>$S_1\equiv S_3$: la tercera ecuación de $S_1$ es combinación de las otras dos, $E_3=3E_1+2E_2$ (se comprueba restando). Con $F_3\to F_3-3F_1$ y $F_3\to F_3-2F_2$ queda la ecuación $0=0$, que se puede suprimir sin cambiar las soluciones: queda exactamente $S_3$.</li>
-    <li>Resolviendo $S_3$ ($E_1-2E_2$ da $z=0$, y $x+2y=-1$): soluciones de $S_1,S_2,S_3$: $\{(-1-2\lambda,\lambda,0):\lambda\in\mathbb R\}$.</li>
-    <li>$S_4$ tiene solo dos incógnitas $(x,y)$: sus soluciones no viven en el mismo espacio que las de $S_1,S_2,S_3$ (ternas $(x,y,z)$); no es equivalente a ninguno.</li>
+    <li><p>Dos sistemas son equivalentes si tienen las mismas soluciones (Definición 1.7); basta llevar una ampliada a la otra por operaciones elementales (Teorema 1.5).</p></li>
+    <li><p><b>$S_1\equiv S_2$.</b> Parto de $(A_1\mid B_1)$. $F_1\to F_1+F_2$ da $(2+1,\,4+2,\,-3-1\mid-2-1)=(3,6,-4\mid-3)$; $F_2\to2F_2$ da $(2,4,-2\mid-2)$:</p>
+$$\left(\begin{array}{ccc|c}2&4&-3&-2\\1&2&-1&-1\\8&16&-11&-8\end{array}\right)\underset{F_1\to F_1+F_2}{\sim}\left(\begin{array}{ccc|c}3&6&-4&-3\\1&2&-1&-1\\8&16&-11&-8\end{array}\right)\underset{F_2\to2F_2}{\sim}\left(\begin{array}{ccc|c}3&6&-4&-3\\2&4&-2&-2\\8&16&-11&-8\end{array}\right).$$
+<p>$F_3\to F_3-F_1$ da $(8-3,\,16-6,\,-11+4\mid-8+3)=(5,10,-7\mid-5)$:</p>
+$$\underset{F_3\to F_3-F_1}{\sim}\left(\begin{array}{ccc|c}3&6&-4&-3\\2&4&-2&-2\\5&10&-7&-5\end{array}\right)=(A_2\mid B_2).$$</li>
+    <li><p><b>$S_1\equiv S_3$.</b> La tercera ecuación de $S_1$ es combinación de las otras dos:</p>
+$$3E_1+2E_2=3(2,4,-3\mid-2)+2(1,2,-1\mid-1)=(8,16,-11\mid-8)=E_3.$$
+<p>Con $F_3\to F_3-3F_1-2F_2$ la fila 3 queda $(0,0,0\mid0)$, la ecuación $0=0$, que se suprime sin cambiar las soluciones: queda exactamente $S_3$.</p></li>
+    <li><p><b>Soluciones comunes.</b> En $S_3$, $E_1-2E_2$:</p>
+$$(2-2)x+(4-4)y+(-3+2)z=-2+2\ \Rightarrow\ -z=0\ \Rightarrow\ z=0.$$
+<p>Queda $x+2y=-1$; con $y=\lambda$, $x=-1-2\lambda$:</p>
+$$\{(-1-2\lambda,\ \lambda,\ 0):\lambda\in\mathbb R\}\quad\text{para }S_1,S_2,S_3.$$</li>
+    <li><p><b>$S_4$</b> tiene solo dos incógnitas $(x,y)$: sus soluciones son pares, no ternas $(x,y,z)$; no es equivalente a ninguno de los otros.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> para comprobar equivalencia entre sistemas con las mismas incógnitas, escalona (o reduce) ambas ampliadas y compara, o resuelve ambos y compara los conjuntos de soluciones.</div>
   <p><b>Error típico:</b> creer que sistemas con distinto número de ecuaciones no pueden ser equivalentes (las ecuaciones redundantes no cambian el conjunto de soluciones).</p>
@@ -753,9 +788,16 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Cada ecuación cartesiana es una relación entre $x,y,z$ en la que desaparecen $\alpha$ y $\beta$. Cuenta los parámetros para saber cuántas ecuaciones necesitas y elimínalos.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Hay 3 incógnitas y 2 parámetros independientes (la matriz de sus coeficientes $\begin{pmatrix}2&0\\0&1\\1&-1\end{pmatrix}$ tiene rango 2), así que hace falta $3-2=1$ ecuación cartesiana.</li>
-    <li><b>Vía directa:</b> de la 1ª, $\alpha=x/2$; de la 2ª, $\beta=y+1$; sustituyendo en la 3ª: $z=\frac x2-y-1$, es decir, $2z-x+2y=-2$.</li>
-    <li><b>Vía rangos (equivalente):</b> $(x,y,z)$ pertenece al conjunto si el sistema en $\alpha,\beta$ dado por $2\alpha=x,\ \beta=y+1,\ \alpha-\beta=z$ es compatible, es decir, si $\operatorname{rang}\begin{pmatrix}2&0&x\\0&1&y+1\\1&-1&z\end{pmatrix}=2$, lo que equivale a $\det=0$: $2z-x+2(y+1)=0$, la misma ecuación.</li>
+    <li><p>Hay 3 incógnitas y 2 parámetros independientes: la matriz de los coeficientes de $\alpha,\beta$ tiene rango 2,</p>
+$$\begin{pmatrix}2&0\\0&1\\1&-1\end{pmatrix},\qquad\begin{vmatrix}2&0\\0&1\end{vmatrix}=2\neq0,$$
+<p>así que hace falta $3-2=1$ ecuación cartesiana.</p></li>
+    <li><p><b>Vía directa</b> (eliminar parámetros). De la 1ª y la 2ª despejo los parámetros:</p>
+$$\alpha=\frac x2,\qquad\beta=y+1.$$
+<p>Sustituyo en la 3ª:</p>
+$$z=\alpha-\beta=\frac x2-(y+1)\ \Rightarrow\ 2z=x-2y-2\ \Rightarrow\ \boxed{x-2y-2z=2}.$$</li>
+    <li><p><b>Vía rangos (comprobación).</b> $(x,y,z)$ pertenece al conjunto si el sistema $2\alpha=x$, $\beta=y+1$, $\alpha-\beta=z$ en $\alpha,\beta$ es compatible, es decir, si la ampliada $3\times3$ tiene rango 2, o sea determinante nulo. Desarrollando por la primera fila:</p>
+$$\begin{vmatrix}2&0&x\\0&1&y+1\\1&-1&z\end{vmatrix}=2\big(z+(y+1)\big)-0+x\,(0-1)=2z+2y+2-x=0,$$
+<p>que es la misma ecuación $x-2y-2z=2$.</p></li>
   </ol>
   <p>$$\boxed{2z-x+2y=-2}$$</p>
   <div class="recipe"><b>Receta:</b> paramétricas → cartesianas: nº de ecuaciones $=n-$(nº de parámetros independientes); eliminar parámetros por sustitución, o imponer que el sistema en los parámetros sea compatible.</div>
@@ -769,10 +811,15 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Resuelve el sistema por Gauss: las incógnitas que queden libres serán los parámetros, y las demás se escriben en función de ellos. Cuidado con las ecuaciones redundantes.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$(A\mid B)=\left(\begin{array}{ccc|c}1&-1&2&2\\0&1&-3&1\\2&-3&7&3\end{array}\right)$. $F_3\to F_3-2F_1$: $(0,-1,3,-1)$; $F_3\to F_3+F_2$: $(0,0,0,0)$.</li>
-    <li>$\operatorname{rang}(A)=\operatorname{rang}(A\mid B)=2<3$: compatible indeterminado, $1$ parámetro.</li>
-    <li>Columnas con pivote: $x,y$; sin pivote: $z$, que se toma como parámetro, $z=\lambda$.</li>
-    <li>Retrosustitución: $y=1+3\lambda$; $x=2+y-2z=3+\lambda$.</li>
+    <li><p>Ampliada y ceros en la columna 1: $F_3\to F_3-2F_1$ da $(2-2,\,-3+2,\,7-4\mid3-4)=(0,-1,3\mid-1)$:</p>
+$$\left(\begin{array}{ccc|c}1&-1&2&2\\0&1&-3&1\\2&-3&7&3\end{array}\right)\ \underset{F_3\to F_3-2F_1}{\sim}\ \left(\begin{array}{ccc|c}1&-1&2&2\\0&1&-3&1\\0&-1&3&-1\end{array}\right).$$</li>
+    <li><p>Cero bajo el pivote de la fila 2: $F_3\to F_3+F_2$ da $(0,0,0\mid0)$:</p>
+$$\underset{F_3\to F_3+F_2}{\sim}\ \left(\begin{array}{ccc|c}1&-1&2&2\\0&1&-3&1\\0&0&0&0\end{array}\right).$$</li>
+    <li><p>$\operatorname{rang}(A)=\operatorname{rang}(A\mid B)=2\lt3$: compatible indeterminado con $3-2=1$ parámetro. Las columnas con pivote son las de $x,y$; la de $z$ no tiene pivote, así que $z=\lambda$.</p></li>
+    <li><p>Sustitución hacia atrás:</p>
+$$y-3z=1\ \Rightarrow\ y=1+3\lambda,$$
+$$x-y+2z=2\ \Rightarrow\ x=2+y-2z=2+1+3\lambda-2\lambda=3+\lambda.$$
+$$\boxed{x=3+\lambda,\quad y=1+3\lambda,\quad z=\lambda,\qquad\lambda\in\mathbb R.}$$</li>
   </ol>
   <p>$$\begin{cases}x=3+\lambda\\y=1+3\lambda\\z=\lambda\end{cases}\quad\lambda\in\mathbb R$$</p>
   <div class="recipe"><b>Receta:</b> cartesianas → paramétricas: escalona la ampliada, comprueba compatibilidad, toma como parámetros las incógnitas de columnas <b>sin pivote</b> y despeja el resto de abajo arriba.</div>
@@ -786,12 +833,21 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Forma la matriz ampliada y escalónala por filas con operaciones elementales; después despeja desde la última ecuación hacia arriba.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$(A\mid B)=\left(\begin{array}{ccc|c}2&-1&1&8\\-1&1&-3&2\\2&-3&5&3\end{array}\right)$. Normalizar $F_1\to\frac12F_1$: $(1,-\frac12,\frac12,4)$.</li>
-    <li>$F_2\to F_2+F_1$: $(0,\frac12,-\frac52,6)$; $F_3\to F_3-2F_1$: $(0,-2,4,-5)$.</li>
-    <li>Normalizar $F_2\to2F_2$: $(0,1,-5,12)$; anular debajo: $F_3\to F_3+2F_2$: $(0,0,-6,19)$.</li>
-    <li>Normalizar $F_3\to-\frac16F_3$: $(0,0,1,-\frac{19}{6})$:
-    $$\left(\begin{array}{ccc|c}1&-\frac12&\frac12&4\\0&1&-5&12\\0&0&1&-\frac{19}{6}\end{array}\right).$$</li>
-    <li>Tres pivotes: compatible determinado. Retrosustitución: $z=-\frac{19}{6}$; $y=12+5z=-\frac{23}{6}$; $x=4+\frac12y-\frac12z=\frac{11}{3}$.</li>
+    <li><p>Ampliada. Normalizo el primer pivote con $F_1\to\frac12F_1$: $(1,-\frac12,\frac12\mid4)$:</p>
+$$\left(\begin{array}{ccc|c}2&-1&1&8\\-1&1&-3&2\\2&-3&5&3\end{array}\right)\ \underset{F_1\to\frac12F_1}{\sim}\ \left(\begin{array}{ccc|c}1&-\frac12&\frac12&4\\-1&1&-3&2\\2&-3&5&3\end{array}\right).$$</li>
+    <li><p>Ceros en la columna 1:</p>
+$$F_2+F_1=\left(0,\ 1-\tfrac12,\ -3+\tfrac12\ \middle|\ 2+4\right)=\left(0,\tfrac12,-\tfrac52\ \middle|\ 6\right),\qquad F_3-2F_1=(0,\ -3+1,\ 5-1\mid3-8)=(0,-2,4\mid-5),$$
+$$\underset{F_3\to F_3-2F_1}{\underset{F_2\to F_2+F_1}{\sim}}\ \left(\begin{array}{ccc|c}1&-\frac12&\frac12&4\\0&\frac12&-\frac52&6\\0&-2&4&-5\end{array}\right).$$</li>
+    <li><p>Normalizo el segundo pivote ($F_2\to2F_2$: $(0,1,-5\mid12)$) y hago cero debajo ($F_3\to F_3+2F_2$: $(0,\,0,\,4-10\mid-5+24)=(0,0,-6\mid19)$):</p>
+$$\underset{F_2\to2F_2}{\sim}\ \left(\begin{array}{ccc|c}1&-\frac12&\frac12&4\\0&1&-5&12\\0&-2&4&-5\end{array}\right)\ \underset{F_3\to F_3+2F_2}{\sim}\ \left(\begin{array}{ccc|c}1&-\frac12&\frac12&4\\0&1&-5&12\\0&0&-6&19\end{array}\right).$$</li>
+    <li><p>Normalizo el tercer pivote ($F_3\to-\frac16F_3$):</p>
+$$\underset{F_3\to-\frac16F_3}{\sim}\ \left(\begin{array}{ccc|c}1&-\frac12&\frac12&4\\0&1&-5&12\\0&0&1&-\frac{19}{6}\end{array}\right).$$
+<p>Tres pivotes: $\operatorname{rang}A=\operatorname{rang}(A\mid B)=3=n$, compatible determinado.</p></li>
+    <li><p>Sustitución hacia atrás:</p>
+$$z=-\frac{19}{6},$$
+$$y=12+5z=12-\frac{95}{6}=\frac{72-95}{6}=-\frac{23}{6},$$
+$$x=4+\frac12y-\frac12z=4-\frac{23}{12}+\frac{19}{12}=4-\frac{4}{12}=\frac{11}{3}.$$
+$$\boxed{(x,y,z)=\left(\frac{11}3,\ -\frac{23}6,\ -\frac{19}6\right)}$$</li>
   </ol>
   <p>$$\boxed{x=\tfrac{11}{3},\ y=-\tfrac{23}{6},\ z=-\tfrac{19}{6}}$$</p>
   <div class="recipe"><b>Receta:</b> Gauss por columnas: (i) pivote no nulo, intercambiando filas si hace falta; (ii) normalizarlo; (iii) anular lo de debajo; al final, retrosustitución.</div>
@@ -805,12 +861,16 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>$L$ guarda los multiplicadores con los que se anula cada columna al escalonar $A$ sin intercambiar filas. Calcula $U$ y fíjate en el multiplicador de cada operación (y en su signo).</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$L$ debe ser triangular inferior <b>con unos en la diagonal</b>: B tiene $-1$ en $(1,1)$, y C tiene un $0$ en la diagonal y un $1$ por encima: ambas descartadas por definición.</li>
-    <li>PASO 1, hallar $U$ (solo reemplazos, sin normalizar): $F_2\to F_2+F_1$ da $(0,4,-4)$; $F_3\to F_3-3F_1$ da $(0,-7,1)$; $F_3\to F_3+\frac74F_2$ da $(0,0,-6)$:
-    $$U=\begin{pmatrix}1&2&-1\\0&4&-4\\0&0&-6\end{pmatrix}.$$
-    Sin intercambios de fila: la factorización existe (y es única, porque $\det A=-24\neq0$).</li>
-    <li>PASO 2, hallar $L$: en cada posición, el multiplicador usado con el signo cambiado: $F_2\to F_2+F_1$ (multiplicador $+1$) $\Rightarrow l_{21}=-1$; $F_3\to F_3-3F_1$ (multiplicador $-3$) $\Rightarrow l_{31}=3$; $F_3\to F_3+\frac74F_2$ (multiplicador $+\frac74$) $\Rightarrow l_{32}=-\frac74$:
-    $$L=\begin{pmatrix}1&0&0\\-1&1&0\\3&-\frac74&1\end{pmatrix}.$$</li>
+    <li><p>$L$ debe ser triangular inferior <b>con unos en la diagonal</b>: B tiene $-1$ en la posición $(1,1)$, y C tiene un $0$ en la diagonal y un $1$ por encima de ella. Ambas quedan descartadas por definición.</p></li>
+    <li><p><b>PASO 1, hallar $U$</b> (solo reemplazos, sin normalizar). Ceros en la columna 1 con el pivote $1$:</p>
+$$F_2+F_1=(-1+1,\ 2+2,\ -3-1)=(0,4,-4),\qquad F_3-3F_1=(3-3,\ -1-6,\ -2+3)=(0,-7,1),$$
+$$\begin{pmatrix}1&2&-1\\-1&2&-3\\3&-1&-2\end{pmatrix}\ \underset{F_3\to F_3-3F_1}{\underset{F_2\to F_2+F_1}{\sim}}\ \begin{pmatrix}1&2&-1\\0&4&-4\\0&-7&1\end{pmatrix}.$$</li>
+    <li><p>Cero bajo el pivote $4$: el multiplicador es $\frac{-7}{4}$, es decir, $F_3\to F_3+\frac74F_2$:</p>
+$$F_3+\tfrac74F_2=\left(0,\ -7+7,\ 1-7\right)=(0,0,-6),\qquad U=\begin{pmatrix}1&2&-1\\0&4&-4\\0&0&-6\end{pmatrix}.$$
+<p>No ha hecho falta intercambiar filas: la factorización existe, y es única porque $\det A=\det U=1\cdot4\cdot(-6)=-24\neq0$.</p></li>
+    <li><p><b>PASO 2, hallar $L$.</b> En la posición $(i,j)$ va el número $\lambda$ de la operación escrita como $F_i\to F_i-\lambda F_j$:</p>
+$$F_2\to F_2-(-1)F_1\Rightarrow\ell_{21}=-1,\qquad F_3\to F_3-3F_1\Rightarrow\ell_{31}=3,\qquad F_3\to F_3-\left(-\tfrac74\right)F_2\Rightarrow\ell_{32}=-\tfrac74.$$
+$$L=\begin{pmatrix}1&0&0\\-1&1&0\\3&-\frac74&1\end{pmatrix}.\qquad\textbf{Respuesta: A.}$$</li>
   </ol>
   <p><b>Respuesta: A.</b> (Comprobación: la fila 3 de $LU$ da $(3,-1,-2)$, la fila 3 de $A$ ✓.)</p>
   <div class="recipe"><b>Receta:</b> $LU$ sin intercambios: triangulariza $A$ con reemplazos $F_i\to F_i+\lambda F_j$ ($j\lt i$, sin normalizar) para obtener $U$; en $L$ (unos en la diagonal) coloca $-\lambda$ en la posición $(i,j)$ correspondiente.</div>
@@ -824,10 +884,17 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Hay dos parámetros. Calcula el determinante de $A$ y estudia aparte los valores que lo anulan, comparando entonces el rango de $A$ con el de la ampliada.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$A=\begin{pmatrix}1&b&1\\0&1&a\\1&b-1&2\end{pmatrix}$; $\operatorname{rang}(A)\ge2$ siempre (el menor $\begin{vmatrix}1&b\\0&1\end{vmatrix}=1\neq0$).</li>
-    <li>$|A|$: $F_3\to F_3-F_1$ da $\begin{vmatrix}1&b&1\\0&1&a\\0&-1&1\end{vmatrix}=a+1$. Indeterminado exige $\operatorname{rang}(A)<3$, es decir $a=-1$ (esto ya descarta B).</li>
-    <li>Con $a=-1$, los otros tres menores de orden 3 de la ampliada que usan la columna $B$ valen (columnas 2,3,4): $-b(b+1)$; (columnas 1,3,4): $-b$; (columnas 1,2,4): $b$. Los tres se anulan a la vez si y solo si $b=0$. Así, con $a=-1$: $b=0\Rightarrow\operatorname{rang}(A\mid B)=2=\operatorname{rang}(A)\Rightarrow$ indeterminado; $b\neq0\Rightarrow\operatorname{rang}(A\mid B)=3\neq2\Rightarrow$ incompatible.</li>
-    <li>La condición real es exactamente $a=-1$ <b>y</b> $b=0$, que no coincide con ninguna de A ($b\neq0$, incompatible), B (determinado) ni C ($a=b=-1$, que también da $b\neq0$, incompatible).</li>
+    <li><p>Matrices del sistema:</p>
+$$A=\begin{pmatrix}1&b&1\\0&1&a\\1&b-1&2\end{pmatrix},\qquad(A\mid B)=\left(\begin{array}{ccc|c}1&b&1&1\\0&1&a&b\\1&b-1&2&1\end{array}\right).$$
+<p>$\operatorname{rang}(A)\ge2$ siempre, por el menor $\begin{vmatrix}1&b\\0&1\end{vmatrix}=1\neq0$.</p></li>
+    <li><p><b>Determinante.</b> $F_3\to F_3-F_1$ no lo cambia; después desarrollo por la columna 1:</p>
+$$|A|=\begin{vmatrix}1&b&1\\0&1&a\\0&-1&1\end{vmatrix}=1\cdot\begin{vmatrix}1&a\\-1&1\end{vmatrix}=1+a.$$
+<p>Indeterminado exige $\operatorname{rang}(A)\lt3$, es decir, $a=-1$ (esto ya descarta B). Con $a=-1$, $\operatorname{rang}A=2$.</p></li>
+    <li><p><b>Rango de la ampliada con $a=-1$.</b> Tomo el menor de las columnas 1, 2 y 4; con $F_3\to F_3-F_1$ y desarrollando por la columna 1:</p>
+$$\begin{vmatrix}1&b&1\\0&1&b\\1&b-1&1\end{vmatrix}=\begin{vmatrix}1&b&1\\0&1&b\\0&-1&0\end{vmatrix}=1\cdot\begin{vmatrix}1&b\\-1&0\end{vmatrix}=b.$$
+<ul><li>Si $b\neq0$: ese menor es no nulo, $\operatorname{rang}(A\mid B)=3\neq2$: <b>incompatible</b>.</li>
+<li>Si $b=0$: la columna $B=(1,0,1)^t$ coincide con la columna 1 de $A$, así que añadirla no sube el rango: $\operatorname{rang}(A\mid B)=2=\operatorname{rang}A\lt3$, <b>compatible indeterminado</b>.</li></ul></li>
+    <li><p>La condición es exactamente $a=-1$ <b>y</b> $b=0$, que no coincide con A ($b\neq0$: incompatible), ni con B ($a\neq-1$: determinado), ni con C ($a=b=-1$: $b\neq0$, incompatible). <b>Respuesta: D.</b></p></li>
   </ol>
   <p><b>Respuesta: D.</b></p>
   <!-- Aviso de extracción de texto: el PDF pierde el símbolo ≠, así que A y B quedarían idénticas en el texto extraído. El enunciado correcto, verificado en la página como imagen, distingue A (b≠0) de B (a≠-1, b≠0); la respuesta correcta es D porque la condición exacta (a=-1, b=0) no aparece entre A-C. -->
@@ -842,11 +909,20 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Escalona la ampliada dejando los parámetros en los pivotes solo cuando no puedas evitarlo; los valores que anulen un pivote te marcan los casos que hay que discutir por separado.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Escalonar solo con reemplazos (sin dividir por expresiones con parámetros): $(A\mid B)\xrightarrow{F_3\to F_3-F_1}\left(\begin{array}{ccc|c}1&b&1&1\\0&1&a&b\\0&-1&1&0\end{array}\right)\xrightarrow{F_3\to F_3+F_2}\left(\begin{array}{ccc|c}1&b&1&1\\0&1&a&b\\0&0&1+a&b\end{array}\right)$.</li>
-    <li>Sistema equivalente: $x+by+z=1,\ y+az=b,\ (1+a)z=b$. La discusión gira en torno al último pivote, $1+a$.</li>
-    <li><b>$a\neq-1$:</b> tres pivotes, compatible determinado: $z=\frac b{1+a}$; $y=\frac b{1+a}$; $x=\frac{1+a-b^2-b}{1+a}$.</li>
-    <li><b>$a=-1$, $b\neq0$:</b> última fila $(0,0,0\mid b)$ con $b\neq0$: incompatible.</li>
-    <li><b>$a=-1$, $b=0$:</b> última fila nula: compatible indeterminado, $x+z=1,\ y-z=0$; con $z=\alpha$: $x=1-\alpha,\ y=\alpha,\ z=\alpha$.</li>
+    <li><p>Escalono solo con reemplazos (sin dividir por expresiones con parámetros). $F_3\to F_3-F_1$ da $(0,\,b-1-b,\,2-1\mid1-1)=(0,-1,1\mid0)$:</p>
+$$\left(\begin{array}{ccc|c}1&b&1&1\\0&1&a&b\\1&b-1&2&1\end{array}\right)\ \underset{F_3\to F_3-F_1}{\sim}\ \left(\begin{array}{ccc|c}1&b&1&1\\0&1&a&b\\0&-1&1&0\end{array}\right).$$</li>
+    <li><p>$F_3\to F_3+F_2$ da $(0,0,1+a\mid b)$:</p>
+$$\underset{F_3\to F_3+F_2}{\sim}\ \left(\begin{array}{ccc|c}1&b&1&1\\0&1&a&b\\0&0&1+a&b\end{array}\right).$$
+<p>Sistema equivalente: $x+by+z=1$, $y+az=b$, $(1+a)z=b$. La discusión depende del último pivote, $1+a$.</p></li>
+    <li><p><b>Caso $a\neq-1$:</b> tres pivotes, $\operatorname{rang}A=\operatorname{rang}(A\mid B)=3$, compatible determinado. Sustitución hacia atrás:</p>
+$$z=\frac{b}{1+a},$$
+$$y=b-az=b-\frac{ab}{1+a}=\frac{b(1+a)-ab}{1+a}=\frac{b}{1+a},$$
+$$x=1-by-z=1-\frac{b^2}{1+a}-\frac{b}{1+a}=\frac{1+a-b^2-b}{1+a}.$$</li>
+    <li><p><b>Caso $a=-1$, $b\neq0$:</b> la última fila es $(0,0,0\mid b)$ con $b\neq0$, la ecuación $0=b$: $\operatorname{rang}A=2\neq3=\operatorname{rang}(A\mid B)$, <b>incompatible</b>.</p></li>
+    <li><p><b>Caso $a=-1$, $b=0$:</b> la última fila es nula, $\operatorname{rang}A=\operatorname{rang}(A\mid B)=2\lt3$, compatible indeterminado. Quedan</p>
+$$x+z=1,\qquad y-z=0.$$
+<p>$z$ no tiene pivote: $z=\alpha$, y entonces $y=\alpha$, $x=1-\alpha$:</p>
+$$(x,y,z)=(1-\alpha,\ \alpha,\ \alpha),\qquad\alpha\in\mathbb R.$$</li>
   </ol>
   <table><tr><th>Valores</th><th>$\operatorname{rang}A$</th><th>$\operatorname{rang}(A\mid B)$</th><th>Tipo</th></tr>
   <tr><td>$a\neq-1$</td><td>3</td><td>3</td><td>Compatible determinado</td></tr>
@@ -912,13 +988,19 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Factoriza $A=LU$ sin normalizar pivotes y resuelve en dos tiempos: primero un sistema triangular con $L$ y después otro con $U$.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>PASO 1, $U$ (reemplazos sin normalizar): $F_2\to F_2-\frac12F_1$: $(0,-2,-1)$; $F_3\to F_3-\frac32F_1$: $(0,10,-1)$; $F_3\to F_3+5F_2$: $(0,0,-6)$:
-    $$U=\begin{pmatrix}2&-2&4\\0&-2&-1\\0&0&-6\end{pmatrix}.$$
-    Sin intercambios: $\det A=\det U=2(-2)(-6)=24\neq0$, la factorización existe y es única.</li>
-    <li>PASO 2, $L$ (multiplicadores con signo cambiado): $l_{21}=\frac12,\ l_{31}=\frac32,\ l_{32}=-5$:
-    $$L=\begin{pmatrix}1&0&0\\\frac12&1&0\\\frac32&-5&1\end{pmatrix}.$$</li>
-    <li>Resolver $LY=B$ (progresiva): $y_1=0$; $\frac12y_1+y_2=-5\Rightarrow y_2=-5$; $\frac32y_1-5y_2+y_3=7\Rightarrow y_3=7-25=-18$: $Y=(0,-5,-18)^t$.</li>
-    <li>Resolver $UX=Y$ (retrosustitución): $-6z=-18\Rightarrow z=3$; $-2y-z=-5\Rightarrow y=1$; $2x-2y+4z=0\Rightarrow x=-5$.</li>
+    <li><p><b>PASO 1, hallar $U$</b> (reemplazos sin normalizar). Ceros en la columna 1 con el pivote $2$:</p>
+$$F_2-\tfrac12F_1=(1-1,\ -3+1,\ 1-2)=(0,-2,-1),\qquad F_3-\tfrac32F_1=(3-3,\ 7+3,\ 5-6)=(0,10,-1),$$
+$$\begin{pmatrix}2&-2&4\\1&-3&1\\3&7&5\end{pmatrix}\ \underset{F_3\to F_3-\frac32F_1}{\underset{F_2\to F_2-\frac12F_1}{\sim}}\ \begin{pmatrix}2&-2&4\\0&-2&-1\\0&10&-1\end{pmatrix}.$$</li>
+    <li><p>Cero bajo el pivote $-2$: multiplicador $\frac{10}{-2}=-5$, es decir $F_3\to F_3+5F_2$:</p>
+$$F_3+5F_2=(0,\ 10-10,\ -1-5)=(0,0,-6),\qquad U=\begin{pmatrix}2&-2&4\\0&-2&-1\\0&0&-6\end{pmatrix}.$$
+<p>Sin intercambios; $\det A=\det U=2\cdot(-2)\cdot(-6)=24\neq0$: la factorización existe y es única.</p></li>
+    <li><p><b>PASO 2, hallar $L$</b>: en $(i,j)$ el $\lambda$ de $F_i\to F_i-\lambda F_j$, es decir $\ell_{21}=\frac12$, $\ell_{31}=\frac32$, $\ell_{32}=-5$:</p>
+$$L=\begin{pmatrix}1&0&0\\\frac12&1&0\\\frac32&-5&1\end{pmatrix}.$$</li>
+    <li><p><b>Resolver $LY=B$</b> (sustitución progresiva), con $B=(0,-5,7)^t$:</p>
+$$\begin{cases}y_1=0\\\frac12y_1+y_2=-5\\\frac32y_1-5y_2+y_3=7\end{cases}\ \Rightarrow\ y_1=0,\quad y_2=-5,\quad y_3=7+5y_2=7-25=-18.$$</li>
+    <li><p><b>Resolver $UX=Y$</b> (sustitución hacia atrás), $Y=(0,-5,-18)^t$:</p>
+$$\begin{cases}2x-2y+4z=0\\-2y-z=-5\\-6z=-18\end{cases}\ \Rightarrow\ z=3,\quad -2y=-5+3\Rightarrow y=1,\quad 2x=2-12\Rightarrow x=-5.$$
+$$\boxed{X=(-5,1,3)^t}$$</li>
   </ol>
   <p>$$\boxed{X=(-5,\,1,\,3)^t}$$ Comprobación: $2(-5)-2(1)+4(3)=0$ ✓; $-5-3+3=-5$ ✓; $-15+7+15=7$ ✓.</p>
   <div class="recipe"><b>Receta:</b> $AX=B$ con $LU$ ya conocidas: (1) $U$ por reemplazos; (2) $L$ con los multiplicadores cambiados de signo; (3) $LY=B$ de arriba abajo; (4) $UX=Y$ de abajo arriba.</div>
@@ -934,10 +1016,17 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Calcula el determinante de la matriz de coeficientes: los valores de $k$ que lo anulan son los casos especiales que hay que estudiar uno a uno.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$A=\begin{pmatrix}1&k\\k&1\end{pmatrix}$, $|A|=1-k^2=(1-k)(1+k)$.</li>
-    <li><b>$k\neq\pm1$:</b> $|A|\neq0$: compatible determinado. Por Cramer, $x=y=\dfrac1{1+k}$.</li>
-    <li><b>$k=1$:</b> ambas ecuaciones son $x+y=1$: rango 1, compatible indeterminado; $(x,y)=(1-\lambda,\lambda)$: rectas coincidentes (§2).</li>
-    <li><b>$k=-1$:</b> $x-y=1,\ -x+y=1$; sumando, $0=2$: incompatible. Rectas paralelas (§2).</li>
+    <li><p>Matriz de coeficientes y su determinante:</p>
+$$A=\begin{pmatrix}1&k\\k&1\end{pmatrix},\qquad|A|=1\cdot1-k\cdot k=1-k^2=(1-k)(1+k).$$
+<p>Se anula en $k=1$ y $k=-1$.</p></li>
+    <li><p><b>Caso $k\neq\pm1$:</b> $|A|\neq0$, compatible determinado. Por Cramer:</p>
+$$x=\frac{\begin{vmatrix}1&k\\1&1\end{vmatrix}}{1-k^2}=\frac{1-k}{(1-k)(1+k)}=\frac1{1+k},\qquad y=\frac{\begin{vmatrix}1&1\\k&1\end{vmatrix}}{1-k^2}=\frac{1-k}{(1-k)(1+k)}=\frac1{1+k}.$$</li>
+    <li><p><b>Caso $k=1$:</b> las dos ecuaciones son $x+y=1$; escalonando:</p>
+$$\left(\begin{array}{cc|c}1&1&1\\1&1&1\end{array}\right)\ \underset{F_2\to F_2-F_1}{\sim}\ \left(\begin{array}{cc|c}1&1&1\\0&0&0\end{array}\right).$$
+<p>Rangos $1=1\lt2$: compatible indeterminado; con $y=\lambda$, $(x,y)=(1-\lambda,\lambda)$. Son rectas coincidentes (§2).</p></li>
+    <li><p><b>Caso $k=-1$:</b></p>
+$$\left(\begin{array}{cc|c}1&-1&1\\-1&1&1\end{array}\right)\ \underset{F_2\to F_2+F_1}{\sim}\ \left(\begin{array}{cc|c}1&-1&1\\0&0&2\end{array}\right).$$
+<p>La fila 2 dice $0=2$: $\operatorname{rang}A=1\neq2=\operatorname{rang}(A\mid B)$, incompatible. Rectas paralelas (§2).</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> con parámetros, calcula primero $|A|$ factorizado; en cada raíz, compara rangos (no supongas que todas las raíces se comportan igual).</div>
   <p><b>Error típico:</b> simplificar $\frac{1-k}{1-k^2}=\frac1{1+k}$ y pensar que solo $k=-1$ es «especial»: en $k=1$ la fórmula de Cramer directamente no es aplicable ($|A|=0$) y el sistema es indeterminado, no determinado con ese cociente.</p>
@@ -950,10 +1039,19 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Mira el primer elemento de $A$: si es $0$ no hay pivote sin intercambiar filas. Elige la permutación que lo arregla y recuerda aplicar la misma a $B$.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li><b>(a)</b> Si $A=LU$, la posición $(1,1)$ da $u_{11}=a_{11}=0$ y la $(2,1)$ da $l_{21}u_{11}=a_{21}=1$: $0=1$, imposible. $A$ es regular ($\det A=-3$) pero necesita permutar.</li>
-    <li><b>(b)</b> $F_1\leftrightarrow F_2$: $P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$, $PA=\begin{pmatrix}1&1&1\\0&1&2\\2&1&3\end{pmatrix}$. $F_3\to F_3-2F_1$: $(0,-1,1)$; $F_3\to F_3+F_2$: $(0,0,3)$: $U=\begin{pmatrix}1&1&1\\0&1&2\\0&0&3\end{pmatrix}$, $L=\begin{pmatrix}1&0&0\\0&1&0\\2&-1&1\end{pmatrix}$.</li>
-    <li>$PB=(2,3,7)^t$ (se permutan sus dos primeras componentes, igual que las filas de $A$). $LY=PB$: $y_1=2,\ y_2=3,\ 2y_1-y_2+y_3=7\Rightarrow y_3=6$.</li>
-    <li>$UX=Y$: $3z=6\Rightarrow z=2$; $y+2z=3\Rightarrow y=-1$; $x+y+z=2\Rightarrow x=1$.</li>
+    <li><p><b>(a)</b> Si $A=LU$ con $L$ de unos en la diagonal, la posición $(1,1)$ da $u_{11}=a_{11}=0$ y la $(2,1)$ da $\ell_{21}u_{11}=a_{21}=1$, es decir $0=1$: imposible. Sin embargo $A$ es regular: desarrollando por la columna 1,</p>
+$$\det A=-1\cdot\begin{vmatrix}1&2\\1&3\end{vmatrix}+2\begin{vmatrix}1&2\\1&1\end{vmatrix}=-(3-2)+2(1-2)=-3\neq0.$$</li>
+    <li><p><b>(b)</b> Intercambio $F_1\leftrightarrow F_2$; la matriz de permutación es la identidad con esas filas cambiadas:</p>
+$$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad PA=\begin{pmatrix}1&1&1\\0&1&2\\2&1&3\end{pmatrix}.$$</li>
+    <li><p>Triangularizo $PA$ con reemplazos. $F_3-2F_1=(0,\,1-2,\,3-2)=(0,-1,1)$; después $F_3+F_2=(0,0,1+2)=(0,0,3)$:</p>
+$$\begin{pmatrix}1&1&1\\0&1&2\\2&1&3\end{pmatrix}\ \underset{F_3\to F_3-2F_1}{\sim}\ \begin{pmatrix}1&1&1\\0&1&2\\0&-1&1\end{pmatrix}\ \underset{F_3\to F_3+F_2}{\sim}\ \begin{pmatrix}1&1&1\\0&1&2\\0&0&3\end{pmatrix}=U.$$
+<p>Multiplicadores: $\ell_{21}=0$, $\ell_{31}=2$, $\ell_{32}=-1$:</p>
+$$L=\begin{pmatrix}1&0&0\\0&1&0\\2&-1&1\end{pmatrix}.$$</li>
+    <li><p>$AX=B\iff PAX=PB\iff LUX=PB$. Permuto $B$ igual que las filas de $A$: $PB=(2,3,7)^t$. Resuelvo $LY=PB$ hacia delante:</p>
+$$y_1=2,\qquad y_2=3,\qquad 2y_1-y_2+y_3=7\Rightarrow y_3=7-4+3=6.$$</li>
+    <li><p>Resuelvo $UX=Y$ hacia atrás:</p>
+$$3z=6\Rightarrow z=2;\qquad y+2z=3\Rightarrow y=-1;\qquad x+y+z=2\Rightarrow x=2+1-2=1.$$
+$$\boxed{X=(1,-1,2)^t}$$</li>
   </ol>
   <p>$$\boxed{X=(1,-1,2)^t}$$ Comprobación en $A$: $0-1+4=3$ ✓, $1-1+2=2$ ✓, $2-1+6=7$ ✓.</p>
   <div class="recipe"><b>Receta:</b> si $A$ no admite $LU$ directa, permuta filas para obtener $PA=LU$; al resolver, no olvides aplicar la misma $P$ a $B$: $LY=PB$, luego $UX=Y$.</div>
@@ -994,11 +1092,18 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Datos.</b> $m=5$ ecuaciones, $n=6$ incógnitas; $(A\mid B)$ es de orden $5\times7$ (U p.29).</li>
-    <li><b>Cota inferior.</b> $A$ es submatriz de $(A\mid B)$, luego $\operatorname{rang}(A\mid B)\ge\operatorname{rang}A=5$.</li>
-    <li><b>Cota superior.</b> $(A\mid B)$ tiene 5 filas: $\operatorname{rang}(A\mid B)\le5$.</li>
-    <li><b>Compatibilidad.</b> $\operatorname{rang}A=\operatorname{rang}(A\mid B)=5$: por Rouché-Frobenius (U p.30) el sistema es <b>compatible</b>.</li>
-    <li><b>Determinado o no.</b> $5\lt n=6$: <b>compatible indeterminado</b> con $n-5=1$ parámetro.</li>
+    <li><p><b>Datos.</b> $A\in\mathcal M_{5\times6}$: el sistema tiene $m=5$ ecuaciones y $n=6$ incógnitas. La ampliada añade la columna $B$ (U p.29):</p>
+$$(A\mid B)\in\mathcal M_{5\times7}.$$</li>
+    <li><p><b>Cota inferior del rango de la ampliada.</b> $A$ es una submatriz de $(A\mid B)$ (sus 6 primeras columnas), y añadir columnas no puede bajar el rango:</p>
+$$\operatorname{rang}(A\mid B)\ge\operatorname{rang}A=5.$$</li>
+    <li><p><b>Cota superior.</b> El rango no supera el número de filas, y $(A\mid B)$ tiene 5:</p>
+$$\operatorname{rang}(A\mid B)\le5.$$</li>
+    <li><p><b>Compatibilidad.</b> De las dos cotas:</p>
+$$\operatorname{rang}A=\operatorname{rang}(A\mid B)=5,$$
+<p>así que, por el teorema de Rouché-Frobenius (U p.30), el sistema es <b>compatible</b>.</p></li>
+    <li><p><b>Determinado o indeterminado.</b> Se compara el rango común con el número de incógnitas:</p>
+$$5\lt n=6\quad\Longrightarrow\quad n-\operatorname{rang}A=6-5=1\ \text{parámetro}.$$
+<p><b>Conclusión:</b> el sistema es <b>compatible indeterminado</b>, con soluciones dependientes de un parámetro.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1022,9 +1127,13 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>$A\in\mathcal M_{6\times7}$ y $(A\mid B)\in\mathcal M_{6\times8}$.</li>
-    <li>$\operatorname{rang}(A\mid B)\ge\operatorname{rang}A=6$ (contiene a $A$) y $\operatorname{rang}(A\mid B)\le6$ (tiene 6 filas).</li>
-    <li>Luego $\operatorname{rang}A=\operatorname{rang}(A\mid B)=6\lt7=n$: por Rouché-Frobenius (U p.30), <b>compatible indeterminado</b> con $7-6=1$ parámetro.</li>
+    <li><p><b>Datos.</b> 6 ecuaciones y 7 incógnitas: $m=6$, $n=7$. Por tanto</p>
+$$A\in\mathcal M_{6\times7},\qquad(A\mid B)\in\mathcal M_{6\times8}.$$</li>
+    <li><p><b>Rango de la ampliada.</b> Contiene a $A$, luego su rango no es menor; y tiene 6 filas, luego no es mayor que 6:</p>
+$$6=\operatorname{rang}A\le\operatorname{rang}(A\mid B)\le6\quad\Longrightarrow\quad\operatorname{rang}(A\mid B)=6.$$</li>
+    <li><p><b>Rouché-Frobenius</b> (U p.30). Los rangos coinciden, luego es compatible; y el rango común es menor que el número de incógnitas:</p>
+$$\operatorname{rang}A=\operatorname{rang}(A\mid B)=6\lt7=n,\qquad n-6=1\ \text{parámetro}.$$
+<p><b>Conclusión:</b> sí se puede clasificar sin conocer $B$: el sistema es <b>compatible indeterminado</b> con un parámetro.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1048,9 +1157,12 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Datos:</b> $m=7$, $n=4$, $\operatorname{rang}A=4$.</li>
-    <li><b>Existe solución $\Rightarrow$ compatible</b> (U p.30) $\Rightarrow\operatorname{rang}(A\mid B)=\operatorname{rang}A=4$.</li>
-    <li><b>Determinado:</b> el rango común es $4=n$, luego es <b>compatible determinado</b>. <b>Respuesta: VERDADERO.</b></li>
+    <li><p><b>Datos.</b> $A\in\mathcal M_{7\times4}$: $m=7$ ecuaciones, $n=4$ incógnitas, y $\operatorname{rang}A=4$.</p></li>
+    <li><p><b>Existe solución $\Rightarrow$ compatible.</b> Por el teorema de Rouché-Frobenius (U p.30), un sistema tiene solución si y solo si los rangos coinciden:</p>
+$$\operatorname{rang}(A\mid B)=\operatorname{rang}A=4.$$</li>
+    <li><p><b>Determinado.</b> Se compara el rango común con el número de incógnitas:</p>
+$$\operatorname{rang}A=\operatorname{rang}(A\mid B)=4=n.$$
+<p>Por Rouché-Frobenius el sistema es <b>compatible determinado</b> (solución única). <b>Respuesta: VERDADERO.</b></p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1136,13 +1248,18 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Sistema de partida</b> y su ampliada ($3\times4$, U p.29):
-  $$S:\ \begin{cases}2x_1+x_2-x_3=1\\2x_1-x_2+x_3=2\\x_1-3x_2=3\end{cases}\qquad(A\mid B)=\left(\begin{array}{ccc|c}2&1&-1&1\\2&-1&1&2\\1&-3&0&3\end{array}\right).$$</li>
-    <li><b>Anular la columna 1 bajo el pivote $2$:</b> $F_2\to F_2-F_1$ y $F_3\to2F_3-F_1$ (composición de $F_3\to2F_3$, con $\alpha=2\neq0$, y $F_3\to F_3-F_1$; evita fracciones):
-  $$\left(\begin{array}{ccc|c}2&1&-1&1\\0&-2&2&1\\0&-7&1&5\end{array}\right).$$</li>
-    <li><b>Anular el $-7$ bajo el pivote $-2$:</b> $F_3\to2F_3-7F_2$, que da $(0,0,-12\mid3)$:
-  $$S':\ \begin{cases}2x_1+x_2-x_3=1\\-2x_2+2x_3=1\\-12x_3=3\end{cases}\qquad(A'\mid B')=\left(\begin{array}{ccc|c}2&1&-1&1\\0&-2&2&1\\0&0&-12&3\end{array}\right).$$</li>
-    <li><b>Conclusión:</b> $(A'\mid B')$ se obtiene de $(A\mid B)$ por operaciones elementales por filas; por el Teorema 1.5 (U p.32) y la Def. 1.7 (p.31), $S$ y $S'$ son equivalentes, y ambas ampliadas son $3\times4$.</li>
+    <li><p><b>Sistema de partida.</b> Tomo 3 ecuaciones con 3 incógnitas; su ampliada es $3\times4$ (3 filas; 3 columnas de coeficientes + 1 de términos independientes, U p.29):</p>
+$$S:\ \begin{cases}2x_1+x_2-x_3=1\\2x_1-x_2+x_3=2\\x_1-3x_2=3\end{cases}\qquad(A\mid B)=\left(\begin{array}{ccc|c}2&1&-1&1\\2&-1&1&2\\1&-3&0&3\end{array}\right).$$</li>
+    <li><p><b>Hago ceros en la columna 1 bajo el pivote $2$.</b> Para la fila 2 resto la fila 1; para la fila 3 uso $F_3\to2F_3-F_1$ (es $F_3\to2F_3$, con $2\neq0$, seguida de $F_3\to F_3-F_1$; así evito fracciones):</p>
+$$F_2-F_1=(2-2,\ -1-1,\ 1-(-1)\mid 2-1)=(0,\,-2,\,2\mid1),$$
+$$2F_3-F_1=(2-2,\ -6-1,\ 0-(-1)\mid6-1)=(0,\,-7,\,1\mid5).$$
+$$\left(\begin{array}{ccc|c}2&1&-1&1\\2&-1&1&2\\1&-3&0&3\end{array}\right)\ \underset{F_3\to2F_3-F_1}{\underset{F_2\to F_2-F_1}{\sim}}\ \left(\begin{array}{ccc|c}2&1&-1&1\\0&-2&2&1\\0&-7&1&5\end{array}\right).$$</li>
+    <li><p><b>Hago cero el $-7$ bajo el pivote $-2$</b> con $F_3\to2F_3-7F_2$:</p>
+$$2F_3-7F_2=(0,\ -14+14,\ 2-14\mid10-7)=(0,\,0,\,-12\mid3).$$
+$$\left(\begin{array}{ccc|c}2&1&-1&1\\0&-2&2&1\\0&-7&1&5\end{array}\right)\ \underset{F_3\to2F_3-7F_2}{\sim}\ \left(\begin{array}{ccc|c}2&1&-1&1\\0&-2&2&1\\0&0&-12&3\end{array}\right)=(A'\mid B').$$</li>
+    <li><p><b>Segundo sistema:</b> el que tiene esta ampliada, también $3\times4$:</p>
+$$S':\ \begin{cases}2x_1+x_2-x_3=1\\-2x_2+2x_3=1\\-12x_3=3\end{cases}$$</li>
+    <li><p><b>Justificación de la equivalencia.</b> $(A'\mid B')$ se ha obtenido de $(A\mid B)$ solo con operaciones elementales por filas, es decir, $(A'\mid B')=E(A\mid B)$ con $E$ producto de matrices elementales (regular). Por el Teorema 1.5 (U p.32), $S$ y $S'$ tienen las mismas soluciones, luego son <b>equivalentes</b> (Def. 1.7, U p.31).</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1167,15 +1284,21 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Paramétricas</b> (3 incógnitas, 2 parámetros): $x=1+\alpha+\beta,\ y=\alpha,\ z=2-\beta$, con $\alpha,\beta\in\mathbb R$.</li>
-    <li><b>Eliminar los parámetros.</b> Un punto $(x,y,z)$ es de esa forma si y solo si el sistema en $\alpha,\beta$
-  $$\alpha+\beta=x-1,\qquad\alpha=y,\qquad-\beta=z-2$$
-  es <b>compatible</b>.</li>
-    <li><b>Rouché-Frobenius.</b> La matriz de coeficientes tiene rango 2 (el menor de las filas 2-3 es $\begin{vmatrix}1&0\\0&-1\end{vmatrix}=-1\neq0$). La ampliada
-  $$\left(\begin{array}{cc|c}1&1&x-1\\1&0&y\\0&-1&z-2\end{array}\right)$$
-  debe tener también rango 2; al ser $3\times3$, su determinante vale $0$ (U p.27):
-  $$\begin{vmatrix}1&1&x-1\\1&0&y\\0&-1&z-2\end{vmatrix}=y-(z-2)-(x-1)=-x+y-z+3=0.$$</li>
-    <li><b>Cartesiana:</b> $x-y+z=3$ (una ecuación: $3$ incógnitas $-\ 2$ parámetros $=1$).</li>
+    <li><p><b>Paramétricas.</b> Elijo 3 incógnitas y 2 parámetros independientes:</p>
+$$x=1+\alpha+\beta,\qquad y=\alpha,\qquad z=2-\beta,\qquad\alpha,\beta\in\mathbb R.$$</li>
+    <li><p><b>Planteamiento.</b> Un punto $(x,y,z)$ es de esa forma si y solo si existen $\alpha,\beta$ que cumplen las tres igualdades, es decir, si el sistema en las incógnitas $\alpha,\beta$</p>
+$$\begin{cases}\alpha+\beta=x-1\\ \alpha=y\\ -\beta=z-2\end{cases}$$
+<p>es <b>compatible</b>.</p></li>
+    <li><p><b>Rango de la matriz de coeficientes.</b> Tomo el menor de las filas 2 y 3:</p>
+$$A=\begin{pmatrix}1&1\\1&0\\0&-1\end{pmatrix},\qquad\begin{vmatrix}1&0\\0&-1\end{vmatrix}=-1\neq0\ \Rightarrow\ \operatorname{rang}A=2.$$</li>
+    <li><p><b>Condición de compatibilidad</b> (Rouché-Frobenius, U p.30): la ampliada debe tener también rango 2. Como es $3\times3$, eso equivale a que su determinante sea $0$ (U p.27):</p>
+$$\left(\begin{array}{cc|c}1&1&x-1\\1&0&y\\0&-1&z-2\end{array}\right),\qquad\begin{vmatrix}1&1&x-1\\1&0&y\\0&-1&z-2\end{vmatrix}=0.$$</li>
+    <li><p><b>Cálculo del determinante</b>, desarrollando por la primera columna (signos $+,-,+$):</p>
+$$\begin{vmatrix}1&1&x-1\\1&0&y\\0&-1&z-2\end{vmatrix}=1\cdot\begin{vmatrix}0&y\\-1&z-2\end{vmatrix}-1\cdot\begin{vmatrix}1&x-1\\-1&z-2\end{vmatrix}+0$$
+$$=\big(0\cdot(z-2)-y\cdot(-1)\big)-\big(1\cdot(z-2)-(x-1)(-1)\big)=y-(z-2+x-1)=-x+y-z+3.$$</li>
+    <li><p><b>Cartesiana.</b> Igualando a cero y cambiando de signo:</p>
+$$\boxed{x-y+z=3}$$
+<p>Es una sola ecuación, como corresponde a $3$ incógnitas $-\ 2$ parámetros $=1$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1215,15 +1338,29 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Es homogéneo</b>, luego siempre compatible: $(0,0,0)$ es solución (U p.30). Solo hay más soluciones si $\det A=0$ (U p.22 y p.30).</li>
-    <li><b>Determinante</b> (las filas suman $m+2$): $C_1\to C_1+C_2+C_3$ no cambia $\det A$ (U §1.3); luego $F_2\to F_2-F_1$, $F_3\to F_3-F_1$:
-  $$\det A=(m+2)\begin{vmatrix}1&1&1\\1&m&1\\1&1&m\end{vmatrix}=(m+2)\begin{vmatrix}1&1&1\\0&m-1&0\\0&0&m-1\end{vmatrix}=(m+2)(m-1)^2.$$</li>
-    <li><b>Caso $m\neq1$ y $m\neq-2$:</b> $\det A\neq0$, $\operatorname{rang}A=3=n$: compatible determinado, <b>única solución $x=y=z=0$</b>.</li>
-    <li><b>Caso $m=1$:</b> las tres ecuaciones son $x+y+z=0$; $\operatorname{rang}A=1$ y hay $3-1=2$ parámetros (U p.34):
-  $$x=\alpha,\quad y=\beta,\quad z=-\alpha-\beta,\qquad\alpha,\beta\in\mathbb R.$$</li>
-    <li><b>Caso $m=-2$:</b> se escalona (intercambiando para tener pivote 1):
-  $$\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}\xrightarrow{F_1\leftrightarrow F_2}\begin{pmatrix}1&-2&1\\-2&1&1\\1&1&-2\end{pmatrix}\xrightarrow[F_3\to F_3-F_1]{F_2\to F_2+2F_1}\begin{pmatrix}1&-2&1\\0&-3&3\\0&3&-3\end{pmatrix}\xrightarrow{F_3\to F_3+F_2}\begin{pmatrix}1&-2&1\\0&-3&3\\0&0&0\end{pmatrix}.$$
-  $\operatorname{rang}A=2$, un parámetro. De $-3y+3z=0$: $y=z$; con $z=\alpha$, $x=2y-z=\alpha$: $x=y=z=\alpha$.</li>
+    <li><p><b>Es homogéneo</b> ($B=0$), luego siempre es compatible: $(0,0,0)$ es solución (U p.30). Al ser cuadrado, tiene más soluciones solo si $\det A=0$ (U p.22 y p.30). Matriz de coeficientes:</p>
+$$A=\begin{pmatrix}m&1&1\\1&m&1\\1&1&m\end{pmatrix}.$$</li>
+    <li><p><b>Determinante.</b> Todas las filas suman $m+2$. Sumo a la columna 1 las otras dos ($C_1\to C_1+C_2+C_3$, no cambia el determinante, U §1.3) y saco el factor común $m+2$ de esa columna:</p>
+$$\det A=\begin{vmatrix}m+2&1&1\\m+2&m&1\\m+2&1&m\end{vmatrix}=(m+2)\begin{vmatrix}1&1&1\\1&m&1\\1&1&m\end{vmatrix}.$$
+<p>Ahora $F_2\to F_2-F_1$ y $F_3\to F_3-F_1$ (tampoco cambian el determinante) y queda triangular:</p>
+$$(m+2)\begin{vmatrix}1&1&1\\0&m-1&0\\0&0&m-1\end{vmatrix}=(m+2)\cdot1\cdot(m-1)(m-1)=(m+2)(m-1)^2.$$
+<p>Se anula solo en $m=1$ y $m=-2$.</p></li>
+    <li><p><b>Caso $m\neq1$ y $m\neq-2$.</b> $\det A\neq0$, así que $\operatorname{rang}A=3=n$: compatible determinado, con</p>
+$$\text{única solución }(x,y,z)=(0,0,0).$$</li>
+    <li><p><b>Caso $m=1$.</b> Escalono la matriz de coeficientes (en un homogéneo la columna de ceros no cambia y se omite):</p>
+$$\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\ \underset{F_3\to F_3-F_1}{\underset{F_2\to F_2-F_1}{\sim}}\ \begin{pmatrix}1&1&1\\0&0&0\\0&0&0\end{pmatrix}.$$
+<p>$\operatorname{rang}A=1$: hay $3-1=2$ parámetros (U p.34). Queda la ecuación $x+y+z=0$; tomo $x=\alpha$, $y=\beta$ y despejo $z$:</p>
+$$(x,y,z)=(\alpha,\ \beta,\ -\alpha-\beta),\qquad\alpha,\beta\in\mathbb R.$$</li>
+    <li><p><b>Caso $m=-2$.</b> Intercambio las filas 1 y 2 para tener pivote $1$:</p>
+$$\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}\ \underset{F_1\leftrightarrow F_2}{\sim}\ \begin{pmatrix}1&-2&1\\-2&1&1\\1&1&-2\end{pmatrix}.$$
+<p>Ceros en la columna 1:</p>
+$$F_2+2F_1=(-2+2,\ 1-4,\ 1+2)=(0,-3,3),\qquad F_3-F_1=(1-1,\ 1+2,\ -2-1)=(0,3,-3),$$
+$$\begin{pmatrix}1&-2&1\\-2&1&1\\1&1&-2\end{pmatrix}\ \underset{F_3\to F_3-F_1}{\underset{F_2\to F_2+2F_1}{\sim}}\ \begin{pmatrix}1&-2&1\\0&-3&3\\0&3&-3\end{pmatrix}\ \underset{F_3\to F_3+F_2}{\sim}\ \begin{pmatrix}1&-2&1\\0&-3&3\\0&0&0\end{pmatrix}.$$</li>
+    <li><p>$\operatorname{rang}A=2$: un parámetro. Sustitución hacia atrás con $z=\alpha$:</p>
+$$-3y+3z=0\ \Rightarrow\ y=z=\alpha,$$
+$$x-2y+z=0\ \Rightarrow\ x=2y-z=2\alpha-\alpha=\alpha.$$
+$$(x,y,z)=(\alpha,\alpha,\alpha),\qquad\alpha\in\mathbb R.$$</li>
+    <li><p><b>Resumen.</b> $m\neq1,-2$: solo $(0,0,0)$. $m=1$: $\{(\alpha,\beta,-\alpha-\beta)\}$ (2 parámetros). $m=-2$: $\{(\alpha,\alpha,\alpha)\}$ (1 parámetro).</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1247,23 +1384,40 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>(i) Discusión.</b> Se reordena la ampliada con $F_1\leftrightarrow F_3$ para que el primer pivote sea $1$ y no $1+a$ (sistema equivalente, Teorema 1.5):
-  $$\left(\begin{array}{ccc|c}1&1&1+a&a^2\\1&1+a&1&a\\1+a&1&1&1\end{array}\right).$$</li>
-    <li><b>Columna 1:</b> $F_2\to F_2-F_1$ y $F_3\to F_3-(1+a)F_1$:
-  $$\left(\begin{array}{ccc|c}1&1&1+a&a^2\\0&a&-a&-a^2+a\\0&-a&-a^2-2a&-a^3-a^2+1\end{array}\right).$$</li>
-    <li><b>Columna 2:</b> $F_3\to F_3+F_2$ (vale para todo $a$):
-  $$\left(\begin{array}{ccc|c}1&1&1+a&a^2\\0&a&-a&-a^2+a\\0&0&-a(a+3)&-a^3-2a^2+a+1\end{array}\right).$$</li>
-    <li><b>$a\neq0,\,-3$:</b> los pivotes $1,\ a,\ -a(a+3)$ son no nulos: $\operatorname{rang}A=\operatorname{rang}(A\mid B)=3=n$, <b>compatible determinado</b>.</li>
-    <li><b>$a=0$:</b> la matriz queda $\left(\begin{array}{ccc|c}1&1&1&0\\0&0&0&0\\0&0&0&1\end{array}\right)$: $\operatorname{rang}A=1\neq2=\operatorname{rang}(A\mid B)$, <b>incompatible</b>.</li>
-    <li><b>$a=-3$:</b> fila 2 $=(0,-3,3\mid-12)$, fila 3 $=(0,0,0\mid27-18-3+1)=(0,0,0\mid7)$: $\operatorname{rang}A=2\neq3=\operatorname{rang}(A\mid B)$, <b>incompatible</b> ($0=7$).</li>
-    <li><b>(ii) Resolución para $a\neq0,-3$</b> (sustitución hacia atrás, U p.39 PASO 6). Fila 3:
-  $$-a(a+3)z=-a^3-2a^2+a+1\Rightarrow z=\dfrac{a^3+2a^2-a-1}{a(a+3)}.$$</li>
-    <li>Fila 2 (se divide por $a\neq0$), usando $(1-a)(a^2+3a)=-a^3-2a^2+3a$:
-  $$y-z=1-a\Rightarrow y=z+1-a=\dfrac{a^3+2a^2-a-1+(1-a)(a^2+3a)}{a(a+3)}=\dfrac{2a-1}{a(a+3)}.$$</li>
-    <li>Fila 1, usando $(1+a)(a^3+2a^2-a-1)=a^4+3a^3+a^2-2a-1$:
-  $$x=a^2-y-(1+a)z=\dfrac{a^3(a+3)-(2a-1)-(1+a)(a^3+2a^2-a-1)}{a(a+3)}=\dfrac{2-a^2}{a(a+3)}.$$</li>
-    <li>$$\boxed{x=\frac{2-a^2}{a(a+3)},\qquad y=\frac{2a-1}{a(a+3)},\qquad z=\frac{a^3+2a^2-a-1}{a(a+3)}}\qquad(a\neq0,-3).$$
-  <b>Resumen:</b> $a\neq0,-3$: compatible determinado; $a=0$ o $a=-3$: incompatible. Nunca es compatible indeterminado.</li>
+    <li><p><b>(i) Discusión.</b> Ampliada del sistema:</p>
+$$(A\mid B)=\left(\begin{array}{ccc|c}1+a&1&1&1\\1&1+a&1&a\\1&1&1+a&a^2\end{array}\right).$$
+<p>Intercambio $F_1\leftrightarrow F_3$ para que el primer pivote sea $1$ y no $1+a$ (que podría ser $0$); el sistema es equivalente (Teorema 1.5, U p.32):</p>
+$$\left(\begin{array}{ccc|c}1&1&1+a&a^2\\1&1+a&1&a\\1+a&1&1&1\end{array}\right).$$</li>
+    <li><p><b>Ceros en la columna 1</b> con $F_2\to F_2-F_1$ y $F_3\to F_3-(1+a)F_1$. Entrada a entrada:</p>
+$$F_2-F_1=\big(0,\ (1+a)-1,\ 1-(1+a)\ \big|\ a-a^2\big)=(0,\ a,\ -a\mid -a^2+a),$$
+$$F_3-(1+a)F_1=\big(0,\ 1-(1+a),\ 1-(1+a)^2\ \big|\ 1-(1+a)a^2\big)=(0,\ -a,\ -a^2-2a\mid -a^3-a^2+1).$$
+$$\sim\left(\begin{array}{ccc|c}1&1&1+a&a^2\\0&a&-a&-a^2+a\\0&-a&-a^2-2a&-a^3-a^2+1\end{array}\right).$$</li>
+    <li><p><b>Ceros en la columna 2</b> con $F_3\to F_3+F_2$ (no divide por nada, vale para todo $a$):</p>
+$$F_3+F_2=\big(0,\ 0,\ -a^2-2a-a\ \big|\ -a^3-a^2+1-a^2+a\big)=\big(0,\ 0,\ -a^2-3a\mid -a^3-2a^2+a+1\big).$$
+$$\sim\left(\begin{array}{ccc|c}1&1&1+a&a^2\\0&a&-a&-a^2+a\\0&0&-a(a+3)&-a^3-2a^2+a+1\end{array}\right).$$
+<p>Los pivotes son $1$, $a$ y $-a(a+3)$: los valores críticos son $a=0$ y $a=-3$.</p></li>
+    <li><p><b>Caso $a\neq0$ y $a\neq-3$.</b> Los tres pivotes son no nulos:</p>
+$$\operatorname{rang}A=\operatorname{rang}(A\mid B)=3=n\ \Rightarrow\ \textbf{compatible determinado}\ \text{(Rouché-Frobenius, U p.30)}.$$</li>
+    <li><p><b>Caso $a=0$.</b> Sustituyo $a=0$ en la escalonada:</p>
+$$\left(\begin{array}{ccc|c}1&1&1&0\\0&0&0&0\\0&0&0&1\end{array}\right).$$
+<p>La fila 3 dice $0=1$: $\operatorname{rang}A=1\neq2=\operatorname{rang}(A\mid B)$, <b>incompatible</b>.</p></li>
+    <li><p><b>Caso $a=-3$.</b> Sustituyo $a=-3$ (último término: $-(-27)-2\cdot9+(-3)+1=27-18-3+1=7$):</p>
+$$\left(\begin{array}{ccc|c}1&1&-2&9\\0&-3&3&-12\\0&0&0&7\end{array}\right).$$
+<p>La fila 3 dice $0=7$: $\operatorname{rang}A=2\neq3=\operatorname{rang}(A\mid B)$, <b>incompatible</b>.</p></li>
+    <li><p><b>(ii) Resolución para $a\neq0,-3$</b>, por sustitución hacia atrás (U p.39, PASO 6). <b>Fila 3</b>, divido por $-a(a+3)\neq0$:</p>
+$$-a(a+3)\,z=-a^3-2a^2+a+1\ \Rightarrow\ z=\frac{a^3+2a^2-a-1}{a(a+3)}.$$</li>
+    <li><p><b>Fila 2</b>, divido por $a\neq0$:</p>
+$$a\,y-a\,z=-a^2+a\ \Rightarrow\ y-z=1-a\ \Rightarrow\ y=z+(1-a).$$
+<p>Pongo $1-a$ con denominador $a(a+3)$; como $(1-a)(a^2+3a)=-a^3-2a^2+3a$:</p>
+$$y=\frac{a^3+2a^2-a-1+(-a^3-2a^2+3a)}{a(a+3)}=\frac{2a-1}{a(a+3)}.$$</li>
+    <li><p><b>Fila 1:</b> $x+y+(1+a)z=a^2$, luego $x=a^2-y-(1+a)z$. Con denominador común $a(a+3)$:</p>
+$$x=\frac{a^2\cdot a(a+3)-(2a-1)-(1+a)(a^3+2a^2-a-1)}{a(a+3)}.$$
+<p>Desarrollo cada término: $a^3(a+3)=a^4+3a^3$ y $(1+a)(a^3+2a^2-a-1)=a^4+3a^3+a^2-2a-1$. El numerador es</p>
+$$a^4+3a^3-2a+1-a^4-3a^3-a^2+2a+1=2-a^2,$$
+$$x=\frac{2-a^2}{a(a+3)}.$$</li>
+    <li><p><b>Solución</b> ($a\neq0,-3$):</p>
+$$\boxed{x=\frac{2-a^2}{a(a+3)},\qquad y=\frac{2a-1}{a(a+3)},\qquad z=\frac{a^3+2a^2-a-1}{a(a+3)}}$$
+<p><b>Resumen:</b> $a\neq0,-3$: compatible determinado con la solución anterior; $a=0$ o $a=-3$: incompatible. Nunca es compatible indeterminado.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1356,11 +1510,24 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Qué es</b> (U p.45-46). Si $A\in\mathcal M_n$ es regular y se puede llevar a triangular superior por Gauss <b>sin normalizar pivotes y solo con reemplazos</b> $F_i\to F_i+\lambda F_j$, entonces $A=LU$ de modo <b>único</b>, con $U$ la triangular superior obtenida y $L$ triangular inferior con unos en la diagonal que guarda las operaciones.</li>
-    <li><b>Por qué funciona.</b> Si $E_1,\dots,E_p$ son las matrices elementales usadas, $U=E_p\cdots E_1A=EA$ y $L=E^{-1}=E_1^{-1}\cdots E_p^{-1}$ (U p.46). Cada $E_k^{-1}$ es triangular inferior con unos en la diagonal, y el producto también.</li>
-    <li><b>Ejemplo.</b> $A=\begin{pmatrix}1&1&1\\2&1&-1\\1&-1&1\end{pmatrix}$ ($\det A=-6\neq0$): $F_2\to F_2-2F_1$ da $(0,-1,-3)$; $F_3\to F_3-F_1$ da $(0,-2,0)$; $F_3\to F_3-2F_2$ da $(0,0,6)$.
-  $$U=\begin{pmatrix}1&1&1\\0&-1&-3\\0&0&6\end{pmatrix},\qquad L=\begin{pmatrix}1&0&0\\2&1&0\\1&2&1\end{pmatrix},\qquad LU=A.$$</li>
-    <li><b>Aplicación: resolver $AX=B$</b> (U p.49). Como $L(UX)=B$, se resuelve $LY=B$ (hacia delante) y $UX=Y$ (hacia atrás). Con $B=(6,1,2)^t$: $y_1=6$; $12+y_2=1\Rightarrow y_2=-11$; $6-22+y_3=2\Rightarrow y_3=18$. Luego $6z=18\Rightarrow z=3$; $-y-9=-11\Rightarrow y=2$; $x+2+3=6\Rightarrow x=1$. Solución $(1,2,3)$.</li>
+    <li><p><b>Qué es</b> (U p.45-46). Si $A\in\mathcal M_n$ es regular y se puede llevar a una triangular superior por Gauss <b>solo con reemplazos</b> $F_i\to F_i-\lambda F_j$ ($j\lt i$), sin intercambiar filas ni normalizar pivotes, entonces</p>
+$$A=LU$$
+<p>de modo <b>único</b>, con $U$ la triangular superior obtenida y $L$ triangular inferior con unos en la diagonal, que guarda los multiplicadores: $\ell_{ij}=\lambda$.</p></li>
+    <li><p><b>Por qué funciona.</b> Si $E_1,\dots,E_p$ son las matrices elementales de los reemplazos usados (U p.46):</p>
+$$U=E_p\cdots E_1A=EA\ \Longrightarrow\ A=E^{-1}U,\qquad L=E^{-1}=E_1^{-1}\cdots E_p^{-1}.$$
+<p>Cada $E_k^{-1}$ es triangular inferior con unos en la diagonal (deshace un reemplazo), y el producto de matrices así también lo es.</p></li>
+    <li><p><b>Ejemplo.</b> $A=\begin{pmatrix}1&1&1\\2&1&-1\\1&-1&1\end{pmatrix}$, con $\det A=-6\neq0$ (regular). Ceros en la columna 1 con el pivote $1$:</p>
+$$F_2-2F_1=(2-2,\ 1-2,\ -1-2)=(0,-1,-3),\qquad F_3-F_1=(1-1,\ -1-1,\ 1-1)=(0,-2,0),$$
+$$\begin{pmatrix}1&1&1\\2&1&-1\\1&-1&1\end{pmatrix}\ \underset{F_3\to F_3-F_1}{\underset{F_2\to F_2-2F_1}{\sim}}\ \begin{pmatrix}1&1&1\\0&-1&-3\\0&-2&0\end{pmatrix}.$$</li>
+    <li><p>Cero en la columna 2 con el pivote $-1$: $\lambda=\frac{-2}{-1}=2$:</p>
+$$F_3-2F_2=(0,\ -2+2,\ 0+6)=(0,0,6),\qquad\begin{pmatrix}1&1&1\\0&-1&-3\\0&-2&0\end{pmatrix}\ \underset{F_3\to F_3-2F_2}{\sim}\ \begin{pmatrix}1&1&1\\0&-1&-3\\0&0&6\end{pmatrix}=U.$$
+<p>Multiplicadores: $\ell_{21}=2$, $\ell_{31}=1$, $\ell_{32}=2$:</p>
+$$L=\begin{pmatrix}1&0&0\\2&1&0\\1&2&1\end{pmatrix},\qquad U=\begin{pmatrix}1&1&1\\0&-1&-3\\0&0&6\end{pmatrix},\qquad A=LU.$$</li>
+    <li><p><b>Aplicación: resolver $AX=B$</b> (U p.49). Como $AX=L(UX)=B$, llamo $Y=UX$ y resuelvo dos sistemas triangulares. Con $B=(6,1,2)^t$, primero $LY=B$ hacia delante:</p>
+$$\begin{cases}y_1=6\\2y_1+y_2=1\\y_1+2y_2+y_3=2\end{cases}\ \Rightarrow\ y_1=6,\quad y_2=1-12=-11,\quad y_3=2-6+22=18.$$</li>
+    <li><p>Después $UX=Y$ hacia atrás:</p>
+$$\begin{cases}x+y+z=6\\-y-3z=-11\\6z=18\end{cases}\ \Rightarrow\ z=3,\quad -y-9=-11\Rightarrow y=2,\quad x=6-2-3=1.$$
+<p><b>Solución:</b> $\boxed{X=(1,2,3)^t}$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1385,12 +1552,23 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Idea.</b> Transformar $(A\mid B)$, con operaciones elementales por filas, en una matriz escalonada; el sistema obtenido es equivalente (Teorema 1.5, U p.32) y se resuelve por sustitución hacia atrás.</li>
-    <li><b>Pasos</b> (U p.39). PASO 1: localizar el pivote de la primera fila (si $a_{11}=0$, intercambiar con una fila con elemento no nulo en esa columna). PASO 2: normalizar el pivote si se desea y anular todo lo que hay debajo. PASOS 3-5: repetir con la fila siguiente hasta obtener una escalonada. PASO 6: sustitución hacia atrás. Comparando rangos en la escalonada se <b>clasifica</b> el sistema (Rouché-Frobenius).</li>
-    <li><b>Ejemplo:</b> $x+2y+z=4$, $2x+5y+3z=10$, $x+3y+4z=8$. El pivote $1$ de la fila 1 anula el $2$ y el $1$ de la columna 1; el pivote $1$ de la fila 2 anula el $1$ de la fila 3:
-  $$\left(\begin{array}{ccc|c}1&2&1&4\\2&5&3&10\\1&3&4&8\end{array}\right)\xrightarrow[F_3\to F_3-F_1]{F_2\to F_2-2F_1}\left(\begin{array}{ccc|c}1&2&1&4\\0&1&1&2\\0&1&3&4\end{array}\right)\xrightarrow{F_3\to F_3-F_2}\left(\begin{array}{ccc|c}1&2&1&4\\0&1&1&2\\0&0&2&2\end{array}\right).$$</li>
-    <li><b>Clasificación:</b> $\operatorname{rang}A=\operatorname{rang}(A\mid B)=3=n$: compatible determinado.</li>
-    <li><b>Sustitución hacia atrás:</b> $2z=2\Rightarrow z=1$; $y+z=2\Rightarrow y=1$; $x+2y+z=4\Rightarrow x=1$.</li>
+    <li><p><b>Método de Gauss</b> (U p.38-39). <b>Idea:</b> transformar $(A\mid B)$, con operaciones elementales por filas, en una matriz escalonada; el sistema obtenido es equivalente al inicial (Teorema 1.5, U p.32) y se resuelve por sustitución hacia atrás.</p></li>
+    <li><p><b>Pasos</b> (U p.39).</p>
+<ol>
+<li>PASO 1: localizar el pivote de la primera columna no nula; si $a_{11}=0$, intercambiar con una fila que tenga un elemento no nulo en esa columna.</li>
+<li>PASO 2: (opcionalmente normalizar el pivote y) anular todos los elementos que hay debajo con $F_i\to F_i-\lambda F_1$.</li>
+<li>PASOS 3-5: repetir con la submatriz que queda debajo y a la derecha hasta obtener una escalonada.</li>
+<li>PASO 6: comparar rangos (Rouché-Frobenius) para clasificar y resolver por sustitución hacia atrás.</li>
+</ol></li>
+    <li><p><b>Ejemplo:</b> $x+2y+z=4$, $2x+5y+3z=10$, $x+3y+4z=8$. Ampliada y ceros bajo el pivote $1$ de la fila 1:</p>
+$$F_2-2F_1=(2-2,\ 5-4,\ 3-2\mid10-8)=(0,1,1\mid2),\qquad F_3-F_1=(0,\ 3-2,\ 4-1\mid8-4)=(0,1,3\mid4),$$
+$$\left(\begin{array}{ccc|c}1&2&1&4\\2&5&3&10\\1&3&4&8\end{array}\right)\ \underset{F_3\to F_3-F_1}{\underset{F_2\to F_2-2F_1}{\sim}}\ \left(\begin{array}{ccc|c}1&2&1&4\\0&1&1&2\\0&1&3&4\end{array}\right).$$</li>
+    <li><p>Cero bajo el pivote $1$ de la fila 2:</p>
+$$F_3-F_2=(0,\ 0,\ 3-1\mid4-2)=(0,0,2\mid2),\qquad\left(\begin{array}{ccc|c}1&2&1&4\\0&1&1&2\\0&1&3&4\end{array}\right)\ \underset{F_3\to F_3-F_2}{\sim}\ \left(\begin{array}{ccc|c}1&2&1&4\\0&1&1&2\\0&0&2&2\end{array}\right).$$</li>
+    <li><p><b>Clasificación:</b> tres pivotes, $\operatorname{rang}A=\operatorname{rang}(A\mid B)=3=n$: compatible determinado.</p>
+<p><b>Sustitución hacia atrás:</b></p>
+$$2z=2\Rightarrow z=1;\qquad y+z=2\Rightarrow y=1;\qquad x+2y+z=4\Rightarrow x=4-2-1=1.$$
+<p><b>Solución:</b> $\boxed{(x,y,z)=(1,1,1)}$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">

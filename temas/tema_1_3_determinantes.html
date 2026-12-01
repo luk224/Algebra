@@ -530,12 +530,28 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Elige la columna que te dicen y escribe primero el tablero de signos $(-1)^{i+j}$; el parámetro $m$ se arrastra como un número más. ¿Qué menores $3\times3$ te quedan y cuál conviene calcular primero?</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$A=\begin{pmatrix}1&2&m&4\\3&2&1&m\\0&1&4&0\\3m&5&1&2\end{pmatrix}$. Desarrollo por $C_4$: $|A|=a_{14}A_{14}+a_{24}A_{24}+a_{34}A_{34}+a_{44}A_{44}$, con $A_{i4}=(-1)^{i+4}M_{i4}$.</li>
-    <li>$a_{14}=4$, $a_{24}=m$, $a_{34}=0$, $a_{44}=2$; signos $(-1)^{i+4}$: $-,+,-,+$. Como $a_{34}=0$, no hace falta calcular $A_{34}$.</li>
-    <li>$M_{14}=\begin{vmatrix}3&2&1\\0&1&4\\3m&5&1\end{vmatrix}=21m-57$ (Sarrus), así que $A_{14}=57-21m$.</li>
-    <li>$M_{24}=\begin{vmatrix}1&2&m\\0&1&4\\3m&5&1\end{vmatrix}=-3m^2+24m-19=A_{24}$.</li>
-    <li>$M_{44}=\begin{vmatrix}1&2&m\\3&2&1\\0&1&4\end{vmatrix}=3m-17=A_{44}$.</li>
-    <li>Suma: $4(57-21m)+m(-3m^2+24m-19)+2(3m-17)=228-84m-3m^3+24m^2-19m+6m-34$.</li>
+    <li><p><b>Planteamiento.</b> Escribo la matriz y la fórmula del desarrollo por la columna 4 (cada elemento de $C_4$ por su adjunto, $A_{ij}=(-1)^{i+j}M_{ij}$):</p>
+$$A=\begin{pmatrix}1&2&m&4\\3&2&1&m\\0&1&4&0\\3m&5&1&2\end{pmatrix},\qquad |A|=a_{14}A_{14}+a_{24}A_{24}+a_{34}A_{34}+a_{44}A_{44}.$$</li>
+    <li><p><b>Elementos y signos.</b> Los elementos de $C_4$ y los signos $(-1)^{i+4}$ son:</p>
+$$a_{14}=4\ (-),\qquad a_{24}=m\ (+),\qquad a_{34}=0\ (-),\qquad a_{44}=2\ (+).$$
+<p>Como $a_{34}=0$, su sumando vale 0 y no hace falta calcular $A_{34}$:</p>
+$$|A|=4\,(-M_{14})+m\,M_{24}+2\,M_{44}.$$</li>
+    <li><p><b>Menor $M_{14}$</b> (quito la fila 1 y la columna 4) por Sarrus: tres productos con $+$ (diagonal principal y sus paralelas) y tres con $-$:</p>
+$$M_{14}=\begin{vmatrix}3&2&1\\0&1&4\\3m&5&1\end{vmatrix}=3\cdot1\cdot1+2\cdot4\cdot3m+1\cdot0\cdot5-1\cdot1\cdot3m-3\cdot4\cdot5-2\cdot0\cdot1$$
+$$=3+24m+0-3m-60-0=21m-57.$$
+<p>Adjunto: $A_{14}=-M_{14}=57-21m$.</p></li>
+    <li><p><b>Menor $M_{24}$</b> (quito la fila 2 y la columna 4):</p>
+$$M_{24}=\begin{vmatrix}1&2&m\\0&1&4\\3m&5&1\end{vmatrix}=1\cdot1\cdot1+2\cdot4\cdot3m+m\cdot0\cdot5-m\cdot1\cdot3m-1\cdot4\cdot5-2\cdot0\cdot1$$
+$$=1+24m+0-3m^2-20-0=-3m^2+24m-19.$$
+<p>Signo $+$: $A_{24}=-3m^2+24m-19$.</p></li>
+    <li><p><b>Menor $M_{44}$</b> (quito la fila 4 y la columna 4):</p>
+$$M_{44}=\begin{vmatrix}1&2&m\\3&2&1\\0&1&4\end{vmatrix}=1\cdot2\cdot4+2\cdot1\cdot0+m\cdot3\cdot1-m\cdot2\cdot0-1\cdot1\cdot1-2\cdot3\cdot4$$
+$$=8+0+3m-0-1-24=3m-17.$$
+<p>Signo $+$: $A_{44}=3m-17$.</p></li>
+    <li><p><b>Suma.</b> Sustituyo en la fórmula del paso 2 y agrupo por potencias de $m$:</p>
+$$|A|=4(57-21m)+m(-3m^2+24m-19)+2(3m-17)$$
+$$=228-84m-3m^3+24m^2-19m+6m-34$$
+$$=-3m^3+24m^2+(-84-19+6)m+(228-34)=-3m^3+24m^2-97m+194.$$</li>
   </ol>
   <p>$$\boxed{|A|=-3m^3+24m^2-97m+194}$$ (comprobado desarrollando también por $F_3$, que también tiene dos ceros, y con sympy: coincide).</p>
   <div class="recipe"><b>Receta:</b> desarrolla por la fila o columna que te pidan (o la que tenga más ceros); escribe primero el tablero de signos $(-1)^{i+j}$ y calcula solo los menores cuyo elemento no es 0.</div>
@@ -549,10 +565,19 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Cada término de la fórmula de Leibniz es un producto con un elemento por fila y por columna: los segundos subíndices forman una permutación de $\{1,\dots,5\}$. Prueba cada opción, completa la permutación y cuenta los intercambios que necesita para volver a la identidad.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Por la Definición 1.6, cada término toma un elemento de cada fila (en orden $1,\dots,5$) y un elemento de cada columna: los segundos subíndices $p=(5,i,j,2,3)$ deben ser una permutación de $\{1,\dots,5\}$.</li>
-    <li>Las columnas $5,2,3$ ya están usadas, luego $\{i,j\}=\{1,4\}$: solo hay dos opciones, $(i,j)=(1,4)$ o $(4,1)$.</li>
-    <li>Paridad de $p=(5,1,4,2,3)$ (opción A), contando intercambios hasta la identidad: $(5,1,4,2,3)\to(3,1,4,2,5)\to(3,1,2,4,5)\to(1,3,2,4,5)\to(1,2,3,4,5)$: 4 intercambios, par, $\operatorname{sig}=+1$.</li>
-    <li>Paridad de $p=(5,4,1,2,3)$ (opción B): $(5,4,1,2,3)\to(3,4,1,2,5)\to(1,4,3,2,5)\to(1,2,3,4,5)$: 3 intercambios, impar, $\operatorname{sig}=-1$.</li>
+    <li><p><b>Qué es un término.</b> Por la Definición 1.6, cada término del desarrollo toma un elemento de cada fila (filas en orden $1,\dots,5$) y uno de cada columna. Los segundos subíndices, leídos por filas, forman la permutación</p>
+$$p=(5,\ i,\ j,\ 2,\ 3),$$
+<p>que tiene que contener cada columna $1,\dots,5$ exactamente una vez.</p></li>
+    <li><p><b>Valores posibles de $(i,j)$.</b> Las columnas $5,2,3$ ya están usadas; faltan la 1 y la 4. Por tanto $\{i,j\}=\{1,4\}$ y solo hay dos opciones:</p>
+$$(i,j)=(1,4)\quad\text{o}\quad(i,j)=(4,1).$$</li>
+    <li><p><b>Opción A: $p=(5,1,4,2,3)$.</b> Llevo $p$ a la identidad intercambiando dos posiciones cada vez (coloco primero el 5 al final, luego el 4, etc.):</p>
+$$(5,1,4,2,3)\xrightarrow{5\leftrightarrow3}(3,1,4,2,5)\xrightarrow{4\leftrightarrow2}(3,1,2,4,5)\xrightarrow{3\leftrightarrow2}(2,1,3,4,5)\xrightarrow{2\leftrightarrow1}(1,2,3,4,5).$$
+<p>4 intercambios: permutación par, $\operatorname{sig}(p)=+1$. El término lleva signo $+$.</p></li>
+    <li><p><b>Opción B: $p=(5,4,1,2,3)$.</b></p>
+$$(5,4,1,2,3)\xrightarrow{5\leftrightarrow3}(3,4,1,2,5)\xrightarrow{4\leftrightarrow2}(3,2,1,4,5)\xrightarrow{3\leftrightarrow1}(1,2,3,4,5).$$
+<p>3 intercambios: permutación impar, $\operatorname{sig}(p)=-1$. El término lleva signo $-$.</p></li>
+    <li><p><b>Conclusión.</b> Solo la opción B da signo negativo; C es falsa porque A da signo $+$.</p>
+$$\boxed{\text{Respuesta B: }(i,j)=(4,1)}$$</li>
   </ol>
   <p>El término de A lleva signo $+$ (A es falsa); el de B lleva signo $-$: <b>respuesta B.</b> C es falsa (el caso A tiene signo $+$). Comprobado con sympy (<code>Permutation.signature()</code>).</p>
   <div class="recipe"><b>Receta:</b> lee los segundos subíndices en el orden de las filas: eso es la permutación $p$. Completa lo que falte para que sea una permutación completa y cuenta intercambios hasta la identidad: par $\to+$, impar $\to-$.</div>
@@ -566,13 +591,18 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Antes de calcular, comprueba de qué orden es cada matriz: si no es cuadrada, el determinante no existe. En las que sí lo son, mira si son triangulares, tienen una fila de ceros o son una permutación de la identidad.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Antes de calcular, se comprueba si es cuadrada y se buscan atajos (elemental, triangular, fila de ceros).</li>
-    <li>$A_1$: elemental de $F_2\to3F_2$; $\det A_1=3$.</li>
-    <li>$A_2$: elemental de $F_1\to F_1+2F_2$ (reemplazo); $\det A_2=\det I_3=1$.</li>
-    <li>$A_3$ es $4\times3$: <b>no es cuadrada</b>, su determinante <b>no existe</b>.</li>
-    <li>$A_4$: elemental de $F_1\leftrightarrow F_3$ (permutación); $\det A_4=-1$.</li>
-    <li>$A_5$: no es elemental, pero es triangular superior; $\det A_5=1\cdot1\cdot1\cdot1=1$.</li>
-    <li>$A_6$: tiene una fila de ceros ($F_2$); $\det A_6=0$.</li>
+    <li><p><b>Método.</b> Antes de desarrollar nada, para cada matriz miro: (1) si es cuadrada (si no, no hay determinante); (2) si es elemental ($\det=-1$ si permuta, $\alpha$ si escala por $\alpha$, $1$ si es un reemplazo); (3) si es triangular (producto de la diagonal); (4) si tiene una fila de ceros ($\det=0$).</p></li>
+    <li><p><b>$A_1$.</b> Es $I_2$ con la fila 2 multiplicada por 3 (elemental de escalado, $F_2\to3F_2$). También es diagonal:</p>
+$$\det A_1=1\cdot3=3.$$</li>
+    <li><p><b>$A_2$.</b> Es $I_3$ tras el reemplazo $F_1\to F_1+2F_2$, que no cambia el determinante. También es triangular superior:</p>
+$$\det A_2=1\cdot1\cdot1=1.$$</li>
+    <li><p><b>$A_3$.</b> Tiene 4 filas y 3 columnas: <b>no es cuadrada</b>, así que su determinante <b>no existe</b>.</p></li>
+    <li><p><b>$A_4$.</b> Es $I_3$ con las filas 1 y 3 intercambiadas ($F_1\leftrightarrow F_3$). Intercambiar dos filas cambia el signo:</p>
+$$\det A_4=-\det I_3=-1.$$</li>
+    <li><p><b>$A_5$.</b> Tiene dos entradas no nulas fuera de la diagonal ($5$ y $1$ en la fila 1), así que no es elemental; pero todas están por encima de la diagonal: es triangular superior.</p>
+$$\det A_5=1\cdot1\cdot1\cdot1=1.$$</li>
+    <li><p><b>$A_6$.</b> Su fila 2 es $(0,0,0)$. Desarrollando por esa fila todos los sumandos son nulos:</p>
+$$\det A_6=0\cdot A_{21}+0\cdot A_{22}+0\cdot A_{23}=0.$$</li>
   </ol>
   <table><tr><th>$A_1$</th><th>$A_2$</th><th>$A_3$</th><th>$A_4$</th><th>$A_5$</th><th>$A_6$</th></tr><tr><td>3</td><td>1</td><td>no existe</td><td>−1</td><td>1</td><td>0</td></tr></table>
   <div class="recipe"><b>Receta:</b> antes de calcular, busca atajos: ¿cuadrada?, ¿fila/columna de ceros?, ¿triangular?, ¿elemental? Determinante de una elemental: $-1$ (permutar), $\alpha$ (escalar), $1$ (reemplazo).</div>
@@ -586,10 +616,20 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>No hace falta invertir toda la matriz: la columna $k$ de $A^{-1}$ sale de los adjuntos de la fila $k$ de $A$ divididos por $\det A$. ¿Qué fila usarás y qué adjuntos necesitas?</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$A=\begin{pmatrix}-1&-5&-7\\2&5&6\\1&3&4\end{pmatrix}$. Con $A^{-1}=\frac1{|A|}(\operatorname{Adj}A)^t$, la columna 3 de $(\operatorname{Adj}A)^t$ es la <b>fila 3</b> de $\operatorname{Adj}A$: $(A_{31},A_{32},A_{33})$. No hace falta calcular los nueve adjuntos.</li>
-    <li>$A_{31}=+\begin{vmatrix}-5&-7\\5&6\end{vmatrix}=5$, $A_{32}=-\begin{vmatrix}-1&-7\\2&6\end{vmatrix}=-8$, $A_{33}=+\begin{vmatrix}-1&-5\\2&5\end{vmatrix}=5$.</li>
-    <li>Reaprovechando esos adjuntos, desarrollando $|A|$ por $F_3=(1,3,4)$: $|A|=1\cdot5+3\cdot(-8)+4\cdot5=1\neq0$: $A$ es regular.</li>
-    <li>Tercera columna de $A^{-1}$: $\frac11(5,-8,5)^t=(5,-8,5)^t$.</li>
+    <li><p><b>Qué columna hace falta.</b> Por la fórmula de la inversa con adjuntos,</p>
+$$A^{-1}=\frac1{|A|}(\operatorname{Adj}A)^t,\qquad A=\begin{pmatrix}-1&-5&-7\\2&5&6\\1&3&4\end{pmatrix}.$$
+<p>Al trasponer, la <b>columna</b> 3 de $(\operatorname{Adj}A)^t$ es la <b>fila</b> 3 de $\operatorname{Adj}A$, es decir $(A_{31},A_{32},A_{33})$. Basta calcular esos tres adjuntos.</p></li>
+    <li><p><b>$A_{31}$</b>: quito la fila 3 y la columna 1; signo $(-1)^{3+1}=+$.</p>
+$$A_{31}=+\begin{vmatrix}-5&-7\\5&6\end{vmatrix}=(-5)\cdot6-(-7)\cdot5=-30+35=5.$$</li>
+    <li><p><b>$A_{32}$</b>: quito la fila 3 y la columna 2; signo $(-1)^{3+2}=-$.</p>
+$$A_{32}=-\begin{vmatrix}-1&-7\\2&6\end{vmatrix}=-\big[(-1)\cdot6-(-7)\cdot2\big]=-(-6+14)=-8.$$</li>
+    <li><p><b>$A_{33}$</b>: quito la fila 3 y la columna 3; signo $(-1)^{3+3}=+$.</p>
+$$A_{33}=+\begin{vmatrix}-1&-5\\2&5\end{vmatrix}=(-1)\cdot5-(-5)\cdot2=-5+10=5.$$</li>
+    <li><p><b>Determinante</b>, desarrollando por la fila 3 $(1,3,4)$ y reaprovechando esos adjuntos:</p>
+$$|A|=1\cdot A_{31}+3\cdot A_{32}+4\cdot A_{33}=1\cdot5+3\cdot(-8)+4\cdot5=5-24+20=1.$$
+<p>$|A|=1\neq0$: $A$ es regular y existe $A^{-1}$.</p></li>
+    <li><p><b>Tercera columna de $A^{-1}$:</b></p>
+$$\frac1{|A|}\begin{pmatrix}A_{31}\\A_{32}\\A_{33}\end{pmatrix}=\frac11\begin{pmatrix}5\\-8\\5\end{pmatrix}=\begin{pmatrix}5\\-8\\5\end{pmatrix}.$$</li>
   </ol>
   <p>$$\boxed{\text{3.ª columna de }A^{-1}=(5,-8,5)^t}$$ Comprobación: $A(5,-8,5)^t=(0,0,1)^t=e_3$ ✓, como exige $AA^{-1}=I$.</p>
   <div class="recipe"><b>Receta:</b> la columna $k$ de $A^{-1}$ es $\frac1{|A|}\times$ (adjuntos de la <b>fila</b> $k$ de $A$); y $|A|$ sale gratis desarrollando por esa misma fila.</div>
@@ -603,10 +643,18 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Relaciona la matriz adjunta con la inversa: para $A$ regular, $(\operatorname{Adj}A)^t$ es $A^{-1}$ multiplicada por un número. Pregúntate si ese número es cero y qué rango tiene entonces $B$.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$\operatorname{rang}(A)=n\Rightarrow A$ regular $\Rightarrow|A|\neq0$.</li>
-    <li>$B=(\operatorname{Adj}A)^t$, así que $A^{-1}=\frac1{|A|}B$; multiplicando por $A$ a la derecha: $I_n=A^{-1}A=\frac1{|A|}BA$, es decir $BA=|A|\,I_n$.</li>
-    <li>Tomando determinantes: $\det(BA)=\det B\det A$ (propiedad 6 del §5). Y $\det(|A|I_n)=|A|^n$ porque $|A|I_n$ es «$I_n$ multiplicada por el escalar $|A|$», y la propiedad 5 del §5 dice $\det(\alpha M)=\alpha^n\det(M)$; aquí $\alpha=|A|$, $M=I_n$ y $\det(I_n)=1$ (propiedad 2), así que $\det(|A|I_n)=|A|^n\cdot1=|A|^n$. Igualando: $|B||A|=|A|^n\Rightarrow|B|=|A|^{n-1}\neq0$ (se puede dividir porque $|A|\neq0$).</li>
-    <li>$|B|\neq0\Rightarrow B$ regular $\Rightarrow\operatorname{rang}(B)=n$.</li>
+    <li><p><b>$A$ es regular.</b> Si $\operatorname{rang}(A)=n$, $A$ es regular, luego</p>
+$$|A|\neq0.$$</li>
+    <li><p><b>Relación entre $B$ y $A$.</b> Como $B=(\operatorname{Adj}A)^t$, la fórmula de la inversa dice $A^{-1}=\frac1{|A|}B$. Multiplico por $A$ a la derecha:</p>
+$$I_n=A^{-1}A=\frac1{|A|}BA\quad\Longrightarrow\quad BA=|A|\,I_n.$$</li>
+    <li><p><b>Determinantes en los dos lados.</b> A la izquierda, por el determinante de un producto (propiedad 6):</p>
+$$\det(BA)=|B|\,|A|.$$
+<p>A la derecha, $|A|I_n$ es la matriz $I_n$ multiplicada por el escalar $|A|$; por la propiedad 5 ($\det(\alpha M)=\alpha^n\det M$, con $\alpha=|A|$ y $M=I_n$) y $\det I_n=1$ (propiedad 2):</p>
+$$\det(|A|\,I_n)=|A|^n\cdot1=|A|^n.$$</li>
+    <li><p><b>Despejo $|B|$.</b> Igualo y divido entre $|A|\neq0$:</p>
+$$|B|\,|A|=|A|^n\quad\Longrightarrow\quad|B|=|A|^{n-1}\neq0.$$</li>
+    <li><p><b>Conclusión.</b> $|B|\neq0$, luego $B$ es regular y</p>
+$$\operatorname{rang}(B)=n.$$</li>
   </ol>
   <p>$$\boxed{\operatorname{rang}(B)=n}$$ (Forma más corta: $B=|A|A^{-1}$ es un escalar no nulo por una matriz regular, luego regular.) Comprobado con sympy con matrices genéricas.</p>
   <div class="recipe"><b>Receta:</b> si aparece $(\operatorname{Adj}A)^t$ con $A$ regular, sustitúyelo por $|A|A^{-1}$ y razona con eso.</div>
@@ -620,7 +668,10 @@
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <table><tr><th>Paso</th><th>Operación</th><th>Efecto</th></tr><tr><td>1</td><td>$F_1\to\frac12F_1$</td><td>$\times\frac12$</td></tr><tr><td>2</td><td>$F_2\to\frac13F_2$</td><td>$\times\frac13$</td></tr><tr><td>3</td><td>$F_3\to F_3-2F_4$</td><td>no cambia</td></tr><tr><td>4</td><td>trasponer</td><td>no cambia</td></tr></table>
   <ol class="steps">
-    <li>Encadenando los factores: $|B|=\frac12\cdot\frac13\cdot1\cdot1\cdot|A|=\frac16|A|$, es decir $|A|=6|B|$.</li>
+    <li><p><b>Factor de cada operación.</b> Recorro las operaciones en orden y anoto por cuánto queda multiplicado el determinante:</p>
+$$F_1\to\tfrac12F_1:\ \times\tfrac12,\qquad F_2\to\tfrac13F_2:\ \times\tfrac13,\qquad F_3\to F_3-2F_4:\ \times1\ \text{(reemplazo)},\qquad \text{trasponer}:\ \times1\ (|M^t|=|M|).$$</li>
+    <li><p><b>Encadeno los factores:</b></p>
+$$|B|=\frac12\cdot\frac13\cdot1\cdot1\cdot|A|=\frac16|A|\quad\Longrightarrow\quad|A|=6|B|.$$</li>
   </ol>
   <p><b>Respuesta: B.</b> A es falsa salvo que $|A|=0$; C confunde el reemplazo (no cambia nada) con un factor $-2$. Comprobado con sympy simbólicamente.</p>
   <div class="recipe"><b>Receta:</b> recorre las operaciones anotando un factor: permutar $\to(-1)$, escalar una fila por $\alpha\to\alpha$, reemplazo $\to1$, trasponer $\to1$. El determinante final es el inicial multiplicado por el producto de los factores.</div>
@@ -634,9 +685,12 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Compara cada columna de la matriz nueva con las filas de la matriz dada: ¿qué columna es cada fila, y por qué número está multiplicada? Recuerda que $\det A^t=\det A$ y que un factor común de una sola columna sale fuera una sola vez.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Sea $M$ la primera matriz y $N$ la segunda. La columna 1 de $N$ es $(x,y,z)^t$: la fila 1 de $M$ traspuesta. Las columnas 2 y 3 de $N$ son múltiplos de las filas 2 y 3 de $M$: $C_2(N)=\frac14(1,0,2)^t$, $C_3(N)=4(1,1,3)^t$.</li>
-    <li>Sacando esos factores comunes de columnas: $|N|=\frac14\cdot4\cdot\begin{vmatrix}x&1&1\\y&0&1\\z&2&3\end{vmatrix}=1\cdot\begin{vmatrix}x&1&1\\y&0&1\\z&2&3\end{vmatrix}$.</li>
-    <li>Esa matriz es $M^t$ (comparar filas de $M$ con columnas de aquí), y $\det M^t=\det M$.</li>
+    <li><p><b>Comparo las dos matrices.</b> Sea $M$ la primera matriz ($|M|=1$) y $N$ la segunda. Miro las columnas de $N$ frente a las filas de $M$:</p>
+$$C_1(N)=\begin{pmatrix}x\\y\\z\end{pmatrix}=F_1(M)^t,\qquad C_2(N)=\begin{pmatrix}\frac14\\0\\\frac12\end{pmatrix}=\frac14\begin{pmatrix}1\\0\\2\end{pmatrix}=\frac14F_2(M)^t,\qquad C_3(N)=\begin{pmatrix}4\\4\\12\end{pmatrix}=4\begin{pmatrix}1\\1\\3\end{pmatrix}=4F_3(M)^t.$$</li>
+    <li><p><b>Saco factores comunes de columnas.</b> Un factor común de una columna sale multiplicando al determinante:</p>
+$$|N|=\begin{vmatrix}x&\frac14&4\\y&0&4\\z&\frac12&12\end{vmatrix}=\frac14\cdot4\cdot\begin{vmatrix}x&1&1\\y&0&1\\z&2&3\end{vmatrix}=1\cdot\begin{vmatrix}x&1&1\\y&0&1\\z&2&3\end{vmatrix}.$$</li>
+    <li><p><b>Reconozco la traspuesta.</b> Las columnas de esta última matriz son las filas de $M$, así que es $M^t$, y $|M^t|=|M|$:</p>
+$$|N|=|M^t|=|M|=1.$$</li>
   </ol>
   <p>$$\boxed{|N|=|M|=1}$$ (comprobado con sympy: ambos determinantes valen $-2x-y+z$).</p>
   <div class="recipe"><b>Receta:</b> compara las filas/columnas de la matriz pedida con las de la conocida: busca trasposición, factores comunes en una línea y aplica a cada cambio su factor correspondiente.</div>
@@ -650,10 +704,15 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Hay una fila con dos ceros y la matriz es casi diagonal: desarrolla por una de esas filas, y el determinante $3\times3$ que queda vuelve a tener ceros. Repite el desarrollo sin forzar Sarrus.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$M=\begin{pmatrix}x&a&b&c\\a&x&0&0\\b&0&x&0\\c&0&0&x\end{pmatrix}$. Desarrollo por $F_3=(b,0,x,0)$ (dos ceros): $|M|=b\,A_{31}+x\,A_{33}$.</li>
-    <li>$A_{31}=+\begin{vmatrix}a&b&c\\x&0&0\\0&0&x\end{vmatrix}$; desarrollando este $3\times3$ por su fila 2, $=-bx^2$.</li>
-    <li>$A_{33}=+\begin{vmatrix}x&a&c\\a&x&0\\c&0&x\end{vmatrix}\overset{\text{Sarrus}}{=}x^3-a^2x-c^2x$.</li>
-    <li>Suma: $b(-bx^2)+x(x^3-a^2x-c^2x)=x^4-x^2(a^2+b^2+c^2)$.</li>
+    <li><p><b>Elijo la línea con más ceros.</b> La fila 3 $(b,0,x,0)$ tiene dos ceros. Desarrollo por ella (signos de la fila 3: $+,-,+,-$):</p>
+$$|M|=\begin{vmatrix}x&a&b&c\\a&x&0&0\\b&0&x&0\\c&0&0&x\end{vmatrix}=b\,A_{31}+0\cdot A_{32}+x\,A_{33}+0\cdot A_{34}=b\,A_{31}+x\,A_{33}.$$</li>
+    <li><p><b>$A_{31}$</b>: quito la fila 3 y la columna 1; signo $(-1)^{3+1}=+$. El menor tiene en su fila 2 un solo elemento no nulo ($x$ en la posición $(2,1)$, signo $-$), así que lo desarrollo por esa fila:</p>
+$$A_{31}=+\begin{vmatrix}a&b&c\\x&0&0\\0&0&x\end{vmatrix}=x\cdot(-1)^{2+1}\begin{vmatrix}b&c\\0&x\end{vmatrix}=-x\,(bx-0\cdot c)=-bx^2.$$</li>
+    <li><p><b>$A_{33}$</b>: quito la fila 3 y la columna 3; signo $(-1)^{3+3}=+$. Por Sarrus:</p>
+$$A_{33}=\begin{vmatrix}x&a&c\\a&x&0\\c&0&x\end{vmatrix}=x\cdot x\cdot x+a\cdot0\cdot c+c\cdot a\cdot0-c\cdot x\cdot c-x\cdot0\cdot0-a\cdot a\cdot x$$
+$$=x^3-c^2x-a^2x.$$</li>
+    <li><p><b>Suma.</b></p>
+$$|M|=b(-bx^2)+x(x^3-a^2x-c^2x)=-b^2x^2+x^4-a^2x^2-c^2x^2=x^4-x^2(a^2+b^2+c^2).$$</li>
   </ol>
   <p>$$\boxed{|M|=x^2(x^2-a^2-b^2-c^2)}$$ (comprobado por $C_4$, y con sympy factorizando).</p>
   <div class="recipe"><b>Receta:</b> desarrolla por la línea con más ceros; si un menor $3\times3$ vuelve a tener una línea casi nula, repite el desarrollo en vez de forzar Sarrus. Factoriza el resultado: aquí revela enseguida cuándo $M$ es singular ($x=0$ o $x^2=a^2+b^2+c^2$).</div>
@@ -667,10 +726,18 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Calcula primero $\det$ en función de $a$ y factorízalo: donde no se anula, el rango es máximo. Para el valor que lo anula, sustituye y busca un menor de orden 2 no nulo.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Reemplazos (no cambian el determinante): $F_2\to F_2-F_1$, $F_3\to F_3-2F_1$, $F_3\to F_3-F_2$ dan $\begin{pmatrix}1&2&0\\0&a&1\\0&0&a\end{pmatrix}$, triangular: $|A|=a^2$.</li>
-    <li><b>$a\neq0$:</b> $|A|=a^2\neq0\Rightarrow\operatorname{rang}A=3$: <b>B es verdadera.</b></li>
-    <li><b>$a=0$:</b> $|A|=0\Rightarrow\operatorname{rang}A\le2$. Con $a=0$, el menor de filas 1-2, columnas 1 y 3: $\begin{vmatrix}1&0\\1&1\end{vmatrix}=1\neq0$, luego $\operatorname{rang}A=2$: <b>C es verdadera, A es falsa.</b></li>
-    <li>Comprobación por escalonada con $a=0$: $\begin{pmatrix}1&2&0\\0&0&1\\0&0&0\end{pmatrix}$, ya escalonada, 2 filas no nulas: rango 2 ✓.</li>
+    <li><p><b>Triangulo con reemplazos</b> (no cambian el determinante). Primero hago ceros en la columna 1 con el pivote $1$ de la fila 1:</p>
+$$A=\begin{pmatrix}1&2&0\\1&2+a&1\\2&4+a&1+a\end{pmatrix}\ \underset{\substack{F_2\to F_2-F_1\\F_3\to F_3-2F_1}}{\sim}\ \begin{pmatrix}1&2&0\\0&a&1\\0&a&1+a\end{pmatrix}\ \underset{F_3\to F_3-F_2}{\sim}\ \begin{pmatrix}1&2&0\\0&a&1\\0&0&a\end{pmatrix}.$$</li>
+    <li><p><b>Determinante.</b> La última matriz es triangular: su determinante es el producto de la diagonal, y coincide con el de $A$:</p>
+$$|A|=1\cdot a\cdot a=a^2.$$</li>
+    <li><p><b>Caso $a\neq0$.</b> $|A|=a^2\neq0$, luego $A$ es regular:</p>
+$$\operatorname{rang}A=3.\quad\text{B es verdadera.}$$</li>
+    <li><p><b>Caso $a=0$.</b> $|A|=0$, luego $\operatorname{rang}A\le2$. Busco un menor de orden 2 no nulo en $A$ con $a=0$ (filas 1-2, columnas 1 y 3):</p>
+$$A=\begin{pmatrix}1&2&0\\1&2&1\\2&4&1\end{pmatrix},\qquad\begin{vmatrix}1&0\\1&1\end{vmatrix}=1\cdot1-0\cdot1=1\neq0.$$
+<p>Luego $\operatorname{rang}A=2$: C es verdadera y A es falsa.</p></li>
+    <li><p><b>Comprobación con la escalonada.</b> Con $a=0$ la matriz triangular del paso 1 queda</p>
+$$\begin{pmatrix}1&2&0\\0&0&1\\0&0&0\end{pmatrix},$$
+<p>escalonada con 2 filas no nulas: rango 2 ✓.</p></li>
   </ol>
   <p><b>Respuesta: B y C son ambas verdaderas; A es falsa</b> (es un test atípico con dos opciones correctas, que E reconoce explícitamente). Comprobado con sympy: rango 2 para $a=0$, rango 3 para $a\neq0$; $\det=a^2$.</p>
   <div class="recipe"><b>Receta:</b> para el rango de una matriz cuadrada con parámetro, calcula el determinante factorizado; donde no se anula, rango máximo; en cada valor que lo anula, sustituye y busca un menor no nulo del orden inmediatamente inferior (o escalona).</div>
@@ -686,8 +753,15 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Escribe los seis productos de Sarrus con su signo y, por separado, los tres adjuntos de la columna 1 con el tablero de signos. Si no coinciden, hay un error de signo.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li><b>Sarrus:</b> $2(-1)(1)+0\cdot2\cdot3+1\cdot4\cdot1-3(-1)(1)-4\cdot2\cdot2-0\cdot1\cdot1=-2+0+4+3-16-0=-11$.</li>
-    <li><b>Por $C_1=(2,0,1)^t$</b> (tiene un cero): $\det M=2A_{11}+0\cdot A_{21}+1\cdot A_{31}$, con $A_{11}=\begin{vmatrix}-1&4\\2&1\end{vmatrix}=-9$ y $A_{31}=\begin{vmatrix}1&3\\-1&4\end{vmatrix}=7$: $\det M=2(-9)+7=-11$.</li>
+    <li><p><b>Sarrus.</b> Productos con $+$: la diagonal principal y sus dos «paralelas»; con $-$: la diagonal secundaria y sus paralelas:</p>
+$$+:\quad 2\cdot(-1)\cdot1=-2,\qquad 1\cdot4\cdot1=4,\qquad 3\cdot0\cdot2=0,$$
+$$-:\quad 3\cdot(-1)\cdot1=-3,\qquad 2\cdot4\cdot2=16,\qquad 1\cdot0\cdot1=0.$$
+$$\det M=(-2+4+0)-(-3+16+0)=2-13=-11.$$</li>
+    <li><p><b>Desarrollo por $C_1=(2,0,1)^t$</b> (tiene un cero; signos de la columna 1: $+,-,+$):</p>
+$$\det M=2A_{11}+0\cdot A_{21}+1\cdot A_{31}.$$
+$$A_{11}=+\begin{vmatrix}-1&4\\2&1\end{vmatrix}=(-1)\cdot1-4\cdot2=-9,\qquad A_{31}=+\begin{vmatrix}1&3\\-1&4\end{vmatrix}=1\cdot4-3\cdot(-1)=7.$$
+$$\det M=2\cdot(-9)+7=-11.$$
+<p>Los dos métodos coinciden: $\det M=-11$.</p></li>
   </ol>
   <p>$$\boxed{\det M=-11}$$ Como $\det M\neq0$, $M$ es regular.</p>
   <div class="recipe"><b>Receta:</b> Sarrus solo sirve para $3\times3$; el desarrollo por adjuntos sirve para cualquier orden y aprovecha los ceros.</div>
@@ -700,9 +774,13 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Compara las filas entre sí: ¿alguna es múltiplo de otra? Si lo es, el determinante es cero sin calcular nada; luego busca un menor $2\times2$ no nulo para fijar el rango.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$F_3=(-2,-4,2)=-2F_1$: las filas 1 y 3 son proporcionales.</li>
-    <li>El reemplazo $F_3\to F_3+2F_1$ no cambia el determinante y produce una fila de ceros: $\det N=0$.</li>
-    <li>$\det N=0\Rightarrow N$ no es regular. Rango: el menor $\begin{vmatrix}1&2\\3&0\end{vmatrix}=-6\neq0$, luego $\operatorname{rang}N=2$.</li>
+    <li><p><b>Busco proporcionalidad entre filas.</b> Comparando $F_3$ con $F_1$:</p>
+$$F_3=(-2,-4,2)=-2\,(1,2,-1)=-2F_1.$$</li>
+    <li><p><b>Determinante sin desarrollar.</b> El reemplazo $F_3\to F_3+2F_1$ no cambia el determinante y deja una fila de ceros:</p>
+$$\det N=\begin{vmatrix}1&2&-1\\3&0&2\\-2&-4&2\end{vmatrix}=\begin{vmatrix}1&2&-1\\3&0&2\\0&0&0\end{vmatrix}=0.$$
+<p>Por tanto $N$ no es regular: <b>no es invertible</b>.</p></li>
+    <li><p><b>Rango.</b> Como $\det N=0$, $\operatorname{rang}N\le2$. Busco un menor de orden 2 no nulo (filas 1-2, columnas 1-2):</p>
+$$\begin{vmatrix}1&2\\3&0\end{vmatrix}=1\cdot0-2\cdot3=-6\neq0\quad\Longrightarrow\quad\operatorname{rang}N=2.$$</li>
   </ol>
   <div class="recipe"><b>Receta:</b> dos filas (o columnas) proporcionales $\Rightarrow\det=0$; justifícalo con un reemplazo que deje una fila de ceros, en vez de desarrollar directamente.</div>
 </details>
@@ -714,9 +792,16 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Traduce cada operación a su factor (permutar $-1$, escalar $\alpha$, reemplazo $1$) y multiplícalos por $\det A$. Para $\det(2A)$ piensa en el orden de la matriz.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>$\det A$ por Sarrus: $1+0+0-0-2-6=-7$.</li>
-    <li>Factores: permutar $\to-1$; multiplicar $F_3$ por 3 $\to3$; reemplazo $\to1$: total $-3$.</li>
-    <li>$\det B=-3\cdot(-7)=21$; $\det B^t=\det B=21$; $\det(2A)=2^3\det A=-56$ (no $2\cdot(-7)=-14$).</li>
+    <li><p><b>$\det A$ por Sarrus.</b></p>
+$$\det A=\begin{vmatrix}1&2&0\\3&1&2\\0&1&1\end{vmatrix}=1\cdot1\cdot1+2\cdot2\cdot0+0\cdot3\cdot1-0\cdot1\cdot0-1\cdot2\cdot1-2\cdot3\cdot1$$
+$$=1+0+0-0-2-6=-7.$$</li>
+    <li><p><b>Sigo el determinante operación a operación.</b></p>
+$$\det A=-7\ \xrightarrow{F_1\leftrightarrow F_2\ (\times(-1))}\ 7\ \xrightarrow{F_3\to3F_3\ (\times3)}\ 21\ \xrightarrow{F_2\to F_2-2F_1\ (\times1)}\ 21.$$
+<p>Luego $\det B=21$ (factor total $(-1)\cdot3\cdot1=-3$).</p></li>
+    <li><p><b>Traspuesta.</b> El determinante no cambia al trasponer:</p>
+$$\det B^t=\det B=21.$$</li>
+    <li><p><b>$\det(2A)$.</b> $2A$ multiplica por 2 las <b>tres</b> filas, y cada fila aporta un factor 2:</p>
+$$\det(2A)=2^3\det A=8\cdot(-7)=-56\qquad(\text{no }2\cdot(-7)=-14).$$</li>
   </ol>
   <p>$$\boxed{\det B=21,\quad\det B^t=21,\quad\det(2A)=-56}$$ Comprobado con sympy.</p>
   <div class="recipe"><b>Receta:</b> encadena los factores de cada operación en el orden en que se aplican; para $\det(\alpha A)$ usa siempre $\alpha^n$, nunca $\alpha$.</div>
@@ -729,10 +814,23 @@
 <details class="pista"><summary>Pista (inténtalo antes de abrir la solución)</summary><p>Calcula $\det P$ factorizado para ver qué valores de $a$ lo anulan. En esos valores baja de orden con un menor no nulo; para $a=2$, usa $\frac1{\det P}(\operatorname{Adj}P)^t$ con cuidado en la trasposición.</p></details>
 <details class="sol"><summary>Ver solución paso a paso</summary>
   <ol class="steps">
-    <li>Reemplazos $F_2\to F_2-F_1$, $F_3\to F_3-F_1$: $\begin{pmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{pmatrix}$, triangular: $\det P=(a-1)^2$.</li>
-    <li>$a\neq1$: $\det P\neq0\Rightarrow\operatorname{rang}P=3$.</li>
-    <li>$a=1$: todas las filas son $(1,1,1)$; todos los menores de orden 2 son nulos y hay un menor de orden 1 no nulo: $\operatorname{rang}P=1$ (baja <b>dos</b> unidades, no basta con suponer rango 2).</li>
-    <li>$a=2$: $\det P=1$. Adjuntos: $A_{11}=3$, $A_{12}=-1$, $A_{13}=-1$, $A_{21}=-1$, $A_{22}=1$, $A_{23}=0$, $A_{31}=-1$, $A_{32}=0$, $A_{33}=1$, así que $\operatorname{Adj}P=\begin{pmatrix}3&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix}$ (simétrica, porque $P$ lo es) y $P^{-1}=\frac11(\operatorname{Adj}P)^t=\operatorname{Adj}P$.</li>
+    <li><p><b>Determinante.</b> Hago ceros en la columna 1 con reemplazos (no cambian el determinante):</p>
+$$P=\begin{pmatrix}1&1&1\\1&a&1\\1&1&a\end{pmatrix}\ \underset{\substack{F_2\to F_2-F_1\\F_3\to F_3-F_1}}{\sim}\ \begin{pmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{pmatrix}.$$
+<p>Es triangular, así que</p>
+$$\det P=1\cdot(a-1)\cdot(a-1)=(a-1)^2.$$</li>
+    <li><p><b>Caso $a\neq1$.</b> $\det P=(a-1)^2\neq0$:</p>
+$$\operatorname{rang}P=3.$$</li>
+    <li><p><b>Caso $a=1$.</b> Las tres filas son $(1,1,1)$. Todo menor de orden 2 tiene dos filas iguales, por ejemplo</p>
+$$\begin{vmatrix}1&1\\1&1\end{vmatrix}=1-1=0,$$
+<p>y el menor de orden 1 $|1|\neq0$. Luego $\operatorname{rang}P=1$ (baja <b>dos</b> unidades: no basta con suponer rango 2).</p></li>
+    <li><p><b>Inversa para $a=2$.</b> Ahora $P=\begin{pmatrix}1&1&1\\1&2&1\\1&1&2\end{pmatrix}$ y $\det P=(2-1)^2=1\neq0$. Calculo los nueve adjuntos $A_{ij}=(-1)^{i+j}M_{ij}$:</p>
+$$A_{11}=+\begin{vmatrix}2&1\\1&2\end{vmatrix}=4-1=3,\quad A_{12}=-\begin{vmatrix}1&1\\1&2\end{vmatrix}=-(2-1)=-1,\quad A_{13}=+\begin{vmatrix}1&2\\1&1\end{vmatrix}=1-2=-1,$$
+$$A_{21}=-\begin{vmatrix}1&1\\1&2\end{vmatrix}=-(2-1)=-1,\quad A_{22}=+\begin{vmatrix}1&1\\1&2\end{vmatrix}=2-1=1,\quad A_{23}=-\begin{vmatrix}1&1\\1&1\end{vmatrix}=-(1-1)=0,$$
+$$A_{31}=+\begin{vmatrix}1&1\\2&1\end{vmatrix}=1-2=-1,\quad A_{32}=-\begin{vmatrix}1&1\\1&1\end{vmatrix}=-(1-1)=0,\quad A_{33}=+\begin{vmatrix}1&1\\1&2\end{vmatrix}=2-1=1.$$</li>
+    <li><p><b>Matriz adjunta e inversa.</b></p>
+$$\operatorname{Adj}P=\begin{pmatrix}3&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix}$$
+<p>es simétrica (porque $P$ lo es), así que su traspuesta es ella misma:</p>
+$$P^{-1}=\frac1{\det P}(\operatorname{Adj}P)^t=\frac11\begin{pmatrix}3&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix}=\begin{pmatrix}3&-1&-1\\-1&1&0\\-1&0&1\end{pmatrix}.$$</li>
   </ol>
   <p>Comprobación: $PP^{-1}=I_3$ (sympy: $\det P=(a-1)^2$; rango 1 para $a=1$, rango 3 para $a=2$).</p>
   <div class="recipe"><b>Receta:</b> con parámetros, factoriza siempre $\det P$; cada caso que lo anula se estudia aparte comprobando menores, sin suponer que el rango baja solo en 1.</div>
@@ -770,11 +868,15 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>Una operación sobre columnas de $A$ es la misma operación sobre filas de $A^t$ y $\det A=\det A^t$, así que valen las reglas de filas.</li>
-    <li>$C_1\leftrightarrow C_6$: intercambio de dos columnas, el determinante cambia de signo: $4\cdot(-1)=-4$.
-$C_3\to7C_3$: multiplicar una columna por $7$ multiplica el determinante por 7: $-4\cdot7=-28$.</li>
-    <li>$C_2\to C_2+C_4+C_5$: son dos reemplazos, $C_2\to C_2+C_4$ y luego $C_2\to C_2+C_5$. Un reemplazo $C_i\to C_i+\alpha C_j$ con $j\neq i$ no cambia el determinante: sigue valiendo $-28$. Así $\det B=-28$.</li>
-    <li>La traspuesta tiene el mismo determinante: $\det B^t=\det B=-28$. <b>Resultado: $\det B^t=-28$.</b></li>
+    <li><p><b>Reglas por columnas.</b> Una operación sobre las columnas de una matriz es la misma operación sobre las filas de su traspuesta, y $\det A^t=\det A$; por tanto valen las mismas reglas que para filas: intercambio $\times(-1)$, multiplicar una columna por $\alpha$ $\times\alpha$, sumar a una columna un múltiplo de otra $\times1$.</p></li>
+    <li><p><b>1.ª operación: $C_1\leftrightarrow C_6$.</b> Intercambiar dos columnas cambia el signo:</p>
+$$4\cdot(-1)=-4.$$</li>
+    <li><p><b>2.ª operación: $C_3\to7C_3$.</b> Multiplicar una columna por 7 multiplica el determinante por 7:</p>
+$$-4\cdot7=-28.$$</li>
+    <li><p><b>3.ª operación: $C_2\to C_2+C_4+C_5$.</b> Equivale a dos reemplazos seguidos, $C_2\to C_2+C_4$ y $C_2\to C_2+C_5$; cada uno suma a $C_2$ otra columna distinta, y eso no cambia el determinante:</p>
+$$\det B=-28\cdot1\cdot1=-28.$$</li>
+    <li><p><b>Traspuesta.</b> El determinante de la traspuesta es el mismo:</p>
+$$\boxed{\det B^t=\det B=-28}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -798,11 +900,18 @@ $C_3\to7C_3$: multiplicar una columna por $7$ multiplica el determinante por 7: 
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>Sean $F_1,\dots,F_5$ las filas de $A$ y $M$ la matriz pedida. Se identifica cada fila de $M$ con una fila de $A$ modificada.</li>
-    <li>Fila 1 de $M$: $(1,4,2,-2,6)=F_4$. Fila 2: $(21,0,-9,24,6)=3F_2$. Fila 3: $(1,2,9,3,a)=F_3$. Fila 4: $(3,-1,0,5,4)=F_1$.
-Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
-    <li>Operaciones: $F_1\leftrightarrow F_4$ cambia el signo, $15\cdot(-1)=-15$; $F_2\to3F_2$ multiplica por 3, $-45$; $F_5\to F_5+F_3$ es un reemplazo y sigue en $-45$. Estas tres operaciones llevan exactamente $A$ a $M$.</li>
-    <li>$$\det M=15\cdot(-1)\cdot3=-45.$$ <b>Resultado: $\det M=-45$.</b></li>
+    <li><p><b>Identifico las filas.</b> Sean $F_1,\dots,F_5$ las filas de $A$ y $M$ la matriz pedida. Comparo cada fila de $M$ con las de $A$:</p>
+$$\text{fila 1 de }M=(1,4,2,-2,6)=F_4,$$
+$$\text{fila 2 de }M=(21,0,-9,24,6)=3\,(7,0,-3,8,2)=3F_2,$$
+$$\text{fila 3 de }M=(1,2,9,3,a)=F_3,$$
+$$\text{fila 4 de }M=(3,-1,0,5,4)=F_1,$$
+$$\text{fila 5 de }M=(-4,6,10,3,a+b)=(-5+1,\ 4+2,\ 1+9,\ 0+3,\ b+a)=F_5+F_3.$$</li>
+    <li><p><b>Operaciones que llevan $A$ a $M$</b>, con su efecto sobre el determinante (filas escritas de arriba abajo):</p>
+$$(F_1,F_2,F_3,F_4,F_5)\ \xrightarrow{F_1\leftrightarrow F_4\ (\times(-1))}\ (F_4,F_2,F_3,F_1,F_5)\ \xrightarrow{F_2\to3F_2\ (\times3)}\ (F_4,3F_2,F_3,F_1,F_5)$$
+$$\xrightarrow{F_5\to F_5+F_3\ (\times1)}\ (F_4,3F_2,F_3,F_1,F_5+F_3)=M.$$
+<p>El reemplazo suma a la fila 5 la fila 3, que es distinta, así que no cambia el determinante.</p></li>
+    <li><p><b>Resultado.</b></p>
+$$\det M=\det A\cdot(-1)\cdot3\cdot1=15\cdot(-1)\cdot3=\boxed{-45}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -828,9 +937,16 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>Con $F_1,\dots,F_4$ las filas de $A$ y $M$ la matriz pedida: fila 1 de $M$: $(a-9,\,1-2b,\,5,\,-6)=F_1+F_4$. Fila 2: $(1,5,a,0)=F_3$. Fila 3: $(0,10b,20,40)=10F_2$. Fila 4: $F_4$.</li>
-    <li>Operaciones: $F_1\to F_1+F_4$ es un reemplazo, sigue valiendo 7; $F_2\to10F_2$ multiplica por 10, $70$; $F_2\leftrightarrow F_3$ cambia el signo, $-70$. Se obtiene exactamente $M$.</li>
-    <li>$$\det M=7\cdot10\cdot(-1)=-70.$$ <b>Resultado: $\det M=-70$.</b></li>
+    <li><p><b>Identifico las filas.</b> Sean $F_1,\dots,F_4$ las filas de $A$ y $M$ la matriz pedida:</p>
+$$\text{fila 1 de }M=(a-9,\ 1-2b,\ 5,\ -6)=(a,1,4,-7)+(-9,-2b,1,1)=F_1+F_4,$$
+$$\text{fila 2 de }M=(1,5,a,0)=F_3,$$
+$$\text{fila 3 de }M=(0,10b,20,40)=10\,(0,b,2,4)=10F_2,$$
+$$\text{fila 4 de }M=(-9,-2b,1,1)=F_4.$$</li>
+    <li><p><b>Operaciones que llevan $A$ a $M$</b>, con su factor:</p>
+$$(F_1,F_2,F_3,F_4)\ \xrightarrow{F_1\to F_1+F_4\ (\times1)}\ (F_1+F_4,F_2,F_3,F_4)\ \xrightarrow{F_2\to10F_2\ (\times10)}\ (F_1+F_4,10F_2,F_3,F_4)$$
+$$\xrightarrow{F_2\leftrightarrow F_3\ (\times(-1))}\ (F_1+F_4,F_3,10F_2,F_4)=M.$$</li>
+    <li><p><b>Resultado.</b></p>
+$$\det M=\det A\cdot1\cdot10\cdot(-1)=7\cdot10\cdot(-1)=\boxed{-70}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -856,9 +972,16 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>Por el determinante de un producto, $\det(ABA^t)=\det A\cdot\det B\cdot\det A^t$, y $\det A^t=\det A=5$.</li>
-    <li>Filas de $A$: $F_1=(2,-1,0)$, $F_2=(-1,a,9)$, $F_3=(0,9,7)$. Filas de $B$: $(0,9,7)=F_3$; $(-3,3a,27)=3F_2$; $(2,-1,0)=F_1$. Luego $B$ sale de $A$ con $F_1\leftrightarrow F_3$ ($\times(-1)$) y $F_2\to3F_2$ ($\times3$): $$\det B=5\cdot(-1)\cdot3=-15.$$</li>
-    <li>$$\det(ABA^t)=5\cdot(-15)\cdot5=-375.$$ <b>Resultado: $-375$.</b></li>
+    <li><p><b>Determinante del producto.</b> Por $\det(XY)=\det X\det Y$ y $\det A^t=\det A$:</p>
+$$\det(ABA^t)=\det A\cdot\det B\cdot\det A^t=5\cdot\det B\cdot5.$$
+<p>Solo falta $\det B$.</p></li>
+    <li><p><b>Relaciono las filas de $B$ con las de $A$.</b> Filas de $A$: $F_1=(2,-1,0)$, $F_2=(-1,a,9)$, $F_3=(0,9,7)$.</p>
+$$\text{fila 1 de }B=(0,9,7)=F_3,\qquad\text{fila 2 de }B=(-3,3a,27)=3\,(-1,a,9)=3F_2,\qquad\text{fila 3 de }B=(2,-1,0)=F_1.$$</li>
+    <li><p><b>$\det B$.</b> $B$ sale de $A$ intercambiando las filas 1 y 3 y multiplicando la fila 2 por 3:</p>
+$$(F_1,F_2,F_3)\ \xrightarrow{F_1\leftrightarrow F_3\ (\times(-1))}\ (F_3,F_2,F_1)\ \xrightarrow{F_2\to3F_2\ (\times3)}\ (F_3,3F_2,F_1)=B,$$
+$$\det B=5\cdot(-1)\cdot3=-15.$$</li>
+    <li><p><b>Resultado.</b></p>
+$$\det(ABA^t)=5\cdot(-15)\cdot5=\boxed{-375}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -884,10 +1007,17 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>Por la Definición 4.5 (U §4.1.3 p.148) existe $P$ regular con $A=P^{-1}DP$, $D=\begin{pmatrix}2&0\\0&-1\end{pmatrix}$.</li>
-    <li>Por el determinante del producto: $\det A=\det(P^{-1})\,\det D\,\det P$. De $PP^{-1}=I$ sale $\det P\cdot\det P^{-1}=1$, y $\det P\neq0$ por ser regular (U p.27), luego $\det P^{-1}=1/\det P$.</li>
-    <li>$$\det A=\frac1{\det P}\cdot\det D\cdot\det P=\det D.$$ No hace falta conocer $P$: por eso «sí es posible».</li>
-    <li>$D$ es diagonal, luego triangular: su determinante es el producto de la diagonal (U p.26), $2\cdot(-1)=-2$. <b>Resultado: $\det A=-2$.</b></li>
+    <li><p><b>Definición de semejanza.</b> Por la Definición 4.5 (U §4.1.3 p.148), existe una matriz $P$ regular tal que</p>
+$$A=P^{-1}DP,\qquad D=\begin{pmatrix}2&0\\0&-1\end{pmatrix}.$$</li>
+    <li><p><b>Determinante del producto.</b></p>
+$$\det A=\det(P^{-1})\cdot\det D\cdot\det P.$$</li>
+    <li><p><b>Determinante de la inversa.</b> De $PP^{-1}=I$ y del determinante del producto, $\det P\cdot\det P^{-1}=\det I=1$; como $P$ es regular, $\det P\neq0$ (U p.27) y</p>
+$$\det P^{-1}=\frac1{\det P}.$$</li>
+    <li><p><b>Simplifico.</b></p>
+$$\det A=\frac1{\det P}\cdot\det D\cdot\det P=\det D.$$
+<p>No hace falta conocer $P$; por eso sí es posible calcularlo.</p></li>
+    <li><p><b>$\det D$.</b> $D$ es diagonal (triangular): su determinante es el producto de la diagonal (U p.26):</p>
+$$\det A=\det D=2\cdot(-1)=\boxed{-2}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -912,10 +1042,13 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>$A$ es semejante a $D$: existe $P$ regular con $A=P^{-1}DP$ (Def. 4.5, U p.148).</li>
-    <li>Por $\det(XY)=\det X\det Y$ y $\det P^{-1}=1/\det P$: $$|A|=|P^{-1}|\,|D|\,|P|=|D|.$$</li>
-    <li>$D$ es diagonal de orden 5 y sus valores propios son los elementos diagonales; con las multiplicidades dadas, $D=\operatorname{diag}(-5,-2,-2,-2,-2)$ (el orden no afecta al producto).</li>
-    <li>Producto de la diagonal (U p.26): $$|A|=|D|=(-5)\cdot(-2)^4=(-5)\cdot16=-80.$$ <b>Resultado: $|A|=-80$.</b></li>
+    <li><p><b>Semejanza.</b> Existe $P$ regular con $A=P^{-1}DP$ (Def. 4.5, U p.148).</p></li>
+    <li><p><b>Determinante.</b> Por $\det(XY)=\det X\det Y$ y $\det P^{-1}=1/\det P$:</p>
+$$|A|=|P^{-1}|\,|D|\,|P|=\frac1{|P|}\,|D|\,|P|=|D|.$$</li>
+    <li><p><b>Cómo es $D$.</b> Los valores propios de una matriz diagonal son sus elementos diagonales, repetidos según su multiplicidad algebraica. Con multiplicidades $1$ y $4$ (suman $5$, el orden):</p>
+$$D=\operatorname{diag}(-5,-2,-2,-2,-2)\quad(\text{el orden no afecta al producto}).$$</li>
+    <li><p><b>Producto de la diagonal</b> (U p.26):</p>
+$$|A|=|D|=(-5)\cdot(-2)\cdot(-2)\cdot(-2)\cdot(-2)=(-5)\cdot(-2)^4=(-5)\cdot16=\boxed{-80}$$</li>
   </ol></div>
   <div class="recipe"><b>Receta:</b> $\det A=\prod\lambda_i^{\,m_i}$ (cada autovalor elevado a su multiplicidad algebraica). Cuidado con el signo: $(-2)^4>0$.</div>
   <p><b>Error típico:</b> multiplicar los autovalores sin elevarlos a su multiplicidad ($(-5)(-2)=10$).</p>
@@ -934,10 +1067,13 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>$A$ es semejante a $D$: existe $P$ regular con $A=P^{-1}DP$ (Def. 4.5, U p.148).</li>
-    <li>$$|A|=|P^{-1}|\,|D|\,|P|=\frac1{|P|}\,|D|\,|P|=|D|.$$</li>
-    <li>$D$ es diagonal de orden $3+4=7$, con diagonal $(-1,-1,-1,5,5,5,5)$ en algún orden.</li>
-    <li>$$|A|=|D|=(-1)^3\cdot5^4=(-1)\cdot625=-625.$$ <b>Resultado: $|A|=-625$.</b></li>
+    <li><p><b>Semejanza.</b> Existe $P$ regular con $A=P^{-1}DP$ (Def. 4.5, U p.148).</p></li>
+    <li><p><b>Determinante.</b> Por $\det(XY)=\det X\det Y$ y $\det P^{-1}=1/\det P$:</p>
+$$|A|=|P^{-1}|\,|D|\,|P|=\frac1{|P|}\,|D|\,|P|=|D|.$$</li>
+    <li><p><b>Cómo es $D$.</b> Su diagonal contiene los valores propios repetidos según su multiplicidad algebraica; $3+4=7$ coincide con el orden:</p>
+$$D=\operatorname{diag}(-1,-1,-1,5,5,5,5)\quad(\text{en algún orden}).$$</li>
+    <li><p><b>Producto de la diagonal</b> (U p.26):</p>
+$$|A|=|D|=(-1)^3\cdot5^4=(-1)\cdot625=\boxed{-625}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -964,11 +1100,18 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>Cada término del desarrollo (Def. 1.6, U p.25) tiene un factor de cada fila y los segundos subíndices forman una permutación de $\{1,\dots,5\}$.</li>
-    <li>Leyendo los segundos subíndices por filas: $p=(5,i,j,2,3)$. Faltan las columnas 1 y 4, y $i\neq j$: o bien $(i,j)=(1,4)$ o bien $(4,1)$.</li>
-    <li>$(5,1,4,2,3)\to(3,1,4,2,5)\to(3,1,2,4,5)\to(1,3,2,4,5)\to(1,2,3,4,5)$: 4 intercambios, par, signo $+1$.</li>
-    <li>$(5,4,1,2,3)\to(3,4,1,2,5)\to(1,4,3,2,5)\to(1,2,3,4,5)$: 3 intercambios, impar, signo $-1$.</li>
-    <li>Como el signo debe ser negativo, <b>$(i,j)=(4,1)$</b>.</li>
+    <li><p><b>Qué es un término.</b> Cada término del desarrollo (Def. 1.6, U p.25) tiene un factor de cada fila y los segundos subíndices, leídos por filas, forman una permutación de $\{1,\dots,5\}$:</p>
+$$p=(5,\ i,\ j,\ 2,\ 3).$$</li>
+    <li><p><b>Opciones.</b> Ya aparecen las columnas $5,2,3$; faltan la 1 y la 4, y $i\neq j$:</p>
+$$(i,j)=(1,4)\quad\text{o}\quad(i,j)=(4,1).$$</li>
+    <li><p><b>Signo de $(5,1,4,2,3)$.</b> Lo llevo a la identidad con intercambios de dos elementos:</p>
+$$(5,1,4,2,3)\xrightarrow{5\leftrightarrow3}(3,1,4,2,5)\xrightarrow{4\leftrightarrow2}(3,1,2,4,5)\xrightarrow{3\leftrightarrow2}(2,1,3,4,5)\xrightarrow{2\leftrightarrow1}(1,2,3,4,5).$$
+<p>4 intercambios: par, $\operatorname{sig}(p)=+1$.</p></li>
+    <li><p><b>Signo de $(5,4,1,2,3)$.</b></p>
+$$(5,4,1,2,3)\xrightarrow{5\leftrightarrow3}(3,4,1,2,5)\xrightarrow{4\leftrightarrow2}(3,2,1,4,5)\xrightarrow{3\leftrightarrow1}(1,2,3,4,5).$$
+<p>3 intercambios: impar, $\operatorname{sig}(p)=-1$.</p></li>
+    <li><p><b>Conclusión.</b> El signo debe ser negativo, luego</p>
+$$\boxed{(i,j)=(4,1)}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1006,13 +1149,27 @@ Fila 5: $(-4,6,10,3,a+b)=(-5+1,\,4+2,\,1+9,\,0+3,\,b+a)=F_5+F_3$.</li>
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li>$S_1$ tiene 4 vectores en $\mathbb R^4$: son base $\iff$ la matriz $S$ con ellos por filas tiene rango 4 $\iff\det S\neq0$ (U p.27).</li>
-    <li>Ceros en la columna 2 con el 1 de la posición $(1,2)$ como pivote (reemplazos, no cambian el determinante): $F_2\to F_2-4F_1$ da $(-14,0,8,19)$ y $F_3\to F_3-3F_1$ da $(-10,0,10,15)$; $F_4$ ya tiene 0. $$\det S=\det\begin{pmatrix}4&1&-3&-4\\-14&0&8&19\\-10&0&10&15\\4&0&-1&2\end{pmatrix}.$$</li>
-    <li>Desarrollo por la columna 2 (U p.24): solo queda $a_{12}=1$, con signo $(-1)^{1+2}=-1$. $$\det S=-\det\begin{pmatrix}-14&8&19\\-10&10&15\\4&-1&2\end{pmatrix}.$$</li>
-    <li>Se saca factor 5 de la fila 2: $$\det\begin{pmatrix}-14&8&19\\-10&10&15\\4&-1&2\end{pmatrix}=5\det\begin{pmatrix}-14&8&19\\-2&2&3\\4&-1&2\end{pmatrix}.$$</li>
-    <li>Sarrus (U p.26). Positivos: $(-14)(2)(2)+8\cdot3\cdot4+19\cdot(-2)(-1)=78$. Negativos: $19\cdot2\cdot4+(-14)\cdot3\cdot(-1)+8\cdot(-2)\cdot2=162$. El determinante vale $78-162=-84$.</li>
-    <li>$\det S=-1\cdot5\cdot(-84)=420\neq0$: rango 4, $S_1$ es libre y, con 4 vectores en dimensión 4, <b>base de $\mathbb R^4$</b>.</li>
-    <li>$S_2$: son 4 vectores de $\mathbb R^3$; el rango de una matriz $4\times3$ es a lo sumo $3<4$, luego son <b>linealmente dependientes (ligados)</b>.</li>
+    <li><p><b>Criterio para $S_1$.</b> $S_1$ tiene 4 vectores de $\mathbb R^4$; son base si y solo si son libres, es decir, si la matriz $S$ que los tiene por filas tiene rango 4, lo que equivale a $\det S\neq0$ (U p.27):</p>
+$$S=\begin{pmatrix}4&1&-3&-4\\2&4&-4&3\\2&3&1&3\\4&0&-1&2\end{pmatrix}.$$</li>
+    <li><p><b>Ceros en la columna 2.</b> Uso como pivote el $1$ de la posición $(1,2)$; los reemplazos no cambian el determinante:</p>
+$$F_2-4F_1=(2-16,\ 4-4,\ -4+12,\ 3+16)=(-14,0,8,19),$$
+$$F_3-3F_1=(2-12,\ 3-3,\ 1+9,\ 3+12)=(-10,0,10,15),$$
+<p>y $F_4$ ya tiene un 0 en la columna 2:</p>
+$$\det S=\begin{vmatrix}4&1&-3&-4\\-14&0&8&19\\-10&0&10&15\\4&0&-1&2\end{vmatrix}.$$</li>
+    <li><p><b>Desarrollo por la columna 2</b> (U p.24). Solo queda $a_{12}=1$, con signo $(-1)^{1+2}=-1$; su menor se obtiene quitando la fila 1 y la columna 2:</p>
+$$\det S=1\cdot(-1)^{1+2}\begin{vmatrix}-14&8&19\\-10&10&15\\4&-1&2\end{vmatrix}=-\begin{vmatrix}-14&8&19\\-10&10&15\\4&-1&2\end{vmatrix}.$$</li>
+    <li><p><b>Factor común.</b> La fila 2 es múltiplo de 5: $(-10,10,15)=5(-2,2,3)$, y el 5 sale del determinante:</p>
+$$\begin{vmatrix}-14&8&19\\-10&10&15\\4&-1&2\end{vmatrix}=5\begin{vmatrix}-14&8&19\\-2&2&3\\4&-1&2\end{vmatrix}.$$</li>
+    <li><p><b>Sarrus</b> (U p.26).</p>
+$$+:\quad(-14)\cdot2\cdot2=-56,\qquad 8\cdot3\cdot4=96,\qquad 19\cdot(-2)\cdot(-1)=38;\qquad\text{suma }78.$$
+$$-:\quad 19\cdot2\cdot4=152,\qquad (-14)\cdot3\cdot(-1)=42,\qquad 8\cdot(-2)\cdot2=-32;\qquad\text{suma }162.$$
+$$\begin{vmatrix}-14&8&19\\-2&2&3\\4&-1&2\end{vmatrix}=78-162=-84.$$</li>
+    <li><p><b>Junto los factores.</b></p>
+$$\det S=-1\cdot5\cdot(-84)=420\neq0.$$
+<p>Luego $\operatorname{rang}S=4$: los 4 vectores de $S_1$ son libres y, al ser 4 en un espacio de dimensión 4, <b>$S_1$ es base de $\mathbb R^4$</b>.</p></li>
+    <li><p><b>$S_2$.</b> Son 4 vectores de $\mathbb R^3$; la matriz $4\times3$ que los tiene por filas tiene rango a lo sumo 3 (su número de columnas):</p>
+$$\operatorname{rang}S_2\le3<4.$$
+<p>El rango es menor que el número de vectores: <b>$S_2$ es un sistema ligado</b>.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">

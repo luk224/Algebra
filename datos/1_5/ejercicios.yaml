@@ -20,15 +20,23 @@
       <div class="box intu"><span class="h">Qué se pide</span><p>Averiguar <b>cuál</b> es el neutro de <b>esta</b> operación (no el de la suma de siempre) y comprobar si está dentro de $V$.</p></div>
   - pasos:
     - |-
-      <b>Planteo.</b> Un neutro $(c,d)$ debe cumplir $(a,b)\ast(c,d)=(a,b)$ para <b>todo</b> $(a,b)\in V$. Por la definición, $(a,b)\ast(c,d)=(ac,\,b+d)$.
+      <b>Planteo.</b> Un neutro $(c,d)$ debe cumplir $(a,b)\ast(c,d)=(a,b)$ para <b>todo</b> $(a,b)\in V$. Por la definición de la operación:
+      $$(a,b)\ast(c,d)=(ac,\ b+d).$$
     - |-
-      <b>Se iguala componente a componente:</b> $ac=a$ y $b+d=b$. Como $a>0$ se puede dividir entre $a$: $c=1$; y $d=0$.
+      <b>Se iguala componente a componente:</b>
+      $$(ac,\ b+d)=(a,b)\ \Longrightarrow\ \begin{cases}ac=a\\[2pt] b+d=b.\end{cases}$$
+      Como $a>0$ (en particular $a\neq0$) se puede dividir la primera entre $a$; en la segunda se resta $b$:
+      $$c=\frac aa=1,\qquad d=b-b=0.$$
     - |-
-      <b>Candidato:</b> $(1,0)$. No depende de $(a,b)$ ✓ y está en $V$ porque $1>0$ ✓.
+      <b>Candidato:</b> $(1,0)$. No depende de $(a,b)$ ✓ y está en $V$ porque su primera coordenada es $1>0$ ✓.
     - |-
-      <b>Por el otro lado:</b> $(1,0)\ast(a,b)=(1\cdot a,\,0+b)=(a,b)$ ✓.
+      <b>Por el otro lado:</b>
+      $$(1,0)\ast(a,b)=(1\cdot a,\ 0+b)=(a,b)\ \checkmark$$
+      Luego $(1,0)$ es el elemento neutro.
     - |-
-      <b>A) Falsa:</b> $(0,0)\notin V$ (su primera coordenada no es $>0$) y además $(a,b)\ast(0,0)=(0,b)\neq(a,b)$. <b>B) Verdadera:</b> el neutro es $(1,0)\in V$. <b>C) Falsa</b> (existe).
+      <b>A) Falsa:</b> $(0,0)\notin V$ (su primera coordenada no es $>0$) y además
+      $$(a,b)\ast(0,0)=(a\cdot0,\ b+0)=(0,b)\neq(a,b).$$
+      <b>B) Verdadera:</b> el neutro es $(1,0)\in V$. <b>C) Falsa</b> (existe).
   - receta: |-
       para hallar el neutro, escribe $a\ast e=a$ con $e$ desconocido, <b>despeja</b> $e$ componente a componente, y comprueba (i) que no depende de $a$, (ii) que está en el conjunto, (iii) que vale por el otro lado.
 - id: ej2-3
@@ -76,11 +84,25 @@
       <div class="box intu"><span class="h">Qué se pide</span><p>Para cada propiedad, decir si se cumple <b>siempre</b> (con demostración) o si falla (con contraejemplo). La operación es interna: $xy+1$ es entero si $x,y$ lo son.</p></div>
   - pasos:
     - |-
-      <b>A) Asociativa.</b> Se desarrollan los dos miembros por separado: $(x\ast y)\ast z=(xy+1)\ast z=(xy+1)z+1=xyz+z+1$ y $x\ast(y\ast z)=x\ast(yz+1)=x(yz+1)+1=xyz+x+1$. Difieren en $z-x$: no coinciden en general. <b>Contraejemplo:</b> $x=y=0,\ z=1$: $(0\ast0)\ast1=1\ast1=2$ pero $0\ast(0\ast1)=0\ast1=1$. <b>Falsa.</b>
+      <b>A) Asociativa.</b> Se desarrollan los dos miembros por separado. Izquierdo: primero $x\ast y=xy+1$, y luego ese resultado se opera con $z$:
+      $$(x\ast y)\ast z=(xy+1)\ast z=(xy+1)z+1=xyz+z+1.$$
+      Derecho: primero $y\ast z=yz+1$, y luego $x$ se opera con ese resultado:
+      $$x\ast(y\ast z)=x\ast(yz+1)=x(yz+1)+1=xyz+x+1.$$
+      Se restan:
+      $$(x\ast y)\ast z-x\ast(y\ast z)=(xyz+z+1)-(xyz+x+1)=z-x,$$
+      que no es $0$ cuando $z\neq x$. <b>Contraejemplo</b> con $x=y=0$, $z=1$:
+      $$\begin{aligned}(0\ast0)\ast1&=(0\cdot0+1)\ast1=1\ast1=1\cdot1+1=2,\\0\ast(0\ast1)&=0\ast(0\cdot1+1)=0\ast1=0\cdot1+1=1.\end{aligned}$$
+      Como $2\neq1$: <b>falsa.</b>
     - |-
-      <b>B) Neutro.</b> Se despeja $e$ de $x\ast e=x$: $xe+1=x\iff e=\dfrac{x-1}{x}$. <b>Depende de $x$</b> (para $x=2$ sale $\frac12$, que ni siquiera es entero; para $x=0$ no hay solución, pues $0\cdot e+1=1\neq0$). No existe un $e$ válido para todos. <b>Falsa.</b>
+      <b>B) Neutro.</b> Se busca $e\in\mathbb Z$ con $x\ast e=x$ para todo $x\in\mathbb Z$:
+      $$xe+1=x\iff xe=x-1.$$
+      Si $x\neq0$ se despeja $e=\dfrac{x-1}{x}$, que <b>depende de $x$</b>: para $x=1$ sale $e=0$, pero para $x=2$ sale $e=\frac12$ (que ni siquiera es entero). Y para $x=0$ la ecuación es
+      $$0\cdot e+1=0\iff 1=0,$$
+      imposible. No hay un mismo $e$ válido para todos los $x$: <b>falsa.</b>
     - |-
-      <b>C) Conmutativa.</b> $x\ast y=xy+1=yx+1=y\ast x$ por la conmutatividad del producto en $\mathbb Z$. <b>Verdadera.</b>
+      <b>C) Conmutativa.</b> Se comparan los dos órdenes:
+      $$x\ast y=xy+1=yx+1=y\ast x,$$
+      por la conmutatividad del producto de enteros. <b>Verdadera.</b>
   - resultado: |-
       solo es conmutativa. Como no es asociativa ni tiene neutro, tampoco es grupo.
   - receta: |-
@@ -107,15 +129,17 @@
       <div class="box intu"><span class="h">Qué se pide</span><p>Subgrupo = subconjunto que, con la misma suma, vuelve a ser grupo. Para <b>negar</b> que lo es basta con que <b>falle una</b> condición: aquí fallará el cierre (la suma de dos elementos de $U$ se sale de $U$).</p></div>
   - pasos:
     - |-
-      <b>Quién es $U$.</b> Los pares con alguna coordenada nula: los dos ejes coordenados (la «cruz»).
+      <b>Quién es $U$.</b> $x_1x_2=0$ significa que alguna coordenada es nula: $U$ es la unión de los dos ejes coordenados (la «cruz»).
     - |-
       <b>Comprobación del neutro (no basta, pero conviene):</b> $(0,0)\in U$, pues $0\cdot0=0$. Es condición <b>necesaria</b>, no suficiente.
     - |-
-      <b>Cierre.</b> Si $(x_1,x_2),(y_1,y_2)\in U$ (es decir $x_1x_2=0$ y $y_1y_2=0$), la suma es $(x_1+y_1,\,x_2+y_2)$ y su producto de coordenadas es
-            $$\begin{aligned}(x_1+y_1)(x_2+y_2)&=x_1x_2+x_1y_2\\&\quad+y_1x_2+y_1y_2\\&=x_1y_2+y_1x_2,\end{aligned}$$
-            que no tiene por qué ser $0$.
+      <b>Cierre.</b> Si $(x_1,x_2),(y_1,y_2)\in U$ (es decir, $x_1x_2=0$ y $y_1y_2=0$), la suma es $(x_1+y_1,\,x_2+y_2)$ y el producto de sus coordenadas es
+      $$\begin{aligned}(x_1+y_1)(x_2+y_2)&=x_1x_2+x_1y_2+y_1x_2+y_1y_2\\&=0+x_1y_2+y_1x_2+0\\&=x_1y_2+y_1x_2,\end{aligned}$$
+      que no tiene por qué ser $0$.
     - |-
-      <b>Contraejemplo.</b> $(1,0)\in U$ ($1\cdot0=0$) y $(0,2)\in U$ ($0\cdot2=0$), pero su suma $(1,2)\notin U$ porque $1\cdot2=2\neq0$. Luego la suma no es una operación interna de $U$.
+      <b>Contraejemplo.</b> $(1,0)\in U$ porque $1\cdot0=0$, y $(0,2)\in U$ porque $0\cdot2=0$. Su suma:
+      $$(1,0)+(0,2)=(1,2),\qquad 1\cdot2=2\neq0\ \Longrightarrow\ (1,2)\notin U.$$
+      La suma de dos elementos de $U$ se sale de $U$: la suma no es una operación interna en $U$.
   - html: |-
       <p><b>Conclusión:</b> $(U,+)$ no es subgrupo (ni, por tanto, subespacio) de $(\mathbb R^2,+)$.</p>
   - receta: |-
@@ -163,26 +187,38 @@
           Cierre; S1 desarrollando los dos miembros; S2 despejando $e$; S3 con ese $e$; S4 comparando los dos órdenes.
   - redaccion:
     - |-
-      <b>Operación interna.</b> Si $x_1>0$ e $y_1>0$, entonces $x_1y_1>0$ y $x_2+y_2\in\mathbb R$: el resultado está en $V$.
+      <b>Operación interna (cierre).</b> Hay que ver que operar dos elementos de $V$ da otro elemento de $V$. Si $(x_1,x_2),(y_1,y_2)\in V$, entonces $x_1>0$ e $y_1>0$, luego
+      $$x_1y_1>0\quad\text{(producto de positivos)},\qquad x_2+y_2\in\mathbb R.$$
+      Por tanto $(x_1y_1,\,x_2+y_2)\in V$: la operación es interna.
     - |-
-      <b>Asociativa (S1).</b> Con $u=(x_1,x_2)$, $v=(y_1,y_2)$, $w=(z_1,z_2)$:
-            $$\begin{aligned}(u\ast v)\ast w&=(x_1y_1,\,x_2+y_2)\ast(z_1,z_2)\\&=\big((x_1y_1)z_1,\ (x_2+y_2)+z_2\big),\end{aligned}$$
-            $$\begin{aligned}u\ast(v\ast w)&=(x_1,x_2)\ast(y_1z_1,\,y_2+z_2)\\&=\big(x_1(y_1z_1),\ x_2+(y_2+z_2)\big).\end{aligned}$$
-            Coinciden por la asociatividad del producto y de la suma en $\mathbb R$. <b>Se cumple.</b>
+      <b>Asociativa (S1).</b> Hay que comprobar $(u\ast v)\ast w=u\ast(v\ast w)$ para todos $u=(x_1,x_2)$, $v=(y_1,y_2)$, $w=(z_1,z_2)$ de $V$. Se desarrolla el miembro izquierdo, operando primero el paréntesis:
+      $$\begin{aligned}(u\ast v)\ast w&=(x_1y_1,\,x_2+y_2)\ast(z_1,z_2)\\&=\big((x_1y_1)z_1,\ (x_2+y_2)+z_2\big)\\&=\big(x_1y_1z_1,\ x_2+y_2+z_2\big).\end{aligned}$$
+      Ahora el miembro derecho:
+      $$\begin{aligned}u\ast(v\ast w)&=(x_1,x_2)\ast(y_1z_1,\,y_2+z_2)\\&=\big(x_1(y_1z_1),\ x_2+(y_2+z_2)\big)\\&=\big(x_1y_1z_1,\ x_2+y_2+z_2\big).\end{aligned}$$
+      Los dos resultados coinciden (por la asociatividad del producto y de la suma de números reales). <b>Se cumple S1.</b>
     - |-
-      <b>Neutro (S2).</b> Se impone $u\ast e=u$ con $e=(e_1,e_2)$:
-            $$(x_1e_1,\ x_2+e_2)=(x_1,x_2)\ \Rightarrow\ \begin{cases}x_1e_1=x_1\ \Rightarrow\ e_1=1\\[2pt] x_2+e_2=x_2\ \Rightarrow\ e_2=0.\end{cases}$$
-            $e=(1,0)$ no depende de $u$, está en $V$ ($1>0$) y vale por la izquierda: $(1,0)\ast(x_1,x_2)=(x_1,x_2)$. <b>Se cumple, con $e=(1,0)$.</b>
+      <b>Neutro (S2).</b> Se busca $e=(e_1,e_2)\in V$ con $u\ast e=u$ para todo $u=(x_1,x_2)\in V$. Se escribe la operación y se iguala componente a componente:
+      $$(x_1,x_2)\ast(e_1,e_2)=(x_1e_1,\ x_2+e_2)=(x_1,x_2)\ \Longrightarrow\ \begin{cases}x_1e_1=x_1\\[2pt] x_2+e_2=x_2.\end{cases}$$
+      En la primera ecuación se puede dividir entre $x_1$ porque $x_1>0$ (no es cero); en la segunda se resta $x_2$:
+      $$e_1=\frac{x_1}{x_1}=1,\qquad e_2=x_2-x_2=0.$$
+      El candidato $e=(1,0)$ no depende de $u$ y pertenece a $V$ porque $1>0$. Falta comprobarlo por la izquierda:
+      $$(1,0)\ast(x_1,x_2)=(1\cdot x_1,\ 0+x_2)=(x_1,x_2)\ \checkmark$$
+      <b>Se cumple S2, con neutro $e=(1,0)$.</b>
     - |-
-      <b>Simétrico (S3; solo Sept. 2017).</b> Se resuelve $u\ast u'=e$:
-            $$(x_1x_1',\ x_2+x_2')=(1,0)\ \Rightarrow\ \begin{cases}x_1'=\dfrac1{x_1}\\[4pt] x_2'=-x_2.\end{cases}$$
-            Como $x_1>0$, $\frac1{x_1}>0$ y $u'\in V$; además $u'\ast u=(\frac1{x_1}x_1,\,-x_2+x_2)=(1,0)$. <b>Se cumple:</b> el simétrico de $(x_1,x_2)$ es $\big(\frac1{x_1},\,-x_2\big)$.
+      <b>Simétrico (S3; solo lo pide Sept. 2017).</b> Para cada $u=(x_1,x_2)\in V$ se busca $u'=(x_1',x_2')\in V$ con $u\ast u'=e=(1,0)$ (el neutro que acabamos de obtener):
+      $$(x_1,x_2)\ast(x_1',x_2')=(x_1x_1',\ x_2+x_2')=(1,0)\ \Longrightarrow\ \begin{cases}x_1x_1'=1\\[2pt] x_2+x_2'=0.\end{cases}$$
+      Se despeja (otra vez $x_1\neq0$ porque $x_1>0$):
+      $$x_1'=\frac1{x_1},\qquad x_2'=-x_2.$$
+      Como $x_1>0$, también $\frac1{x_1}>0$, así que $u'=\big(\frac1{x_1},-x_2\big)\in V$. Comprobación por el otro lado:
+      $$\Big(\frac1{x_1},-x_2\Big)\ast(x_1,x_2)=\Big(\frac1{x_1}\cdot x_1,\ -x_2+x_2\Big)=(1,0)\ \checkmark$$
+      <b>Se cumple S3:</b> el simétrico de $(x_1,x_2)$ es $\big(\frac1{x_1},\,-x_2\big)$.
     - |-
-      <b>Conmutativa (S4).</b>
-            $$\begin{aligned}(x_1,x_2)\ast(y_1,y_2)&=(x_1y_1,\,x_2+y_2)\\(y_1,y_2)\ast(x_1,x_2)&=(y_1x_1,\,y_2+x_2)\end{aligned}$$
-            Coinciden por la conmutatividad en $\mathbb R$. <b>Se cumple.</b>
+      <b>Conmutativa (S4).</b> Se calculan los dos órdenes:
+      $$\begin{aligned}(x_1,x_2)\ast(y_1,y_2)&=(x_1y_1,\ x_2+y_2),\\(y_1,y_2)\ast(x_1,x_2)&=(y_1x_1,\ y_2+x_2).\end{aligned}$$
+      Como $x_1y_1=y_1x_1$ y $x_2+y_2=y_2+x_2$ (conmutatividad del producto y de la suma en $\mathbb R$), los dos resultados son iguales. <b>Se cumple S4.</b>
     - |-
-      <b>Conclusión.</b> Se cumplen las cuatro propiedades: $(V,\ast)$ es un <b>grupo conmutativo</b>.
+      <b>Conclusión.</b> La operación es interna y cumple S1, S2 (neutro $(1,0)$), S3 (simétrico $(\frac1{x_1},-x_2)$) y S4:
+      $$\boxed{(V,\ast)\ \text{es un grupo conmutativo}}$$
   - comentarios:
     - |-
       En Feb. 2019 solo se pide S1, S2 y S4 (no el simétrico).
@@ -234,36 +270,44 @@
           Contraejemplo numérico para S4 y S1; para S2 las dos ecuaciones ($a\diamond e=a$ y $e\diamond a=a$); S3 depende de S2.
   - redaccion:
     - |-
-      <b>Conmutativa (S4).</b>
-            $$a\diamond b-b\diamond a=(ab-b+a)-(ba-a+b)=2a-2b.$$
-            Contraejemplo ($a=2$, $b=3$):
-            $$\begin{aligned}2\diamond3&=2\cdot3-3+2=5\\3\diamond2&=3\cdot2-2+3=7\end{aligned}$$
-            Como $5\neq7$, <b>no se cumple.</b>
+      <b>Operación interna.</b> Si $a,b\in\mathbb R$, entonces $ab-b+a\in\mathbb R$ (sumas y productos de reales): $\diamond$ es una operación interna en $\mathbb R$.
     - |-
-      <b>Asociativa (S1).</b>
-            $$\begin{aligned}(a\diamond b)\diamond c&=(ab-b+a)\,c-c+(ab-b+a)\\&=abc-bc+ac-c+ab-b+a,\end{aligned}$$
-            $$\begin{aligned}a\diamond(b\diamond c)&=a(bc-c+b)-(bc-c+b)+a\\&=abc-ac+ab-bc+c-b+a.\end{aligned}$$
-            Su diferencia es $2ac-2c=2c\,(a-1)\neq0$ en general. Contraejemplo con $a=b=c=2$:
-            $$\begin{aligned}2\diamond2&=4-2+2=4\\(2\diamond2)\diamond2&=4\diamond2=8-2+4=10\\2\diamond(2\diamond2)&=2\diamond4=8-4+2=6\end{aligned}$$
-            Como $10\neq6$, <b>no se cumple.</b>
+      <b>Conmutativa (S4).</b> Se calculan $a\diamond b$ y $b\diamond a$ (en el segundo se intercambian los papeles de $a$ y $b$ en la fórmula) y se restan:
+      $$\begin{aligned}a\diamond b&=ab-b+a,\\ b\diamond a&=ba-a+b,\\ a\diamond b-b\diamond a&=(ab-b+a)-(ab-a+b)=2a-2b.\end{aligned}$$
+      La diferencia solo es $0$ si $a=b$, así que en general no coinciden. Contraejemplo con $a=2$, $b=3$:
+      $$\begin{aligned}2\diamond3&=2\cdot3-3+2=6-3+2=5,\\3\diamond2&=3\cdot2-2+3=6-2+3=7.\end{aligned}$$
+      Como $5\neq7$, <b>no se cumple S4.</b>
     - |-
-      <b>Neutro (S2).</b> Debe cumplirse $a\diamond e=a$ y $e\diamond a=a$ para todo $a$.
-            <ul>
-              <li><i>Por la derecha:</i> $a\diamond e=ae-e+a=a\iff e(a-1)=0$ para todo $a$ $\iff e=0$; y $a\diamond0=a$ ✓.</li>
-              <li><i>Por la izquierda:</i> con $e=0$, $0\diamond a=-a\neq a$ si $a\neq0$ (por ejemplo, $0\diamond1=-1\neq1$).</li>
-            </ul>
-            Las dos igualdades no se cumplen a la vez: <b>no existe elemento neutro</b>.
+      <b>Asociativa (S1).</b> Se desarrolla el miembro izquierdo. Primero $a\diamond b=ab-b+a$, y este resultado hace de «primer operando» con $c$ (la fórmula es $p\diamond c=pc-c+p$ con $p=ab-b+a$):
+      $$\begin{aligned}(a\diamond b)\diamond c&=(ab-b+a)\,c-c+(ab-b+a)\\&=abc-bc+ac-c+ab-b+a.\end{aligned}$$
+      Ahora el derecho. Primero $b\diamond c=bc-c+b$, que hace de «segundo operando» (la fórmula es $a\diamond q=aq-q+a$ con $q=bc-c+b$):
+      $$\begin{aligned}a\diamond(b\diamond c)&=a(bc-c+b)-(bc-c+b)+a\\&=abc-ac+ab-bc+c-b+a.\end{aligned}$$
+      Se restan: los términos $abc$, $ab$, $-bc$, $-b$, $a$ se cancelan y queda
+      $$(a\diamond b)\diamond c-a\diamond(b\diamond c)=(ac-c)-(-ac+c)=2ac-2c=2c\,(a-1),$$
+      que no es $0$ en general (por ejemplo si $c\neq0$ y $a\neq1$). Contraejemplo con $a=b=c=2$:
+      $$\begin{aligned}2\diamond2&=2\cdot2-2+2=4,\\(2\diamond2)\diamond2&=4\diamond2=4\cdot2-2+4=10,\\2\diamond(2\diamond2)&=2\diamond4=2\cdot4-4+2=6.\end{aligned}$$
+      Como $10\neq6$, <b>no se cumple S1.</b>
     - |-
-      <b>Simétrico (S3).</b> Se define mediante el neutro ($a\diamond a'=a'\diamond a=e$); al no haber neutro, <b>no existe elemento simétrico</b>.
+      <b>Neutro (S2).</b> Un neutro $e\in\mathbb R$ tiene que cumplir <b>a la vez</b> $a\diamond e=a$ y $e\diamond a=a$ para todo $a\in\mathbb R$ (la operación no es conmutativa, así que hay que mirar los dos lados).
+      <i>Por la derecha:</i>
+      $$a\diamond e=ae-e+a=a\iff ae-e=0\iff e\,(a-1)=0.$$
+      Para que esto valga para <b>todo</b> $a$ (por ejemplo $a=2$, donde $a-1=1\neq0$) tiene que ser $e=0$. En efecto, $a\diamond0=a\cdot0-0+a=a$ ✓.
+      <i>Por la izquierda</i>, con ese único candidato $e=0$:
+      $$0\diamond a=0\cdot a-a+0=-a,$$
+      que es distinto de $a$ siempre que $a\neq0$; por ejemplo $0\diamond1=-1\neq1$.
+      El único candidato por la derecha falla por la izquierda: <b>no existe elemento neutro</b>.
     - |-
-      <b>Conclusión.</b> La operación no verifica ninguna de las cuatro propiedades.
+      <b>Simétrico (S3).</b> El simétrico $a'$ de $a$ se define mediante el neutro: $a\diamond a'=a'\diamond a=e$. Como no hay neutro, la condición no tiene sentido: <b>no existe elemento simétrico</b>.
+    - |-
+      <b>Conclusión.</b>
+      $$\boxed{\diamond\ \text{no es asociativa, ni conmutativa, ni tiene neutro ni simétrico}}$$
   - comentarios:
     - |-
-      Orientación numérica: $2\diamond3=6-3+2=5$. El conjunto es $\mathbb R$, así que el cierre es evidente.
+      Orientación numérica: $2\diamond3=6-3+2=5$, $3\diamond2=7$: el orden importa, y por eso conviene sospechar de las propiedades que dependen del orden.
     - |-
-      Estrategia: la operación no es simétrica en $a$ y $b$, por lo que lo normal es que fallen las propiedades que dependen del orden.
+      Por la izquierda, $e\diamond a=ea-a+e=a\iff e(a+1)=2a\iff e=\frac{2a}{a+1}$ (si $a\neq-1$), que depende de $a$: no hay $e$ común. Solo existe neutro por la derecha, $e=0$.
     - |-
-      Por la izquierda, $e\diamond a=a\iff e=\frac{2a}{a+1}$, que depende de $a$: no hay $e$ común. Solo existe neutro por la derecha, $e=0$.
+      Comprobado con sympy: $(a\diamond b)\diamond c-a\diamond(b\diamond c)=2c(a-1)$.
   - receta: |-
       conmutativa → calcula $a\diamond b-b\diamond a$; asociativa → desarrolla los dos miembros, resta y da un contraejemplo numérico; neutro → resuelve <b>las dos</b> ecuaciones ($a\diamond e=a$ y $e\diamond a=a$) y exige una solución común, independiente de $a$; simétrico → solo si hay neutro. Toda negación, con números concretos y la cuenta escrita.
   - error: |-

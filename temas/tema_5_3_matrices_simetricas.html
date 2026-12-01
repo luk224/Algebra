@@ -620,14 +620,34 @@
     <dt>Por dónde empiezo</dt><dd>Calculo la inercia de la simétrica y comparo polinomios.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Definiciones</b> (U §4.1): $B$ es congruente con $A$ si $B=P^tAP$ con $P$ regular (Def. 4.4, p.147); semejante si $B=P^{-1}AP$ (Def. 4.5, p.148). Si $P$ es <b>ortogonal</b>, $P^t=P^{-1}$ (Teor. 5.6, p.216) y ambas cosas coinciden.</li>
-    <li><b>$A$ es simétrica</b> ($a_{12}=a_{21}=1$, $a_{13}=a_{31}=0$, $a_{23}=a_{32}=-1$). Por el Teor. 5.8 existe $P$ ortogonal con $P^tAP=\Lambda$. Basta ver si $\Lambda=B$ (salvo orden).</li>
-    <li><p><b>Polinomio característico</b> (por la primera fila):</p>
-      $$(1-\lambda)\big[(2-\lambda)(1-\lambda)-1\big]-1\cdot\big[(1-\lambda)-0\big]=(1-\lambda)\big[(2-\lambda)(1-\lambda)-2\big]=(1-\lambda)(\lambda^2-3\lambda)=-\lambda(\lambda-1)(\lambda-3).$$
-      <p>Valores propios $0,1,3$, los de $B$.</p></li>
-    <li><b>Matriz de paso explícita</b> (propia). Resolviendo $(A-\lambda I)v=0$: $\lambda=0$: $v_1+v_2=0,\ -v_2+v_3=0\Rightarrow(1,-1,-1)$. $\lambda=1$: $v_2=0,\ v_1+v_2-v_3=0\Rightarrow(1,0,1)$. $\lambda=3$: $-2v_1+v_2=0,\ -v_2-2v_3=0\Rightarrow(1,2,-1)$. Son ortogonales dos a dos (valores propios distintos): por ejemplo $(1,-1,-1)\cdot(1,2,-1)=1-2+1=0$. Normalizando (aquí $\det P=-1$, que no importa: $P$ es ortogonal igualmente):
-      $$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\cr-\frac1{\sqrt3}&0&\frac2{\sqrt6}\cr-\frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\end{pmatrix},\qquad P^tP=I,\qquad P^tAP=\begin{pmatrix}0&0&0\cr0&1&0\cr0&0&3\end{pmatrix}=B .$$</li>
-    <li><b>Conclusión.</b> Como $P^t=P^{-1}$, $B=P^tAP=P^{-1}AP$: congruentes <b>y</b> semejantes. <b>A cierta</b>; B y C son falsas (cada una niega una de las dos relaciones).</li>
+    <li><p><b>Definiciones</b> (U §4.1): $B$ es congruente con $A$ si $B=P^tAP$ con $P$ regular (Def. 4.4, p.147); semejante si $B=P^{-1}AP$ (Def. 4.5, p.148). Si $P$ es <b>ortogonal</b>, $P^t=P^{-1}$ (Teor. 5.6, p.216) y ambas cosas coinciden.</p></li>
+    <li><p><b>$A$ es simétrica:</b> $a_{12}=a_{21}=1$, $a_{13}=a_{31}=0$, $a_{23}=a_{32}=-1$. Por el Teor. 5.8 (U p.224) existe $P$ ortogonal con $P^tAP=\Lambda$ diagonal. Basta ver si esa $\Lambda$ es $B$.</p></li>
+    <li><p><b>Polinomio característico.</b> Desarrollo por la primera fila (el tercer término lleva un $0$):</p>
+$$|A-\lambda I|=\begin{vmatrix}1-\lambda&1&0\\1&2-\lambda&-1\\0&-1&1-\lambda\end{vmatrix}=(1-\lambda)\begin{vmatrix}2-\lambda&-1\\-1&1-\lambda\end{vmatrix}-1\cdot\begin{vmatrix}1&-1\\0&1-\lambda\end{vmatrix}.$$
+<p>Calculo los dos menores:</p>
+$$\begin{vmatrix}2-\lambda&-1\\-1&1-\lambda\end{vmatrix}=(2-\lambda)(1-\lambda)-1=\lambda^2-3\lambda+1,\qquad\begin{vmatrix}1&-1\\0&1-\lambda\end{vmatrix}=1-\lambda.$$
+<p>Saco factor común $(1-\lambda)$:</p>
+$$|A-\lambda I|=(1-\lambda)(\lambda^2-3\lambda+1)-(1-\lambda)=(1-\lambda)(\lambda^2-3\lambda)=-\lambda(\lambda-1)(\lambda-3).$$
+<p>Valores propios $0,1,3$: exactamente la diagonal de $B$.</p></li>
+    <li><p><b>$L(0)$:</b> resuelvo $AX=0$ escalonando.</p>
+$$\begin{pmatrix}1&1&0\\1&2&-1\\0&-1&1\end{pmatrix}\xrightarrow{F_2-F_1}\begin{pmatrix}1&1&0\\0&1&-1\\0&-1&1\end{pmatrix}\xrightarrow{F_3+F_2}\begin{pmatrix}1&1&0\\0&1&-1\\0&0&0\end{pmatrix}$$
+<p>Queda $v_2-v_3=0$ y $v_1+v_2=0$: $v_3=v_2$, $v_1=-v_2$. Con $v_2=-1$: $w_1=(1,-1,-1)$.</p></li>
+    <li><p><b>$L(1)$:</b></p>
+$$A-I=\begin{pmatrix}0&1&0\\1&1&-1\\0&-1&0\end{pmatrix}:\qquad v_2=0,\quad v_1+v_2-v_3=0\ \Rightarrow\ v_3=v_1.$$
+<p>Con $v_1=1$: $w_2=(1,0,1)$.</p></li>
+    <li><p><b>$L(3)$:</b></p>
+$$A-3I=\begin{pmatrix}-2&1&0\\1&-1&-1\\0&-1&-2\end{pmatrix}:\qquad -2v_1+v_2=0\Rightarrow v_2=2v_1;\qquad -v_2-2v_3=0\Rightarrow v_3=-\tfrac{v_2}2=-v_1.$$
+<p>Con $v_1=1$: $w_3=(1,2,-1)$ (la segunda ecuación se cumple: $1-2+1=0$).</p></li>
+    <li><p><b>Ortogonalidad</b> (automática por ser valores propios distintos, U p.222; lo compruebo):</p>
+$$w_1\cdot w_2=1+0-1=0,\qquad w_1\cdot w_3=1-2+1=0,\qquad w_2\cdot w_3=1+0-1=0.$$</li>
+    <li><p><b>Normalizo:</b> $\|w_1\|=\sqrt{1+1+1}=\sqrt3$, $\|w_2\|=\sqrt{1+0+1}=\sqrt2$, $\|w_3\|=\sqrt{1+4+1}=\sqrt6$. Columnas en el orden $0,1,3$:</p>
+$$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\-\frac1{\sqrt3}&0&\frac2{\sqrt6}\\-\frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\end{pmatrix},\qquad P^tP=I.$$
+<p>(Aquí $\det P=-1$; no importa, $P$ es ortogonal igualmente.)</p></li>
+    <li><p><b>Comprobación $AP=P\Lambda$</b> (basta con los vectores sin normalizar):</p>
+$$Aw_1=\begin{pmatrix}1-1+0\\1-2+1\\0+1-1\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix},\quad Aw_2=\begin{pmatrix}1+0+0\\1+0-1\\0+0+1\end{pmatrix}=w_2,\quad Aw_3=\begin{pmatrix}1+2+0\\1+4+1\\0-2-1\end{pmatrix}=\begin{pmatrix}3\\6\\-3\end{pmatrix}=3w_3.$$
+<p>Luego $AP=PB$ y, multiplicando por $P^t$ a la izquierda ($P^tP=I$):</p>
+$$P^tAP=\begin{pmatrix}0&0&0\\0&1&0\\0&0&3\end{pmatrix}=B.$$</li>
+    <li><p><b>Conclusión.</b> Como $P^t=P^{-1}$, $B=P^tAP=P^{-1}AP$: congruentes <b>y</b> semejantes. <b>A cierta</b>; B y C son falsas (cada una niega una de las dos relaciones).</p></li>
   </ol>
   <p><b>Respuesta: A.</b></p>
   <div class="recipe"><b>Receta:</b> simétrica $A$ y diagonal $B$: si los valores propios de $A$ son exactamente la diagonal de $B$ ⇒ semejantes y congruentes a la vez (Teor. 5.8, con $P$ ortogonal). Si no, no son semejantes (Teor. 4.4); la congruencia se decide por los signos (tema 6).</div>
@@ -695,19 +715,24 @@
     <dt>Por dónde empiezo</dt><dd>Polinomio, vectores propios y normalización.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$A=A^t$ ⇒ diagonalizable ortogonalmente (Teor. 5.8).</li>
-    <li>$|A-\lambda I|=(3-\lambda)^2-1=(\lambda-4)(\lambda-2)$.</li>
-    <li><p>$\lambda=4$:</p>
-      $$A-4I=\begin{pmatrix}-1&1\cr1&-1\end{pmatrix}$$
-      <p>⇒ $v=(1,1)$. $\lambda=2$:</p>
-      $$A-2I=\begin{pmatrix}1&1\cr1&1\end{pmatrix}$$
-      <p>⇒ $v=(-1,1)$. Ortogonales: $-1+1=0$.</p></li>
-    <li><p>Normas $\sqrt2$:</p>
-      $$P=\frac1{\sqrt2}\begin{pmatrix}1&-1\cr1&1\end{pmatrix},$$
-      <p>$\Lambda=\operatorname{diag}(4,2)$; $P^tP=I$ y $P^tAP=\Lambda$.</p></li>
-    <li><p>$\det P=1$ y</p>
-      $$P=\begin{pmatrix}\cos45^\circ&-\sin45^\circ\cr\sin45^\circ&\cos45^\circ\end{pmatrix}:$$
-      <p><b>giro de $45^\circ$</b>. Los nuevos ejes son las rectas $y=x$ e $y=-x$ («ejes principales»); en la animación de la sección 1 es el preset $(3\ 1;\ 1\ 3)$.</p></li>
+    <li><p>$A^t=A$ ⇒ diagonalizable ortogonalmente (Teor. 5.8, U p.224).</p></li>
+    <li><p><b>Polinomio característico:</b></p>
+$$|A-\lambda I|=\begin{vmatrix}3-\lambda&1\\1&3-\lambda\end{vmatrix}=(3-\lambda)^2-1=\lambda^2-6\lambda+8=(\lambda-4)(\lambda-2).$$
+<p>Valores propios $4$ y $2$, distintos.</p></li>
+    <li><p><b>$L(4)$:</b></p>
+$$A-4I=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\xrightarrow{F_2+F_1}\begin{pmatrix}-1&1\\0&0\end{pmatrix}:\quad -x+y=0\Rightarrow y=x.$$
+<p>$v_1=(1,1)$.</p></li>
+    <li><p><b>$L(2)$:</b></p>
+$$A-2I=\begin{pmatrix}1&1\\1&1\end{pmatrix}\xrightarrow{F_2-F_1}\begin{pmatrix}1&1\\0&0\end{pmatrix}:\quad x+y=0\Rightarrow y=-x.$$
+<p>Tomo $v_2=(-1,1)$. Ortogonales: $v_1\cdot v_2=-1+1=0$.</p></li>
+    <li><p><b>Normalizo:</b> $\|v_1\|=\|v_2\|=\sqrt{1+1}=\sqrt2$:</p>
+$$P=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad\Lambda=\begin{pmatrix}4&0\\0&2\end{pmatrix}.$$</li>
+    <li><p><b>Comprobación $P^tAP=\Lambda$:</b></p>
+$$AP=\frac1{\sqrt2}\begin{pmatrix}3+1&-3+1\\1+3&-1+3\end{pmatrix}=\frac1{\sqrt2}\begin{pmatrix}4&-2\\4&2\end{pmatrix},$$
+$$P^t(AP)=\frac12\begin{pmatrix}1&1\\-1&1\end{pmatrix}\begin{pmatrix}4&-2\\4&2\end{pmatrix}=\frac12\begin{pmatrix}4+4&-2+2\\-4+4&2+2\end{pmatrix}=\begin{pmatrix}4&0\\0&2\end{pmatrix}.\ \checkmark$$</li>
+    <li><p><b>Qué es $P$.</b> $\det P=\frac12(1\cdot1-(-1)\cdot1)=1$ y</p>
+$$P=\begin{pmatrix}\cos45^\circ&-\sin45^\circ\\\sin45^\circ&\cos45^\circ\end{pmatrix}:$$
+<p><b>giro de $45^\circ$</b>. Los nuevos ejes son las rectas $y=x$ e $y=-x$ («ejes principales»); en la animación de la sección 1 es el preset $(3\ 1;\ 1\ 3)$.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> en $2\times2$ el segundo vector es el primero girado $90^\circ$: $(p,q)\mapsto(-q,p)$. Con $\det P=+1$, $P$ es un giro.</div>
 </details>
@@ -725,15 +750,22 @@
     <dt>Por dónde empiezo</dt><dd>Diagonalizo y ajusto el signo de una columna.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$$|A-\lambda I|=(1-\lambda)(-2-\lambda)-4=\lambda^2+\lambda-6=(\lambda-2)(\lambda+3).$$</li>
-    <li><p>$\lambda=2$:</p>
-      $$\begin{pmatrix}-1&2\cr2&-4\end{pmatrix}$$
-      <p>⇒ $(2,1)$. $\lambda=-3$:</p>
-      $$\begin{pmatrix}4&2\cr2&1\end{pmatrix}$$
-      <p>⇒ $(-1,2)$. Ortogonales: $-2+2=0$.</p></li>
-    <li>$$P=\frac1{\sqrt5}\begin{pmatrix}2&-1\cr1&2\end{pmatrix},$$
-      <p>$|P|=\frac{4+1}5=1$ (giro de ángulo $\arctan\frac12\approx26{,}57^\circ$), $P^tAP=\operatorname{diag}(2,-3)$.</p></li>
-    <li>Si se hubiera tomado $(1,-2)$ para $\lambda=-3$, saldría $|P|=-1$ (una simetría). Ambas son ortogonales y válidas; cambiar el signo de una columna convierte una en otra (útil en cónicas, tema 6).</li>
+    <li><p>$A^t=A$ ⇒ diagonalizable con $P$ ortogonal (Teor. 5.8). <b>Polinomio característico:</b></p>
+$$|A-\lambda I|=\begin{vmatrix}1-\lambda&2\\2&-2-\lambda\end{vmatrix}=(1-\lambda)(-2-\lambda)-4=\lambda^2+\lambda-2-4=\lambda^2+\lambda-6=(\lambda-2)(\lambda+3).$$</li>
+    <li><p><b>$L(2)$:</b></p>
+$$A-2I=\begin{pmatrix}-1&2\\2&-4\end{pmatrix}\xrightarrow{F_2+2F_1}\begin{pmatrix}-1&2\\0&0\end{pmatrix}:\quad -x+2y=0\Rightarrow x=2y.$$
+<p>$v_1=(2,1)$.</p></li>
+    <li><p><b>$L(-3)$:</b></p>
+$$A+3I=\begin{pmatrix}4&2\\2&1\end{pmatrix}\xrightarrow{F_2-\frac12F_1}\begin{pmatrix}4&2\\0&0\end{pmatrix}:\quad 4x+2y=0\Rightarrow y=-2x.$$
+<p>Sirve $(1,-2)$ o su opuesto $(-1,2)$. Ortogonal a $v_1$: $(2,1)\cdot(-1,2)=-2+2=0$.</p></li>
+    <li><p><b>Elegir el signo.</b> Ambos tienen norma $\sqrt5$. Con $(1,-2)$:</p>
+$$\det\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix}=\frac{-4-1}5=-1\quad(\text{simetría}).$$
+<p>Cambio el signo de la segunda columna y tomo $v_2=(-1,2)$:</p>
+$$P=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad\det P=\frac{4+1}5=1.$$</li>
+    <li><p><b>Comprobación:</b></p>
+$$Av_1=\begin{pmatrix}2+2\\4-2\end{pmatrix}=\begin{pmatrix}4\\2\end{pmatrix}=2v_1,\qquad Av_2=\begin{pmatrix}-1+4\\-2-4\end{pmatrix}=\begin{pmatrix}3\\-6\end{pmatrix}=-3v_2,$$
+<p>luego $P^tAP=\operatorname{diag}(2,-3)$. $P$ es el giro de ángulo $\theta$ con $\cos\theta=\frac2{\sqrt5}$, $\sin\theta=\frac1{\sqrt5}$: $\theta=\arctan\frac12\approx26{,}57^\circ$.</p></li>
+    <li><p>Ambas matrices (con $\det=1$ o $-1$) son ortogonales y diagonalizan $A$; cambiar el signo de una columna convierte una en otra (útil en cónicas, tema 6).</p></li>
   </ol>
 </details>
 </article>
@@ -750,12 +782,29 @@
     <dt>Por dónde empiezo</dt><dd>Resuelvo tres sistemas y normalizo.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p>Simétrica. Desarrollo por la primera fila:</p>
-      $$(1-\lambda)[(-\lambda)(1-\lambda)-1]-1\cdot[(1-\lambda)-0]=(1-\lambda)(\lambda^2-\lambda-2)=(1-\lambda)(\lambda-2)(\lambda+1).$$
-      <p>Valores propios $2,1,-1$ (distintos). Traza: $2+1-1=2=1+0+1$ ✓.</p></li>
-    <li>$\lambda=2$: $(1,1,1)$ (la suma de cada fila vale $2$). $\lambda=1$: $v_2=0,\ v_1+v_3=0$ ⇒ $(1,0,-1)$. $\lambda=-1$: $2v_1+v_2=0,\ v_2+2v_3=0$ ⇒ $(1,-2,1)$.</li>
-    <li>Son ortogonales sin hacer nada (valores distintos): $(1,1,1)\cdot(1,0,-1)=0$, $(1,1,1)\cdot(1,-2,1)=0$, $(1,0,-1)\cdot(1,-2,1)=0$. Normalizando:
-      $$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\cr\frac1{\sqrt3}&0&-\frac2{\sqrt6}\cr\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\end{pmatrix},\qquad P^tAP=\operatorname{diag}(2,1,-1).$$ Aquí $\det P=-1$; si se quiere un giro, cambia el signo de una columna.</li>
+    <li><p>$A^t=A$ ⇒ diagonalizable ortogonalmente. <b>Polinomio</b>, desarrollando por la primera fila:</p>
+$$|A-\lambda I|=\begin{vmatrix}1-\lambda&1&0\\1&-\lambda&1\\0&1&1-\lambda\end{vmatrix}=(1-\lambda)\begin{vmatrix}-\lambda&1\\1&1-\lambda\end{vmatrix}-1\cdot\begin{vmatrix}1&1\\0&1-\lambda\end{vmatrix}.$$
+$$=(1-\lambda)\big[-\lambda(1-\lambda)-1\big]-(1-\lambda)=(1-\lambda)(\lambda^2-\lambda-1-1)=(1-\lambda)(\lambda^2-\lambda-2)=(1-\lambda)(\lambda-2)(\lambda+1).$$
+<p>Valores propios $2,1,-1$ (distintos). Control: traza $2+1-1=2=1+0+1$ ✓.</p></li>
+    <li><p><b>$L(2)$:</b></p>
+$$A-2I=\begin{pmatrix}-1&1&0\\1&-2&1\\0&1&-1\end{pmatrix}\xrightarrow{F_2+F_1}\begin{pmatrix}-1&1&0\\0&-1&1\\0&1&-1\end{pmatrix}\xrightarrow{F_3+F_2}\begin{pmatrix}-1&1&0\\0&-1&1\\0&0&0\end{pmatrix}$$
+<p>$-v_2+v_3=0$ y $-v_1+v_2=0$: $v_1=v_2=v_3$. $w_1=(1,1,1)$.</p></li>
+    <li><p><b>$L(1)$:</b></p>
+$$A-I=\begin{pmatrix}0&1&0\\1&-1&1\\0&1&0\end{pmatrix}:\quad v_2=0,\quad v_1-v_2+v_3=0\Rightarrow v_3=-v_1.$$
+<p>$w_2=(1,0,-1)$.</p></li>
+    <li><p><b>$L(-1)$:</b></p>
+$$A+I=\begin{pmatrix}2&1&0\\1&1&1\\0&1&2\end{pmatrix}:\quad 2v_1+v_2=0\Rightarrow v_2=-2v_1;\quad v_2+2v_3=0\Rightarrow v_3=v_1.$$
+<p>$w_3=(1,-2,1)$ (la fila central se cumple: $1-2+1=0$).</p></li>
+    <li><p><b>Ortogonales sin hacer nada</b> (valores distintos, U p.222):</p>
+$$w_1\cdot w_2=1+0-1=0,\qquad w_1\cdot w_3=1-2+1=0,\qquad w_2\cdot w_3=1+0-1=0.$$
+<p>Normas: $\|w_1\|=\sqrt3$, $\|w_2\|=\sqrt2$, $\|w_3\|=\sqrt{1+4+1}=\sqrt6$.</p>
+$$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\end{pmatrix}.$$</li>
+    <li><p><b>Comprobación $AP=P\Lambda$:</b></p>
+$$Aw_1=\begin{pmatrix}2\\2\\2\end{pmatrix}=2w_1,\qquad Aw_2=\begin{pmatrix}1+0\\1+0-1\\0+0-1\end{pmatrix}=w_2,\qquad Aw_3=\begin{pmatrix}1-2\\1+0+1\\-2+1\end{pmatrix}=\begin{pmatrix}-1\\2\\-1\end{pmatrix}=-w_3.$$
+<p>Por tanto $P^tAP=\operatorname{diag}(2,1,-1)$.</p></li>
+    <li><p><b>Signo de $\det P$.</b> Con los vectores sin normalizar como columnas, desarrollando por la primera fila:</p>
+$$\begin{vmatrix}1&1&1\\1&0&-2\\1&-1&1\end{vmatrix}=1(0-2)-1(1+2)+1(-1-0)=-6,\qquad\det P=\frac{-6}{\sqrt3\sqrt2\sqrt6}=-1.$$
+<p>Si se quiere un giro, se cambia el signo de una columna.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> tres valores propios distintos ⇒ solo hay que resolver tres sistemas y normalizar; ni Gram-Schmidt ni comprobar la ortogonalidad (aunque conviene comprobarla como control).</div>
 </details>
@@ -773,15 +822,27 @@
     <dt>Por dónde empiezo</dt><dd>Gram-Schmidt dentro del plano propio y normalización final.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$A=I+J$ ($J$ = matriz de unos). $|A-\lambda I|=-(\lambda-4)(\lambda-1)^2$: $\lambda=4$ simple, $\lambda=1$ doble. Traza: $4+1+1=6$ ✓.</li>
-    <li>$\lambda=4$: la suma de cada fila vale $4$ ⇒ $(1,1,1)$.</li>
-    <li>$\lambda=1$: $A-I=J$, rango $1$ ⇒ $d=2=\alpha$; $L(1):\ x+y+z=0$, base de los parámetros $u=(1,-1,0)$, $w=(1,0,-1)$. <b>No son ortogonales</b> ($u\cdot w=1$): si se ponen tal cual, $P$ no sale ortogonal.</li>
-    <li><p><b>Gram-Schmidt en $L(1)$</b> (U p.208):</p>
-      $$z_2=w-\frac{w\cdot u}{u\cdot u}u=(1,0,-1)-\frac12(1,-1,0)=\left(\frac12,\frac12,-1\right)\sim(1,1,-2).$$
-      <p>Sigue en $L(1)$ ($1+1-2=0$) y es ortogonal a $u$.</p></li>
-    <li>$(1,1,1)$ es ortogonal a $u$ y a $(1,1,-2)$ automáticamente (valores distintos).</li>
-    <li>$$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\cr\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\cr\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},$$
-      <p>$\Lambda=\operatorname{diag}(4,1,1)$, $P^tAP=\Lambda$, $\det P=1$.</p></li>
+    <li><p>$A^t=A$. <b>Polinomio:</b> sumo a la primera fila las otras dos (no cambia el determinante) y saco el factor común $4-\lambda$:</p>
+$$|A-\lambda I|=\begin{vmatrix}2-\lambda&1&1\\1&2-\lambda&1\\1&1&2-\lambda\end{vmatrix}\overset{F_1+F_2+F_3}{=}(4-\lambda)\begin{vmatrix}1&1&1\\1&2-\lambda&1\\1&1&2-\lambda\end{vmatrix}.$$
+<p>Resto la primera fila a las otras dos y queda triangular:</p>
+$$(4-\lambda)\begin{vmatrix}1&1&1\\0&1-\lambda&0\\0&0&1-\lambda\end{vmatrix}=(4-\lambda)(1-\lambda)^2.$$
+<p>$\lambda=4$ simple, $\lambda=1$ doble. Control: traza $4+1+1=6=2+2+2$ ✓.</p></li>
+    <li><p><b>$L(4)$:</b></p>
+$$A-4I=\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}\xrightarrow{F_1\leftrightarrow F_2}\begin{pmatrix}1&-2&1\\-2&1&1\\1&1&-2\end{pmatrix}\xrightarrow[F_3-F_1]{F_2+2F_1}\begin{pmatrix}1&-2&1\\0&-3&3\\0&3&-3\end{pmatrix}\xrightarrow{F_3+F_2}\begin{pmatrix}1&-2&1\\0&-3&3\\0&0&0\end{pmatrix}$$
+<p>$v_2=v_3$ y $v_1=2v_2-v_3=v_3$: $w_1=(1,1,1)$.</p></li>
+    <li><p><b>$L(1)$:</b> $A-I$ es la matriz de unos, de rango $1$, luego $d=3-1=2=\alpha$ y $L(1)$ es el plano $x+y+z=0$. Una base: $u=(1,-1,0)$, $w=(1,0,-1)$ (cumplen la ecuación). <b>No son ortogonales:</b></p>
+$$u\cdot w=1+0+0=1\neq0,$$
+<p>y si se ponen tal cual, $P$ no sale ortogonal.</p></li>
+    <li><p><b>Gram-Schmidt en $L(1)$</b> (U p.208): dejo $u$ y a $w$ le quito su proyección sobre $u$, con $w\cdot u=1$ y $u\cdot u=2$:</p>
+$$z=w-\frac{w\cdot u}{u\cdot u}\,u=(1,0,-1)-\frac12(1,-1,0)=\left(\tfrac12,\tfrac12,-1\right)\sim(1,1,-2).$$
+<p>Sigue en $L(1)$ ($1+1-2=0$) y $u\cdot(1,1,-2)=1-1+0=0$.</p></li>
+    <li><p>$w_1=(1,1,1)$ es ortogonal a ambos sin hacer nada (valores distintos): $1-1+0=0$, $1+1-2=0$.</p></li>
+    <li><p><b>Normalizo:</b> $\|(1,1,1)\|=\sqrt3$, $\|u\|=\sqrt2$, $\|(1,1,-2)\|=\sqrt{1+1+4}=\sqrt6$:</p>
+$$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},\qquad\Lambda=\operatorname{diag}(4,1,1).$$</li>
+    <li><p><b>Comprobación:</b></p>
+$$A\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}4\\4\\4\end{pmatrix},\qquad A\begin{pmatrix}1\\-1\\0\end{pmatrix}=\begin{pmatrix}2-1\\1-2\\1-1\end{pmatrix}=\begin{pmatrix}1\\-1\\0\end{pmatrix},\qquad A\begin{pmatrix}1\\1\\-2\end{pmatrix}=\begin{pmatrix}2+1-2\\1+2-2\\1+1-4\end{pmatrix}=\begin{pmatrix}1\\1\\-2\end{pmatrix},$$
+<p>luego $P^tAP=\Lambda$. Además</p>
+$$\begin{vmatrix}1&1&1\\1&-1&1\\1&0&-2\end{vmatrix}=1(2-0)-1(-2-1)+1(0+1)=6,\qquad\det P=\frac6{\sqrt3\sqrt2\sqrt6}=1.$$</li>
   </ol>
   <div class="recipe"><b>Receta:</b> valor propio múltiple ⇒ base de $L_\lambda$ por paramétricas ⇒ Gram-Schmidt <b>solo dentro</b> de $L_\lambda$ ⇒ normalizar.</div>
   <p><b>Error típico:</b> usar $u,w$ tal cual: tras normalizar, $P^tP$ tiene un $\frac12$ fuera de la diagonal.</p>
@@ -800,15 +861,17 @@
     <dt>Por dónde empiezo</dt><dd>Calculo $u_iu_i^t$ y los sumo con sus pesos.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>(a)</b> $P=(u_1\ u_2)$ es ortogonal, luego $A=P\Lambda P^t=8u_1u_1^t+3u_2u_2^t$:</p>
-      $$8u_1u_1^t=\frac85\begin{pmatrix}4&2\cr2&1\end{pmatrix},$$
-      $$3u_2u_2^t=\frac35\begin{pmatrix}1&-2\cr-2&4\end{pmatrix}$$
-      <p>y la suma es</p>
-      $$A=\begin{pmatrix}7&2\cr2&4\end{pmatrix}$$
-      <p>(Lay Ej. 4). Cada $u_iu_i^t$ es la matriz de la proyección ortogonal sobre $\langle u_i\rangle$ (tema 5.1).</p></li>
-    <li><p><b>(b)</b> Por ser simétrica, $L(2)=\langle(1,1,1)\rangle^\perp$ (U p.222; y $\dim L(2)=2$). Con $u=\frac1{\sqrt3}(1,1,1)$:</p>
-      $$A=5\,uu^t+2\,(I-uu^t)=2I+3uu^t=2I+J=\begin{pmatrix}3&1&1\cr1&3&1\cr1&1&3\end{pmatrix}.$$</li>
-    <li>Comprobación de (b): $|A-\lambda I|=-(\lambda-5)(\lambda-2)^2$ ✓ y $A(1,1,1)^t=5(1,1,1)^t$ ✓.</li>
+    <li><p><b>(a)</b> $P=(u_1\ u_2)$ es ortogonal y $P^tAP=\Lambda$, luego $A=P\Lambda P^t=8u_1u_1^t+3u_2u_2^t$. Calculo cada producto columna por fila:</p>
+$$u_1u_1^t=\frac15\begin{pmatrix}2\\1\end{pmatrix}\begin{pmatrix}2&1\end{pmatrix}=\frac15\begin{pmatrix}4&2\\2&1\end{pmatrix},\qquad u_2u_2^t=\frac15\begin{pmatrix}-1\\2\end{pmatrix}\begin{pmatrix}-1&2\end{pmatrix}=\frac15\begin{pmatrix}1&-2\\-2&4\end{pmatrix}.$$</li>
+    <li><p>Sumo con sus pesos:</p>
+$$A=\frac85\begin{pmatrix}4&2\\2&1\end{pmatrix}+\frac35\begin{pmatrix}1&-2\\-2&4\end{pmatrix}=\frac15\begin{pmatrix}32+3&16-6\\16-6&8+12\end{pmatrix}=\begin{pmatrix}7&2\\2&4\end{pmatrix}.$$
+<p>Comprobación: $A(2,1)^t=(16,8)^t=8(2,1)^t$ y $A(-1,2)^t=(-3,6)^t=3(-1,2)^t$ ✓ (Lay Ej. 4). Cada $u_iu_i^t$ es la matriz de la proyección ortogonal sobre $\langle u_i\rangle$ (tema 5.1).</p></li>
+    <li><p><b>(b)</b> Por ser simétrica, $L(2)\perp L(5)$ (U p.222) y $\dim L(2)=\alpha=2$ (Teor. 5.7), así que $L(2)=\langle(1,1,1)\rangle^\perp$. Sean $u=\frac1{\sqrt3}(1,1,1)$ y $u_2,u_3$ una base ortonormal de $L(2)$; $P=(u\ u_2\ u_3)$ es ortogonal, luego $PP^t=I$, es decir</p>
+$$uu^t+u_2u_2^t+u_3u_3^t=I\ \Rightarrow\ u_2u_2^t+u_3u_3^t=I-uu^t.$$</li>
+    <li><p>Por la descomposición espectral:</p>
+$$A=5\,uu^t+2\,(u_2u_2^t+u_3u_3^t)=5\,uu^t+2(I-uu^t)=2I+3uu^t,$$
+$$3uu^t=3\cdot\frac13\begin{pmatrix}1\\1\\1\end{pmatrix}\begin{pmatrix}1&1&1\end{pmatrix}=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},\qquad A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}.$$</li>
+    <li><p><b>Comprobación de (b):</b> $A(1,1,1)^t=(5,5,5)^t$ ✓; $A-2I$ es la matriz de unos, de rango $1$, así que $\dim L(2)=2$ ✓; y $|A-\lambda I|=-(\lambda-5)(\lambda-2)^2$.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> simétrica a partir de valores y vectores propios: $A=\sum\lambda_iu_iu_i^t$. Con un valor doble, el plano propio es el complemento ortogonal de la recta del otro: $A=\lambda_2I+(\lambda_1-\lambda_2)uu^t$.</div>
 </details>
@@ -826,9 +889,21 @@
     <dt>Por dónde empiezo</dt><dd>$AX=\lambda X$ para la entrada que falta; luego traza y determinante.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$A(1,1,1)^t=(5,5,4+m)^t=\lambda(1,1,1)^t$ ⇒ $\lambda=5$ y $4+m=5$ ⇒ $m=1$.</li>
-    <li>$\operatorname{tr}A=3$ y $|A|=1(1-4)-2(2-4)+2(4-2)=5$. Traza = suma y determinante = producto de valores propios (invariantes de semejanza, U p.153; $A\sim\Lambda$). Con $\lambda_1=5$: $\lambda_2+\lambda_3=-2$, $\lambda_2\lambda_3=1$ ⇒ $t^2+2t+1=0$ ⇒ $\lambda_2=\lambda_3=-1$.</li>
-    <li>$A+I=2J$ ⇒ $L(-1):\ x+y+z=0$ ($d=2=\alpha$). Igual que el Propio 4: $P$ con columnas $\frac{(1,1,1)}{\sqrt3},\frac{(1,-1,0)}{\sqrt2},\frac{(1,1,-2)}{\sqrt6}$ y $P^tAP=\operatorname{diag}(5,-1,-1)$ ($\det P=1$, como en el Propio 4).</li>
+    <li><p><b>Hallar $m$.</b> Multiplico $A$ por $(1,1,1)^t$ (cada fila sumada):</p>
+$$A\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}1+2+2\\2+1+2\\2+2+m\end{pmatrix}=\begin{pmatrix}5\\5\\4+m\end{pmatrix}=\lambda\begin{pmatrix}1\\1\\1\end{pmatrix}.$$
+<p>Las dos primeras dan $\lambda=5$; la tercera, $4+m=5$, $m=1$.</p></li>
+    <li><p><b>Traza y determinante</b> con $m=1$ (determinante por la primera fila):</p>
+$$\operatorname{tr}A=1+1+1=3,\qquad|A|=1(1-4)-2(2-4)+2(4-2)=-3+4+4=5.$$
+<p>$A$ es simétrica, luego semejante a $\Lambda$ (Teor. 5.8), y la traza y el determinante se conservan por semejanza (U p.153): traza = suma y determinante = producto de los valores propios.</p></li>
+    <li><p>Con $\lambda_1=5$:</p>
+$$\lambda_2+\lambda_3=3-5=-2,\qquad\lambda_2\lambda_3=\frac55=1.$$
+<p>Son las raíces de $t^2+2t+1=(t+1)^2=0$: $\lambda_2=\lambda_3=-1$.</p></li>
+    <li><p><b>$L(-1)$:</b> $A+I$ tiene todas sus entradas iguales a $2$, rango $1$: $d=3-1=2=\alpha$ y $L(-1)$ es el plano $x+y+z=0$. Base $u=(1,-1,0)$, $w=(1,0,-1)$, con $u\cdot w=1$; Gram-Schmidt como en el Propio 4:</p>
+$$w-\frac{w\cdot u}{u\cdot u}u=(1,0,-1)-\frac12(1,-1,0)=\left(\tfrac12,\tfrac12,-1\right)\sim(1,1,-2).$$</li>
+    <li><p><b>Comprobación</b> de los vectores del plano:</p>
+$$A\begin{pmatrix}1\\-1\\0\end{pmatrix}=\begin{pmatrix}1-2\\2-1\\2-2\end{pmatrix}=-\begin{pmatrix}1\\-1\\0\end{pmatrix},\qquad A\begin{pmatrix}1\\1\\-2\end{pmatrix}=\begin{pmatrix}1+2-4\\2+1-4\\2+2-2\end{pmatrix}=-\begin{pmatrix}1\\1\\-2\end{pmatrix}.$$
+<p>Normalizando ($\sqrt3$, $\sqrt2$, $\sqrt6$), la misma $P$ del Propio 4:</p>
+$$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},\qquad P^tAP=\operatorname{diag}(5,-1,-1),\quad\det P=1.$$</li>
   </ol>
 </details>
 </article>
@@ -869,17 +944,20 @@
     <dt>Por dónde empiezo</dt><dd>Diagonalizo ortogonalmente y elevo/raíz cada valor propio.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>(a)</b> Valores propios $9$ ($u_1=\frac{(1,1)}{\sqrt2}$) y $1$ ($u_2=\frac{(1,-1)}{\sqrt2}$). Con $A=P\Lambda P^t$:</p>
-      $$A^n=P\Lambda^nP^t=9^nu_1u_1^t+1^nu_2u_2^t=\dfrac{9^n}2\begin{pmatrix}1&1\cr1&1\end{pmatrix}+\dfrac12\begin{pmatrix}1&-1\cr-1&1\end{pmatrix}$$
-      <p>(los $P^tP=I$ intermedios se cancelan; comprobado para $n=0,\dots,4$).</p></li>
-    <li><p><b>Raíz cuadrada</b> (valores propios $\ge0$):</p>
-      $$\sqrt A=P\sqrt\Lambda P^t=3u_1u_1^t+u_2u_2^t=\begin{pmatrix}2&1\cr1&2\end{pmatrix};$$
-      <p>en efecto</p>
-      $$\begin{pmatrix}2&1\cr1&2\end{pmatrix}^2=\begin{pmatrix}5&4\cr4&5\end{pmatrix}.$$</li>
-    <li><p><b>(b)</b> $B$ tiene valores $4$ y $0$ (≥0):</p>
-      $$\sqrt B=2u_1u_1^t+0=\begin{pmatrix}1&1\cr1&1\end{pmatrix},$$
-      <p>y su cuadrado es $B$ ✓.</p></li>
-    <li>Si algún valor propio fuera negativo, $\sqrt\lambda$ no sería real y este método no da una raíz real simétrica.</li>
+    <li><p><b>(a) Diagonalizo.</b></p>
+$$|A-\lambda I|=(5-\lambda)^2-16=(5-\lambda-4)(5-\lambda+4)=(1-\lambda)(9-\lambda).$$
+<p>$\lambda=9$: $A-9I=\begin{pmatrix}-4&4\\4&-4\end{pmatrix}$, $x=y$, vector $(1,1)$. $\lambda=1$: $A-I=\begin{pmatrix}4&4\\4&4\end{pmatrix}$, $x=-y$, vector $(1,-1)$. Normalizando:</p>
+$$P=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad\Lambda=\begin{pmatrix}9&0\\0&1\end{pmatrix},\qquad A=P\Lambda P^t.$$</li>
+    <li><p><b>Potencias.</b> Al multiplicar, los $P^tP=I$ intermedios se cancelan:</p>
+$$A^n=(P\Lambda P^t)(P\Lambda P^t)\cdots(P\Lambda P^t)=P\Lambda^nP^t.$$
+$$P\Lambda^n=\frac1{\sqrt2}\begin{pmatrix}9^n&1\\9^n&-1\end{pmatrix},\qquad A^n=\frac12\begin{pmatrix}9^n&1\\9^n&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\frac12\begin{pmatrix}9^n+1&9^n-1\\9^n-1&9^n+1\end{pmatrix}.$$
+<p>Control: $n=1$ da $\frac12\begin{pmatrix}10&8\\8&10\end{pmatrix}=A$ ✓; coincide con $A^2,A^3,A^4$ calculadas directamente.</p></li>
+    <li><p><b>Raíz cuadrada</b> (valores propios $\ge0$): cambio $9^n,1^n$ por $\sqrt9=3$, $\sqrt1=1$:</p>
+$$\sqrt A=P\sqrt\Lambda P^t=\frac12\begin{pmatrix}3+1&3-1\\3-1&3+1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix},$$
+$$\begin{pmatrix}2&1\\1&2\end{pmatrix}^2=\begin{pmatrix}4+1&2+2\\2+2&1+4\end{pmatrix}=\begin{pmatrix}5&4\\4&5\end{pmatrix}=A.\ \checkmark$$</li>
+    <li><p><b>(b)</b> $|B-\lambda I|=(2-\lambda)^2-4=\lambda^2-4\lambda=\lambda(\lambda-4)$: valores $4$ (vector $(1,1)$) y $0$ (vector $(1,-1)$), los mismos ejes que en (a). Con $u_1=\frac1{\sqrt2}(1,1)$:</p>
+$$\sqrt B=\sqrt4\,u_1u_1^t+\sqrt0\,u_2u_2^t=2\cdot\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad\begin{pmatrix}1&1\\1&1\end{pmatrix}^2=\begin{pmatrix}2&2\\2&2\end{pmatrix}=B.\ \checkmark$$</li>
+    <li><p>Si algún valor propio fuera negativo, $\sqrt\lambda$ no sería real y este método no da una raíz real simétrica.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> $f(A)=P\,f(\Lambda)\,P^t$ para cualquier función sencilla (potencias, raíces, exponencial). Funciona porque $P^{-1}=P^t$ y $A$ es diagonalizable.</div>
 </details>
@@ -919,10 +997,21 @@
     <dt>Por dónde empiezo</dt><dd>Calculo ejes de ambas y el ángulo entre ellos.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$|A-\lambda I|=(1-\lambda)^2-4$ y $|B-\lambda I|=(1-\lambda)^2-4$: ambas $(\lambda-3)(\lambda+1)$, valores propios reales distintos.</li>
-    <li>Ambas diagonalizables y semejantes a $\operatorname{diag}(3,-1)$ ⇒ $A$ y $B$ son <b>semejantes</b> (la semejanza es transitiva, U §4.1).</li>
-    <li>Vectores de $B$: $\lambda=3$: $(2,1)$; $\lambda=-1$: $(2,-1)$; y $(2,1)\cdot(2,-1)=3\neq0$. No hay base ortonormal de vectores propios: $B$ no es diagonalizable ortogonalmente (no es simétrica, Propio 7). Los de $A$ ($(1,1)$ y $(1,-1)$) sí son perpendiculares.</li>
-    <li>¿Congruentes? Si $B=P^tAP$, entonces $B^t=P^tA^tP=P^tAP=B$ sería simétrica (como en E 5.27). $B$ no lo es ⇒ <b>no son congruentes</b>, aunque sí semejantes (contrasta con E 5.32, donde ambas eran simétricas).</li>
+    <li><p><b>Polinomios.</b></p>
+$$|A-\lambda I|=(1-\lambda)^2-2\cdot2,\qquad|B-\lambda I|=(1-\lambda)^2-4\cdot1.$$
+<p>Ambos valen $(1-\lambda-2)(1-\lambda+2)=(\lambda+1)(\lambda-3)$: valores propios $3$ y $-1$, reales y distintos.</p></li>
+    <li><p><b>Vectores propios de $A$:</b> $A-3I=\begin{pmatrix}-2&2\\2&-2\end{pmatrix}$ da $x=y$, vector $(1,1)$; $A+I=\begin{pmatrix}2&2\\2&2\end{pmatrix}$ da $x=-y$, vector $(1,-1)$. Producto escalar $1-1=0$: perpendiculares.</p></li>
+    <li><p><b>Vectores propios de $B$:</b></p>
+$$B-3I=\begin{pmatrix}-2&4\\1&-2\end{pmatrix}:\ x-2y=0\Rightarrow(2,1);\qquad B+I=\begin{pmatrix}2&4\\1&2\end{pmatrix}:\ x+2y=0\Rightarrow(2,-1).$$
+$$(2,1)\cdot(2,-1)=4-1=3\neq0:$$
+<p>no son perpendiculares.</p></li>
+    <li><p><b>¿Semejantes?</b> Las dos tienen dos valores propios distintos, luego son diagonalizables (U p.163): $P_A^{-1}AP_A=D=P_B^{-1}BP_B$ con $D=\operatorname{diag}(3,-1)$. Despejando:</p>
+$$B=P_BDP_B^{-1}=P_BP_A^{-1}AP_AP_B^{-1}=Q^{-1}AQ,\qquad Q=P_AP_B^{-1}.$$
+<p><b>Sí son semejantes</b> (la semejanza es transitiva, U §4.1).</p></li>
+    <li><p><b>¿Diagonalizable ortogonalmente?</b> $A$ sí (simétrica, Teor. 5.8). $B$ no: $b_{12}=4\neq1=b_{21}$, y si fuera $P^tBP=\Lambda$ con $P$ ortogonal, $B=P\Lambda P^t$ sería simétrica (E 5.27). Coherente con que sus vectores propios no sean perpendiculares.</p></li>
+    <li><p><b>¿Congruentes?</b> Si $B=P^tAP$, entonces</p>
+$$B^t=(P^tAP)^t=P^tA^tP=P^tAP=B,$$
+<p>y $B$ sería simétrica, cosa que no es. <b>No son congruentes</b>, aunque sí semejantes (contrasta con E 5.32, donde ambas eran simétricas).</p></li>
   </ol>
 </details>
 </article>
@@ -961,9 +1050,11 @@
     <dt>Por dónde empiezo</dt><dd>Razono con un ejemplo con valor doble.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Verdadera.</b> Primera parte: una simétrica real es diagonalizable (Teor. 5.7, U p.223), luego tiene una base de vectores propios; de hecho ortonormal. Segunda parte: es la «Propiedad de los vectores propios» (U p.222; demostración en la sección 2.2).</li>
-    <li>Nótese que como $A$ es diagonalizable (mediante una matriz de paso ortogonal), existe una base de vectores propios».</li>
-    <li><b>Cuidado con la letra pequeña:</b> la ortogonalidad es para valores propios <b>distintos</b>. Dos vectores propios del <i>mismo</i> valor propio no tienen por qué ser ortogonales, y la matriz debe ser <b>real</b>.</li>
+    <li><p><b>Primera parte.</b> Una simétrica real es diagonalizable (Teor. 5.7, U p.223), mediante una matriz de paso ortogonal (Teor. 5.8, U p.224): las columnas de esa matriz forman una base (de hecho ortonormal) de vectores propios.</p></li>
+    <li><p><b>Segunda parte</b> («Propiedad de los vectores propios», U p.222). Sean $Av_1=\lambda_1v_1$, $Av_2=\lambda_2v_2$ con $\lambda_1\neq\lambda_2$. Como $A^t=A$, $(Av_1)\cdot v_2=v_1^tA^tv_2=v_1\cdot(Av_2)$ (E 5.26 C), luego:</p>
+$$\lambda_1\,(v_1\cdot v_2)=(Av_1)\cdot v_2=v_1\cdot(Av_2)=\lambda_2\,(v_1\cdot v_2)\ \Rightarrow\ (\lambda_1-\lambda_2)(v_1\cdot v_2)=0.$$
+<p>Como $\lambda_1-\lambda_2\neq0$, $v_1\cdot v_2=0$. <b>La afirmación es verdadera.</b></p></li>
+    <li><p><b>Cuidado con la letra pequeña:</b> la ortogonalidad es para valores propios <b>distintos</b>. Dos vectores propios del <i>mismo</i> valor propio no tienen por qué ser ortogonales, y la matriz debe ser <b>real</b>.</p></li>
   </ol>
   <p>Las demás cuestiones de la autoevaluación de ese capítulo son del <a href="tema_5_1_producto_escalar.html">tema 5.1</a> (1-5, 7, 8), del <a href="tema_5_2_matrices_ortogonales.html">tema 5.2</a> (la 6) y del <a href="tema_5_4_minimos_cuadrados.html#autoeval-10">tema 5.4</a> (la 10).</p>
 </details>
@@ -1155,11 +1246,19 @@ $$A=6\,u_3u_3^t=6\cdot\frac16\begin{pmatrix}1\\1\\-2\end{pmatrix}\begin{pmatrix}
     <dt>Por dónde empiezo</dt><dd>Receta y comprobación de simetría.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$A=A^t$ ⇒ diagonalizable con $P$ ortogonal (Teor. 5.8). $|A-\lambda I|=\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$.</li>
-    <li><p>$L(6)$: $-x+2y=0$, $v_1=(2,1)$. $L(1)$: $4x+2y=0$, $v_2=(1,-2)$. $v_1\cdot v_2=0$ ✓. Normas $\sqrt5$:</p>
-      $$P=\frac1{\sqrt5}\begin{pmatrix}2&1\cr1&-2\end{pmatrix},$$
-      <p>$P^tAP=\operatorname{diag}(6,1)$ ($\det P=-1$; aquí no importa).</p></li>
-    <li>b) $N$ es triangular con valores propios $1,2$ distintos ⇒ diagonalizable (U p.163), con vectores $(1,0)$ y $(1,1)$, <b>no ortogonales</b>. No es diagonalizable ortogonalmente: si lo fuera, $N=P\Lambda P^t$ sería simétrica (E 5.27) y $N^t\neq N$.</li>
+    <li><p><b>a)</b> $A=A^t$ ⇒ diagonalizable con $P$ ortogonal (Teor. 5.8). <b>Polinomio:</b></p>
+$$|A-\lambda I|=(5-\lambda)(2-\lambda)-4=\lambda^2-7\lambda+10-4=\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1).$$</li>
+    <li><p><b>$L(6)$ y $L(1)$:</b></p>
+$$A-6I=\begin{pmatrix}-1&2\\2&-4\end{pmatrix}\xrightarrow{F_2+2F_1}\begin{pmatrix}-1&2\\0&0\end{pmatrix}:\ x=2y\Rightarrow v_1=(2,1);$$
+$$A-I=\begin{pmatrix}4&2\\2&1\end{pmatrix}\xrightarrow{F_2-\frac12F_1}\begin{pmatrix}4&2\\0&0\end{pmatrix}:\ y=-2x\Rightarrow v_2=(1,-2).$$
+<p>$v_1\cdot v_2=2-2=0$ ✓.</p></li>
+    <li><p><b>Normalizo</b> (normas $\sqrt5$):</p>
+$$P=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix}.$$
+<p>Comprobación: $Av_1=(10+2,\ 4+2)=(12,6)=6v_1$ y $Av_2=(5-4,\ 2-4)=(1,-2)=v_2$, luego $P^tAP=\operatorname{diag}(6,1)$. ($\det P=\frac{-4-1}5=-1$; aquí no importa.)</p></li>
+    <li><p><b>b)</b> $N$ es triangular: $|N-\lambda I|=(1-\lambda)(2-\lambda)$, valores $1,2$ distintos ⇒ diagonalizable (U p.163). Vectores:</p>
+$$N-I=\begin{pmatrix}0&1\\0&1\end{pmatrix}:\ y=0\Rightarrow(1,0);\qquad N-2I=\begin{pmatrix}-1&1\\0&0\end{pmatrix}:\ x=y\Rightarrow(1,1).$$
+<p>$(1,0)\cdot(1,1)=1\neq0$: <b>no ortogonales</b>.</p></li>
+    <li><p>No es diagonalizable ortogonalmente: si fuera $P^tNP=\Lambda$ con $P$ ortogonal, $N=P\Lambda P^t$ sería simétrica (E 5.27), y $n_{12}=1\neq0=n_{21}$.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> simétrica ⇒ siempre; no simétrica ⇒ nunca ortogonalmente (aunque sea diagonalizable).</div>
 </details>
@@ -1177,13 +1276,22 @@ $$A=6\,u_3u_3^t=6\cdot\frac16\begin{pmatrix}1\\1\\-2\end{pmatrix}\begin{pmatrix}
     <dt>Por dónde empiezo</dt><dd>Plano $n^\perp$ con Gram-Schmidt y vector $n$.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$A=nn^t$ con $n=(1,2,2)$: simétrica, rango $1$. Valores propios: $\lambda=9=n\cdot n$ (simple, vector $n$, pues $Ann^t n=nn^tn=9n$) y $\lambda=0$ doble (traza $9=9+0+0$ ✓).</li>
-    <li>$L(9)=\langle(1,2,2)\rangle$. $L(0)=\operatorname{Nuc}A$: $x+2y+2z=0$ (el plano ortogonal a $n$), $\dim=2=\alpha$. Base de parámetros: $u=(-2,1,0)$, $w=(-2,0,1)$, <b>no ortogonales</b> ($u\cdot w=4$).</li>
-    <li><p><b>Gram-Schmidt en $L(0)$:</b></p>
-      $$e_2=w-\frac{w\cdot u}{u\cdot u}u=(-2,0,1)-\frac45(-2,1,0)=\left(-\frac25,-\frac45,1\right)\sim(-2,-4,5).$$
-      <p>Control: $u\cdot e_2=4-4=0$; $n\cdot e_2=-2-8+10=0$ ✓.</p></li>
-    <li>Normas: $\|n\|=3$, $\|u\|=\sqrt5$, $\|e_2\|=\sqrt{45}=3\sqrt5$:
-      $$P=\begin{pmatrix}\frac13&-\frac2{\sqrt5}&-\frac2{3\sqrt5}\cr\frac23&\frac1{\sqrt5}&-\frac4{3\sqrt5}\cr\frac23&0&\frac5{3\sqrt5}\end{pmatrix},\qquad P^tAP=\operatorname{diag}(9,0,0),\ \det P=1.$$</li>
+    <li><p>$A=nn^t$ con $n=(1,2,2)$ (fila $i$ = $n_i\cdot(1,2,2)$): simétrica, de rango $1$. <b>Polinomio:</b> en $A-\lambda I$ hago $F_2-2F_1$ y $F_3-2F_1$ (no cambia el determinante):</p>
+$$\begin{vmatrix}1-\lambda&2&2\\2&4-\lambda&4\\2&4&4-\lambda\end{vmatrix}=\begin{vmatrix}1-\lambda&2&2\\2\lambda&-\lambda&0\\2\lambda&0&-\lambda\end{vmatrix}=\lambda^2\begin{vmatrix}1-\lambda&2&2\\2&-1&0\\2&0&-1\end{vmatrix}.$$
+<p>Desarrollo por la primera fila:</p>
+$$(1-\lambda)(1-0)-2(-2-0)+2(0+2)=1-\lambda+4+4=9-\lambda,\qquad|A-\lambda I|=\lambda^2(9-\lambda).$$
+<p>$\lambda=9$ simple, $\lambda=0$ doble (traza $9=9+0+0$ ✓).</p></li>
+    <li><p><b>$L(9)$:</b></p>
+$$A-9I=\begin{pmatrix}-8&2&2\\2&-5&4\\2&4&-5\end{pmatrix}\xrightarrow{F_1\leftrightarrow F_2}\begin{pmatrix}2&-5&4\\-8&2&2\\2&4&-5\end{pmatrix}\xrightarrow[F_3-F_1]{F_2+4F_1}\begin{pmatrix}2&-5&4\\0&-18&18\\0&9&-9\end{pmatrix}\xrightarrow{F_3+\frac12F_2}\begin{pmatrix}2&-5&4\\0&-18&18\\0&0&0\end{pmatrix}$$
+<p>$y=z$ y $2x=5y-4z=y$: con $y=2$, $L(9)=\langle(1,2,2)\rangle=\langle n\rangle$.</p></li>
+    <li><p><b>$L(0)=\operatorname{Nuc}A$:</b> las tres filas son múltiplos de $(1,2,2)$, queda $x+2y+2z=0$ (el plano ortogonal a $n$), $\dim=2=\alpha$. Con $y=\alpha$, $z=\beta$: $x=-2\alpha-2\beta$, base $u=(-2,1,0)$, $w=(-2,0,1)$. <b>No ortogonales:</b> $u\cdot w=4+0+0=4$.</p></li>
+    <li><p><b>Gram-Schmidt en $L(0)$</b>, con $w\cdot u=4$ y $u\cdot u=5$:</p>
+$$e_2=w-\frac{w\cdot u}{u\cdot u}u=(-2,0,1)-\frac45(-2,1,0)=\left(-2+\tfrac85,\,-\tfrac45,\,1\right)=\left(-\tfrac25,-\tfrac45,1\right)\sim(-2,-4,5).$$
+<p>Control: $u\cdot(-2,-4,5)=4-4+0=0$; $n\cdot(-2,-4,5)=-2-8+10=0$ ✓.</p></li>
+    <li><p><b>Normas:</b> $\|n\|=\sqrt{1+4+4}=3$, $\|u\|=\sqrt5$, $\|(-2,-4,5)\|=\sqrt{4+16+25}=\sqrt{45}=3\sqrt5$:</p>
+$$P=\begin{pmatrix}\frac13&-\frac2{\sqrt5}&-\frac2{3\sqrt5}\\\frac23&\frac1{\sqrt5}&-\frac4{3\sqrt5}\\\frac23&0&\frac5{3\sqrt5}\end{pmatrix}.$$</li>
+    <li><p><b>Comprobación.</b> $An=n(n^tn)=9n$; y para $x\perp n$, $Ax=n(n^tx)=0$, así que $Au=0$ y $A(-2,-4,5)^t=0$. Luego $P^tAP=\operatorname{diag}(9,0,0)$. Además</p>
+$$\begin{vmatrix}1&-2&-2\\2&1&-4\\2&0&5\end{vmatrix}=1(5-0)+2(10+8)-2(0-2)=5+36+4=45,\qquad\det P=\frac{45}{3\cdot\sqrt5\cdot3\sqrt5}=1.$$</li>
   </ol>
   <div class="recipe"><b>Receta:</b> $A=nn^t$ siempre tiene un único valor propio no nulo ($\|n\|^2$) y el plano $n^\perp$ como núcleo: la parte difícil es una base ortonormal de ese plano.</div>
 </details>
@@ -1201,17 +1309,24 @@ $$A=6\,u_3u_3^t=6\cdot\frac16\begin{pmatrix}1\\1\\-2\end{pmatrix}\begin{pmatrix}
     <dt>Por dónde empiezo</dt><dd>Normalizo el vector propio y construyo $A$ y $A^n$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>$L(1)$ está determinado.</b> $L(1)\perp L(10)=\langle(2,1,2)\rangle$ (U p.222) y $\dim L(1)=2$ (Teor. 5.7): $L(1)=\{2x+y+2z=0\}$.</li>
-    <li><p><b>Base ortonormal.</b> Base de parámetros del plano: $a=(-1,2,0)$, $b=(-1,0,1)$ (no ortogonales: $a\cdot b=1$). Gram-Schmidt:</p>
-      $$z=b-\frac{b\cdot a}{a\cdot a}a=(-1,0,1)-\frac15(-1,2,0)=\left(-\frac45,-\frac25,1\right)\sim(-4,-2,5).$$
-      <p>Normas: $\|(2,1,2)\|=3$, $\|a\|=\sqrt5$, $\|(-4,-2,5)\|=3\sqrt5$.</p>
-      $$P=\left(\frac{(2,1,2)}3\ \ \frac{(-1,2,0)}{\sqrt5}\ \ \frac{(-4,-2,5)}{3\sqrt5}\right),$$
-      <p>$\Lambda=\operatorname{diag}(10,1,1)$, $\det P=1$.</p></li>
-    <li><b>$A=P\Lambda P^t$.</b> Atajo: $u_2u_2^t+u_3u_3^t=I-u_1u_1^t$ (las tres $u_iu_i^t$ suman $PP^t=I$), así $A=10\,u_1u_1^t+(I-u_1u_1^t)=I+9u_1u_1^t=I+vv^t$ con $v=(2,1,2)$ (porque $9u_1u_1^t=vv^t$):
-      $$A=\begin{pmatrix}5&2&4\cr2&2&2\cr4&2&5\end{pmatrix}.$$ Comprobación: $A(2,1,2)^t=(20,10,20)=10(2,1,2)$; $|A-\lambda I|=-(\lambda-10)(\lambda-1)^2$.</li>
-    <li><p><b></p>
-      $$A^n=P\Lambda^nP^t=10^nu_1u_1^t+(I-u_1u_1^t)=I+\dfrac{10^n-1}9\,vv^t.$$
-      <p></b> Comprobación: $n=1$ da $A$; $n=0$ da $I$; coincide con $A^2,\dots,A^4$ calculadas directamente.</p></li>
+    <li><p><b>$L(1)$ está determinado.</b> $L(1)\perp L(10)=\langle(2,1,2)\rangle$ (U p.222) y $\dim L(1)=\alpha=2$ (Teor. 5.7): $L(1)$ es el plano</p>
+$$2x+y+2z=0.$$</li>
+    <li><p><b>Base del plano.</b> $a=(-1,2,0)$ y $b=(-1,0,1)$ cumplen la ecuación ($-2+2+0=0$, $-2+0+2=0$) y son independientes, pero no ortogonales: $a\cdot b=1$. Gram-Schmidt, con $b\cdot a=1$ y $a\cdot a=5$:</p>
+$$z=b-\frac{b\cdot a}{a\cdot a}a=(-1,0,1)-\frac15(-1,2,0)=\left(-\tfrac45,-\tfrac25,1\right)\sim(-4,-2,5).$$
+<p>Control: $2(-4)-2+10=0$ (está en el plano) y $a\cdot(-4,-2,5)=4-4+0=0$.</p></li>
+    <li><p><b>Normalizo:</b> $\|(2,1,2)\|=3$, $\|a\|=\sqrt5$, $\|(-4,-2,5)\|=\sqrt{16+4+25}=3\sqrt5$:</p>
+$$P=\begin{pmatrix}\frac23&-\frac1{\sqrt5}&-\frac4{3\sqrt5}\\\frac13&\frac2{\sqrt5}&-\frac2{3\sqrt5}\\\frac23&0&\frac5{3\sqrt5}\end{pmatrix},\qquad\Lambda=\operatorname{diag}(10,1,1).$$
+<p>$\det P=\frac1{45}\begin{vmatrix}2&-1&-4\\1&2&-2\\2&0&5\end{vmatrix}=\frac{2(10-0)+1(5+4)-4(0-4)}{45}=\frac{20+9+16}{45}=1.$</p></li>
+    <li><p><b>$A=P\Lambda P^t=10u_1u_1^t+u_2u_2^t+u_3u_3^t$.</b> Como $PP^t=I$, $u_1u_1^t+u_2u_2^t+u_3u_3^t=I$, luego $u_2u_2^t+u_3u_3^t=I-u_1u_1^t$ y</p>
+$$A=10u_1u_1^t+(I-u_1u_1^t)=I+9u_1u_1^t=I+vv^t,\qquad v=(2,1,2)\ \ (u_1=\tfrac v3).$$
+$$vv^t=\begin{pmatrix}2\\1\\2\end{pmatrix}\begin{pmatrix}2&1&2\end{pmatrix}=\begin{pmatrix}4&2&4\\2&1&2\\4&2&4\end{pmatrix},\qquad A=\begin{pmatrix}5&2&4\\2&2&2\\4&2&5\end{pmatrix}.$$</li>
+    <li><p><b>Comprobación:</b></p>
+$$A\begin{pmatrix}2\\1\\2\end{pmatrix}=\begin{pmatrix}10+2+8\\4+2+4\\8+2+10\end{pmatrix}=10\begin{pmatrix}2\\1\\2\end{pmatrix},\qquad A\begin{pmatrix}-1\\2\\0\end{pmatrix}=\begin{pmatrix}-5+4\\-2+4\\-4+4\end{pmatrix}=\begin{pmatrix}-1\\2\\0\end{pmatrix}.$$</li>
+    <li><p><b>Potencias.</b> $A^n=P\Lambda^nP^t$ (los $P^tP=I$ intermedios se cancelan), y con el mismo atajo:</p>
+$$A^n=10^nu_1u_1^t+(I-u_1u_1^t)=I+(10^n-1)\,u_1u_1^t=I+\frac{10^n-1}9\,vv^t.$$
+<p>Con $c=\frac{10^n-1}9$:</p>
+$$A^n=\begin{pmatrix}1+4c&2c&4c\\2c&1+c&2c\\4c&2c&1+4c\end{pmatrix}.$$
+<p>Control: $n=0$ da $c=0$ e $I$; $n=1$ da $c=1$ y $A$; coincide con $A^2,\dots,A^4$ calculadas directamente.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> en una simétrica, conocer los subespacios propios de todos los valores menos uno basta: el que falta es el complemento ortogonal. Después $A=\sum\lambda_iu_iu_i^t$ y $A^n=\sum\lambda_i^nu_iu_i^t$.</div>
   <p><b>Error típico:</b> escribir $A=P\Lambda P^{-1}$ con $P$ de columnas $(2,1,2),(-1,2,0),(-1,0,1)$ (no ortogonales) y luego «trasponer» en lugar de invertir: solo vale $P^{-1}=P^t$ si $P$ es ortogonal.</p>
