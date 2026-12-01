@@ -57,15 +57,16 @@ def indexar(ruta):
     ents = [['tema', '', url, titulo, limpiar_latex(texto_plano(desc.group(1)))[:200] if desc else '', '']]
     # apartados: texto hasta el siguiente encabezado
     heads = list(re.finditer(r'<h([23])(?: id="([^"]+)")?[^>]*>(.*?)</h\1>', main, re.S))
-    ancla = ''
+    # destinos: assets/resumen.js da id «bq-sN» a los h2/h3 sin id y «bq-cN» a las cajas (.box) sin id, en orden de documento
+    n_head = {m.start(): i for i, m in enumerate(re.finditer(r'<h[23]\b', main))}
+    n_box = {m.start(): i for i, m in enumerate(re.finditer(r'<\w+\b[^>]*\sclass="(?:[^"]*\s)?box(?:\s[^"]*)?"', main))}
     for i, m in enumerate(heads):
-        if m.group(1) == '2' and m.group(2):
-            ancla = m.group(2)
         t = limpiar_latex(re.sub(r'^\S{1,2}\s', '', texto_plano(m.group(3)))) if re.match(r'<span class="n">', m.group(3)) else limpiar_latex(texto_plano(m.group(3)))
         fin = heads[i + 1].start() if i + 1 < len(heads) else len(main)
         cuerpo = limpiar_latex(texto_plano(main[m.end():fin]))[:200]
         if t:
-            ents.append(['sec', '', url + ('#' + ancla if ancla else ''), t, cuerpo, ''])
+            hid = re.search(r'\sid="([^"]+)"', main[m.start():main.index('>', m.start())])
+            ents.append(['sec', '', url + '#' + (hid.group(1) if hid else 'bq-s%d' % n_head[m.start()]), t, cuerpo, ''])
     # cajas
     pos_heads = [(m.start(), m.group(2)) for m in heads if m.group(1) == '2' and m.group(2)]
     def ancla_en(pos):
@@ -74,10 +75,10 @@ def indexar(ruta):
             if p < pos:
                 a = i
         return a
-    for m in re.finditer(r'<div class="box (\w+)"><span class="h">(.*?)</span>(.*?)</div>', main, re.S):
+    for m in re.finditer(r'<div class="box (\w+)"[^>]*><span class="h">(.*?)</span>(.*?)</div>', main, re.S):
+        mi = re.search(r'\sid="([^"]+)"', main[m.start():main.index('>', m.start())])
         t = limpiar_latex(texto_plano(m.group(2)))
-        a = ancla_en(m.start())
-        ents.append(['caja', m.group(1), url + ('#' + a if a else ''), t, limpiar_latex(texto_plano(m.group(3)))[:200],
+        ents.append(['caja', m.group(1), url + '#' + (mi.group(1) if mi else 'bq-c%d' % n_box[m.start()]), t, limpiar_latex(texto_plano(m.group(3)))[:200],
                      ' '.join(formulas_de(m.group(3)))[:160]])
     # ejercicios (tarjetas article.ejer; los antiguos details.sol también)
     for m in re.finditer(r'<article class="ejer"(?: id="([^"]+)")?[^>]*>(.*?)</article>', main, re.S):

@@ -127,3 +127,37 @@
     window.addEventListener('beforeprint', function () { d.querySelectorAll('details.sol').forEach(function (x) { x.open = true; }); ocultarNotasDeFuentes(); });
   });
 })();
+
+/* Destinos del buscador (herramientas/construir_busqueda.py): id «bq-sN» a los h2/h3 y «bq-cN» a las cajas sin id, por orden de documento.
+   window.bqDestino(t) abre los desplegables, coloca el destino sin animación (se repite mientras el diseño cambia) y lo marca con .bq-hit. */
+(function () {
+  var d = document;
+  function ready(f) { d.readyState !== 'loading' ? f() : d.addEventListener('DOMContentLoaded', f); }
+  function destaca(t) {
+    [].forEach.call(d.querySelectorAll('.bq-hit'), function (x) { x.classList.remove('bq-hit'); });
+    void t.offsetWidth; t.classList.add('bq-hit');
+    setTimeout(function () { t.classList.remove('bq-hit'); }, 3500);
+  }
+  window.bqDestino = function (t) {
+    for (var p = t.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    if (t.tagName === 'DETAILS') t.open = true;
+    else if (t.tagName === 'ARTICLE' && t.classList.contains('ejer')) { var sl = t.querySelector(':scope > details.sol'); if (sl) sl.open = true; }
+    var movido = false, parar = function () { movido = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, parar, { once: true, passive: true }); });
+    var lleva = function (marca) { if (movido) return; t.scrollIntoView({ block: 'start', behavior: 'instant' }); if (marca === true) destaca(t); };
+    lleva(true); setTimeout(lleva, 150); setTimeout(lleva, 700);
+    if (d.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(lleva, 100); });
+  };
+  function destino() { var h = location.hash; return h.length > 1 ? d.getElementById(decodeURIComponent(h.slice(1))) : null; }
+  ready(function () {
+    var main = d.querySelector('main');
+    if (main) {
+      [].forEach.call(main.querySelectorAll('h2,h3'), function (x, i) { if (!x.id) x.id = 'bq-s' + i; });
+      [].forEach.call(main.querySelectorAll('.box'), function (x, i) { if (!x.id) x.id = 'bq-c' + i; });
+    }
+    /* con la capa pedagógica (html.pilot) el hash lo gestiona pedagogia.js, que antes cambia de pestaña */
+    if (d.documentElement.classList.contains('pilot')) return;
+    var ir = function () { var t = destino(); if (t) window.bqDestino(t); };
+    ir(); window.addEventListener('hashchange', ir);
+  });
+})();

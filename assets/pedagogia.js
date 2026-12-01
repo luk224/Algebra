@@ -69,12 +69,13 @@
       return true;
     }
     setV('todo');
-    if (location.hash && irA(location.hash)) setTimeout(function () { var e = d.getElementById(decodeURIComponent(location.hash.slice(1))); if (e) e.scrollIntoView(); }, 50);
+    function lleva() { var e = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && window.bqDestino) window.bqDestino(e); }
+    if (location.hash && irA(location.hash)) lleva();
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (a && a.getAttribute('href').length > 1) irA(a.getAttribute('href'));
     });
-    window.addEventListener('hashchange', function () { irA(location.hash); });
+    window.addEventListener('hashchange', function () { if (irA(location.hash)) lleva(); });
 
     /* al imprimir se abren las ampliaciones plegadas */
     window.addEventListener('beforeprint', function () { d.querySelectorAll('details.ampl').forEach(function (x) { x.open = true; }); });
