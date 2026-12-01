@@ -38,26 +38,44 @@
           Valores y vectores propios de la matriz.
   - pasos:
     - |-
-      <b>Qué se pide.</b> «Suma de cuadrados» = sin término cruzado = matriz diagonal = forma canónica (Def. 6.10). Hay que dar una base $B'$ tal que $P^tAP$ sea diagonal; sirve la ortonormal de vectores propios.
+      <p><b>Qué se pide.</b> «Suma de cuadrados» significa «sin término cruzado», es decir, matriz diagonal: una forma canónica (Def. 6.10). Busco una base $B'$ en la que $P^tAP$ sea diagonal; sirve la base ortonormal de vectores propios de $A$, que existe porque $A$ es simétrica (tema 5.3).</p>
     - |-
-      <p><b>Matriz.</b> $a_{11}=a_{22}=1$ y $4x_1x_2\Rightarrow a_{12}=a_{21}=2$:</p>
-            $$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}.$$
-            <p>Comprobación: $X^tAX=x_1^2+4x_1x_2+x_2^2$ ✓.</p>
+      <p><b>Matriz.</b> Los coeficientes de los cuadrados van a la diagonal y el término cruzado $4x_1x_2$ se reparte a medias entre $a_{12}$ y $a_{21}$:</p>
+      $$a_{11}=1,\qquad a_{22}=1,\qquad a_{12}=a_{21}=\frac42=2\quad\Longrightarrow\quad A=\begin{pmatrix}1&2\\2&1\end{pmatrix}.$$
+      <p>Compruebo que da la forma de partida:</p>
+      $$X^tAX=(x_1\ \ x_2)\begin{pmatrix}x_1+2x_2\\2x_1+x_2\end{pmatrix}=x_1^2+2x_1x_2+2x_1x_2+x_2^2=x_1^2+4x_1x_2+x_2^2.\ ✓$$
     - |-
-      <p><b>Valores propios.</b></p>
-            $$|A-\lambda I|=(1-\lambda)^2-4=\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1):$$
-            <p>$\lambda=-1$ y $\lambda=3$.</p>
+      <p><b>Polinomio característico.</b></p>
+      $$|A-\lambda I|=\begin{vmatrix}1-\lambda&2\\2&1-\lambda\end{vmatrix}=(1-\lambda)^2-2\cdot2=\lambda^2-2\lambda+1-4=\lambda^2-2\lambda-3.$$
+      <p>Raíces:</p>
+      $$\lambda=\frac{2\pm\sqrt{4+12}}2=\frac{2\pm4}2\quad\Longrightarrow\quad\lambda_1=-1,\qquad\lambda_2=3.$$
     - |-
-      <b>Vectores propios.</b> $\lambda=-1$: $(A+I)X=0\iff x_1+x_2=0$, $v_1=(1,-1)$. $\lambda=3$: $(A-3I)X=0\iff x_1=x_2$, $v_2=(1,1)$.
+      <p><b>Vector propio de $\lambda_1=-1$.</b> Resuelvo $(A+I)X=0$:</p>
+      $$\begin{pmatrix}2&2\\2&2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff 2x_1+2x_2=0\iff x_1=-x_2.$$
+      <p>Con $x_2=-1$: $v_1=(1,-1)$.</p>
     - |-
-      <p><b>Ortonormalizar.</b> $v_1\cdot v_2=1-1=0$: ya son ortogonales (valores propios distintos). Sólo se normaliza ($\|v_i\|=\sqrt2$): $B'=\big\{\tfrac1{\sqrt2}(1,-1),\ \tfrac1{\sqrt2}(1,1)\big\}$,</p>
-            $$P=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.$$
+      <p><b>Vector propio de $\lambda_2=3$.</b> Resuelvo $(A-3I)X=0$:</p>
+      $$\begin{pmatrix}-2&2\\2&-2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff -2x_1+2x_2=0\iff x_1=x_2.$$
+      <p>Con $x_2=1$: $v_2=(1,1)$.</p>
     - |-
-      <b>Expresión en $B'$.</b> $P$ es ortogonal, luego $P^tAP=\operatorname{diag}(-1,3)$ y, con coordenadas $(x_1',x_2')$ respecto de $B'$, $Q=-x_1'^2+3x_2'^2$. Control: $Q(1,1)=6$, y $(1,1)=\sqrt2\,u_2$ tiene coordenadas $(0,\sqrt2)$: $3\cdot2=6$ ✓.
+      <p><b>Ortonormalizar.</b> Al ser valores propios distintos de una matriz simétrica, $v_1$ y $v_2$ ya son ortogonales; lo compruebo y calculo las normas:</p>
+      $$v_1\cdot v_2=1\cdot1+(-1)\cdot1=0,\qquad\|v_1\|=\|v_2\|=\sqrt{1^2+1^2}=\sqrt2.$$
+      <p>Solo hay que dividir por la norma:</p>
+      $$B'=\Big\{u_1=\tfrac1{\sqrt2}(1,-1),\ u_2=\tfrac1{\sqrt2}(1,1)\Big\},\qquad P=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.$$
     - |-
-      <b>Clasificación (comentario).</b> Un coeficiente negativo y uno positivo: <b>indefinida</b> ($Q(1,-1)=-2&lt;0$, $Q(1,1)=6>0$).
+      <p><b>Comprobación de $P^tAP$.</b> Primero $AP$ (fila de $A$ por columna de $P$):</p>
+      $$AP=\frac1{\sqrt2}\begin{pmatrix}1\cdot1+2\cdot(-1)&1\cdot1+2\cdot1\\2\cdot1+1\cdot(-1)&2\cdot1+1\cdot1\end{pmatrix}=\frac1{\sqrt2}\begin{pmatrix}-1&3\\1&3\end{pmatrix},$$
+      $$P^tAP=\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}\begin{pmatrix}-1&3\\1&3\end{pmatrix}=\frac12\begin{pmatrix}-1-1&3-3\\-1+1&3+3\end{pmatrix}=\begin{pmatrix}-1&0\\0&3\end{pmatrix}.$$
     - |-
-      <b>Comprobación alternativa</b> (completando cuadrados): $Q=(x_1+2x_2)^2-3x_2^2$, otra forma canónica con coeficientes $1,-3$: de nuevo un $+$ y un $-$ (ley de inercia).
+      <p><b>Expresión en $B'$.</b> Con $(x_1',x_2')$ las coordenadas respecto de $B'$, la matriz de $Q$ es $P^tAP$:</p>
+      $$\boxed{Q=-x_1'^2+3x_2'^2}\qquad\text{en la base }B'=\Big\{\tfrac1{\sqrt2}(1,-1),\ \tfrac1{\sqrt2}(1,1)\Big\}.$$
+      <p>Control: $Q(1,1)=1+1+4=6$, y $(1,1)=\sqrt2\,u_2$ tiene coordenadas $(0,\sqrt2)$ en $B'$: $-0+3\cdot2=6$ ✓.</p>
+    - |-
+      <b>Clasificación (comentario).</b> Un coeficiente negativo y uno positivo: <b>indefinida</b> ($Q(1,-1)=1+1-4=-2&lt;0$, $Q(1,1)=6>0$).
+    - |-
+      <p><b>Comprobación alternativa</b> (completando cuadrados): agrupo lo que tiene $x_1$ y completo el cuadrado de $x_1+2x_2$:</p>
+      $$x_1^2+4x_1x_2+x_2^2=(x_1^2+4x_1x_2+4x_2^2)-4x_2^2+x_2^2=(x_1+2x_2)^2-3x_2^2.$$
+      <p>Otra forma canónica, con coeficientes $1$ y $-3$: de nuevo un $+$ y un $-$ (ley de inercia).</p>
   - receta: |-
       forma canónica: $A$ simétrica → valores propios → un vector propio por cada uno → <b>normalizar</b> (y Gram-Schmidt dentro de un subespacio propio doble) → $Q=\sum\lambda_ix_i'^2$.
   - error: |-
@@ -103,24 +121,44 @@
           Matriz, valores propios, signos.
   - pasos:
     - |-
-      <p><b>Matriz.</b> $a_{ij}$ = coeficiente de $x_iy_j$:</p>
-            $$A=\begin{pmatrix}1&-2\\-2&3\end{pmatrix},$$
-            <p>simétrica, luego $Q(x)=f(x,x)=x_1^2-4x_1x_2+3x_2^2$.</p>
+      <p><b>Matriz.</b> $a_{ij}$ es el coeficiente de $x_iy_j$ en $f$:</p>
+      $$a_{11}=1,\quad a_{12}=-2,\quad a_{21}=-2,\quad a_{22}=3\quad\Longrightarrow\quad A=\begin{pmatrix}1&-2\\-2&3\end{pmatrix}.$$
+      <p>Es simétrica, luego es también la matriz de $Q$, y $Q(x)=f(x,x)=x_1^2-2x_1x_2-2x_2x_1+3x_2^2=x_1^2-4x_1x_2+3x_2^2$.</p>
     - |-
-      <p><b>A) Valores propios.</b></p>
-            $$|A-\lambda I|=(1-\lambda)(3-\lambda)-4=\lambda^2-4\lambda-1=0\Rightarrow\lambda=\dfrac{4\pm\sqrt{20}}2=2\pm\sqrt5.$$
+      <p><b>A) Polinomio característico.</b></p>
+      $$|A-\lambda I|=\begin{vmatrix}1-\lambda&-2\\-2&3-\lambda\end{vmatrix}=(1-\lambda)(3-\lambda)-(-2)(-2)=3-4\lambda+\lambda^2-4=\lambda^2-4\lambda-1.$$
+      <p>Raíces:</p>
+      $$\lambda=\frac{4\pm\sqrt{16+4}}2=\frac{4\pm2\sqrt5}2=2\pm\sqrt5\quad\Longrightarrow\quad\lambda_1=2-\sqrt5,\qquad\lambda_2=2+\sqrt5.$$
     - |-
-      <b>Vectores propios.</b> De la primera fila de $(A-\lambda I)X=0$: $(1-\lambda)x_1-2x_2=0$, luego $v=(2,\,1-\lambda)$: $v_1=(2,\,-1+\sqrt5)$ para $\lambda_1=2-\sqrt5$ y $v_2=(2,\,-1-\sqrt5)$ para $\lambda_2=2+\sqrt5$. Control: $v_1\cdot v_2=4+(\sqrt5-1)(-1-\sqrt5)=4+(1-5)=0$ ✓ (ortogonales).
+      <p><b>Vector propio de $\lambda_1=2-\sqrt5$.</b> Como $1-\lambda_1=-1+\sqrt5$ y $3-\lambda_1=1+\sqrt5$:</p>
+      $$(A-\lambda_1I)X=0:\quad\begin{pmatrix}-1+\sqrt5&-2\\-2&1+\sqrt5\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.$$
+      <p>La matriz tiene rango 1 (su determinante es 0), basta la 1.ª ecuación: $(\sqrt5-1)x_1-2x_2=0$. Con $x_1=2$, $x_2=\sqrt5-1$:</p>
+      $$v_1=(2,\ -1+\sqrt5).$$
+      <p>Compruebo la 2.ª ecuación: $-2\cdot2+(1+\sqrt5)(\sqrt5-1)=-4+(5-1)=0$ ✓.</p>
     - |-
-      <b>Normalizar:</b> $\|v_{1}\|^2=4+(\sqrt5-1)^2=10-2\sqrt5$, $\|v_2\|^2=10+2\sqrt5$; $P=(u_1\ u_2)$ ortogonal.
+      <p><b>Vector propio de $\lambda_2=2+\sqrt5$.</b> Ahora $1-\lambda_2=-1-\sqrt5$ y $3-\lambda_2=1-\sqrt5$:</p>
+      $$(A-\lambda_2I)X=0:\quad\begin{pmatrix}-1-\sqrt5&-2\\-2&1-\sqrt5\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.$$
+      <p>1.ª ecuación: $(-1-\sqrt5)x_1-2x_2=0$. Con $x_1=2$, $x_2=-1-\sqrt5$:</p>
+      $$v_2=(2,\ -1-\sqrt5).$$
+      <p>2.ª ecuación: $-4+(1-\sqrt5)(-1-\sqrt5)=-4+(5-1)=0$ ✓.</p>
     - |-
-      <b>Expresión canónica:</b> $Q=(2-\sqrt5)\,x_1'^2+(2+\sqrt5)\,x_2'^2$ (en las coordenadas de la base $\{u_1,u_2\}$).
+      <p><b>Ortogonalidad y normas.</b> Valores propios distintos de una simétrica dan vectores ortogonales; lo compruebo:</p>
+      $$v_1\cdot v_2=2\cdot2+(\sqrt5-1)(-1-\sqrt5)=4-\big((\sqrt5)^2-1^2\big)=4-4=0.$$
+      $$\|v_1\|^2=4+(\sqrt5-1)^2=4+5-2\sqrt5+1=10-2\sqrt5,\qquad\|v_2\|^2=4+(\sqrt5+1)^2=10+2\sqrt5.$$
+      <p>Base ortonormal $u_1=v_1/\sqrt{10-2\sqrt5}$, $u_2=v_2/\sqrt{10+2\sqrt5}$; $P=(u_1\ u_2)$ es ortogonal y $P^tAP=\operatorname{diag}(\lambda_1,\lambda_2)$.</p>
     - |-
-      <b>B) Clasificación.</b> $\sqrt5>2$ (pues $5>4$) $\Rightarrow$ $2-\sqrt5&lt;0&lt;2+\sqrt5$: valores propios de ambos signos $\Rightarrow$ <b>indefinida</b>.
+      <p><b>Expresión canónica</b> (coordenadas $(x_1',x_2')$ en la base $\{u_1,u_2\}$):</p>
+      $$\boxed{Q=(2-\sqrt5)\,x_1'^2+(2+\sqrt5)\,x_2'^2}$$
     - |-
-      <b>Atajo sin raíces</b> (2×2): $|A|=\lambda_1\lambda_2=3-4=-1&lt;0\Rightarrow$ signos opuestos. <b>Con vectores:</b> $Q(1,0)=1>0$ y $Q(2,1)=4-8+3=-1&lt;0$. Signatura 1, rango 2.
+      <p><b>B) Clasificación.</b> Comparo $\sqrt5$ con $2$:</p>
+      $$5>4\Rightarrow\sqrt5>2\Rightarrow 2-\sqrt5&lt;0&lt;2+\sqrt5.$$
+      <p>Hay un valor propio negativo y otro positivo $\Rightarrow$ <b>indefinida</b> (Def. 6.7). Signatura 1, rango 2.</p>
     - |-
-      <b>Comprobación alternativa:</b> $Q=(x_1-2x_2)^2-x_2^2$ (expandir: $x_1^2-4x_1x_2+4x_2^2-x_2^2$ ✓), forma canónica $y_1^2-y_2^2$: un $+$ y un $-$.
+      <b>Atajo sin raíces</b> (2×2): $|A|=\lambda_1\lambda_2=3-4=-1&lt;0\Rightarrow$ signos opuestos. <b>Con vectores:</b> $Q(1,0)=1>0$ y $Q(2,1)=4-8+3=-1&lt;0$.
+    - |-
+      <p><b>Comprobación alternativa</b> (completando cuadrados):</p>
+      $$x_1^2-4x_1x_2+3x_2^2=(x_1^2-4x_1x_2+4x_2^2)-4x_2^2+3x_2^2=(x_1-2x_2)^2-x_2^2,$$
+      <p>forma canónica $y_1^2-y_2^2$: un $+$ y un $-$, como antes.</p>
   - receta: |-
       con valores propios irracionales se sigue igual; el vector propio sale de una sola fila de $A-\lambda I$ (en 2×2 la otra es proporcional porque $|A-\lambda I|=0$). Para clasificar basta el signo de $|A|$.
   - error: |-
@@ -165,25 +203,41 @@
           Valores propios y Gram-Schmidt.
   - pasos:
     - |-
-      <p><b>Matriz.</b> No hay cuadrados (diagonal nula) y cada cruzado $2x_ix_j$ da $a_{ij}=a_{ji}=1$:</p>
-            $$A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.$$
+      <p><b>Matriz.</b> No hay cuadrados (diagonal nula) y cada cruzado $2x_ix_j$ se reparte a medias, $a_{ij}=a_{ji}=\frac22=1$:</p>
+      $$A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.$$
     - |-
-      <p><b>Polinomio característico.</b> Sumando las tres columnas a la primera, ésta queda $(2-\lambda)(1,1,1)^t$; restando luego la primera fila a las otras dos:</p>
-            $$|A-\lambda I|=(2-\lambda)\begin{vmatrix}1&1&1\\0&-\lambda-1&0\\0&0&-\lambda-1\end{vmatrix}=(2-\lambda)(\lambda+1)^2.$$
-            <p>Valores propios: $\lambda=-1$ (doble) y $\lambda=2$ (simple).</p>
+      <p><b>Polinomio característico.</b> Sumo las columnas 2.ª y 3.ª a la 1.ª ($C_1\to C_1+C_2+C_3$, no cambia el determinante); la 1.ª columna queda $(2-\lambda)(1,1,1)^t$ y saco el factor $2-\lambda$:</p>
+      $$|A-\lambda I|=\begin{vmatrix}-\lambda&1&1\\1&-\lambda&1\\1&1&-\lambda\end{vmatrix}=\begin{vmatrix}2-\lambda&1&1\\2-\lambda&-\lambda&1\\2-\lambda&1&-\lambda\end{vmatrix}=(2-\lambda)\begin{vmatrix}1&1&1\\1&-\lambda&1\\1&1&-\lambda\end{vmatrix}.$$
+      <p>Ahora $F_2\to F_2-F_1$ y $F_3\to F_3-F_1$; queda triangular:</p>
+      $$(2-\lambda)\begin{vmatrix}1&1&1\\0&-\lambda-1&0\\0&0&-\lambda-1\end{vmatrix}=(2-\lambda)(\lambda+1)^2.$$
+      <p>Valores propios: $\lambda=-1$ (doble) y $\lambda=2$ (simple).</p>
     - |-
-      <p><b>A) Subespacios propios.</b> $\lambda=-1$: $A+I$ es la matriz de unos, de rango 1: una sola ecuación, $L_{-1}:\ x_1+x_2+x_3=0$ (dimensión 2, igual a la multiplicidad). $\lambda=2$:</p>
-            $$A-2I=\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}$$
-            <p>tiene rango 2 (las filas suman 0):</p>
-            $$L_2:\ \begin{cases}-2x_1+x_2+x_3=0\\x_1-2x_2+x_3=0\end{cases},$$
-            <p>es decir, $L_2=\langle(1,1,1)\rangle$.</p>
+      <p><b>A) Subespacio propio de $\lambda=-1$.</b></p>
+      $$A+I=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},\qquad\operatorname{rang}(A+I)=1.$$
+      <p>Las tres ecuaciones son la misma:</p>
+      $$L_{-1}:\ x_1+x_2+x_3=0,\qquad\dim L_{-1}=3-1=2\ (=\text{multiplicidad}).$$
     - |-
-      <p><b>B) Base ortonormal.</b> En $L_2$: $u_3=\tfrac1{\sqrt3}(1,1,1)$. En $L_{-1}$, una base es $w_1=(1,0,-1)$, $w_2=(0,1,-1)$, pero <b>no son ortogonales</b> ($w_1\cdot w_2=1$): aquí el tema 5.3 no basta (sólo da ortogonalidad entre subespacios propios <b>distintos</b>). Gram-Schmidt dentro de $L_{-1}$: $e_1=w_1$,</p>
-            $$e_2=w_2-\dfrac{w_2\cdot e_1}{e_1\cdot e_1}e_1=(0,1,-1)-\tfrac12(1,0,-1)=\big(-\tfrac12,1,-\tfrac12\big)\propto(-1,2,-1)$$
-            <p>(sigue en $L_{-1}$: $-1+2-1=0$ ✓). Normalizando: $u_1=\tfrac1{\sqrt2}(1,0,-1)$, $u_2=\tfrac1{\sqrt6}(-1,2,-1)$. Ambos son ortogonales a $u_3$ automáticamente.</p>
+      <p><b>A) Subespacio propio de $\lambda=2$.</b> Escalono $A-2I$ (intercambio $F_1\leftrightarrow F_2$ para tener pivote 1):</p>
+      $$\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}\underset{F_1\leftrightarrow F_2}{\sim}\begin{pmatrix}1&-2&1\\-2&1&1\\1&1&-2\end{pmatrix}\underset{\substack{F_2\to F_2+2F_1\\F_3\to F_3-F_1}}{\sim}\begin{pmatrix}1&-2&1\\0&-3&3\\0&3&-3\end{pmatrix}\underset{F_3\to F_3+F_2}{\sim}\begin{pmatrix}1&-2&1\\0&-3&3\\0&0&0\end{pmatrix}.$$
+      <p>Rango 2, luego dos ecuaciones:</p>
+      $$L_2:\ \begin{cases}x_1-2x_2+x_3=0\\x_2-x_3=0\end{cases}$$
+      <p>De la 2.ª, $x_2=x_3$; en la 1.ª, $x_1=2x_3-x_3=x_3$. Así $L_2=\langle(1,1,1)\rangle$.</p>
     - |-
-      <b>Matriz de paso ortogonal:</b>
-          $$P=\begin{pmatrix}\frac1{\sqrt2}&-\frac1{\sqrt6}&\frac1{\sqrt3}\\[2pt]0&\frac2{\sqrt6}&\frac1{\sqrt3}\\[2pt]-\frac1{\sqrt2}&-\frac1{\sqrt6}&\frac1{\sqrt3}\end{pmatrix},\qquad P^tP=I,\qquad P^tAP=\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&2\end{pmatrix}.$$
+      <p><b>B) Base ortonormal de $L_2$.</b></p>
+      $$\|(1,1,1)\|=\sqrt3\quad\Longrightarrow\quad u_3=\tfrac1{\sqrt3}(1,1,1).$$
+    - |-
+      <p><b>B) Base ortonormal de $L_{-1}$.</b> Dos soluciones independientes de $x_1+x_2+x_3=0$: $w_1=(1,0,-1)$, $w_2=(0,1,-1)$. <b>No son ortogonales</b>:</p>
+      $$w_1\cdot w_2=0+0+1=1\neq0.$$
+      <p>(El tema 5.3 solo garantiza ortogonalidad entre subespacios propios <b>distintos</b>.) Aplico Gram-Schmidt dentro de $L_{-1}$: $e_1=w_1$ y</p>
+      $$e_2=w_2-\frac{w_2\cdot e_1}{e_1\cdot e_1}e_1=(0,1,-1)-\frac12(1,0,-1)=\Big(-\frac12,\ 1,\ -\frac12\Big),$$
+      <p>que multiplico por 2: $e_2'=(-1,2,-1)$ (sigue en $L_{-1}$: $-1+2-1=0$ ✓; y $e_1\cdot e_2'=-1+0+1=0$ ✓). Normalizo:</p>
+      $$\|e_1\|=\sqrt2,\quad\|e_2'\|=\sqrt{1+4+1}=\sqrt6\quad\Longrightarrow\quad u_1=\tfrac1{\sqrt2}(1,0,-1),\quad u_2=\tfrac1{\sqrt6}(-1,2,-1).$$
+      <p>$u_1$ y $u_2$ son ortogonales a $u_3$ por estar en subespacios propios distintos (comprobación: $1+0-1=0$, $-1+2-1=0$).</p>
+    - |-
+      <p><b>Matriz de paso ortogonal</b> (columnas $u_1,u_2,u_3$):</p>
+      $$P=\begin{pmatrix}\frac1{\sqrt2}&-\frac1{\sqrt6}&\frac1{\sqrt3}\\[2pt]0&\frac2{\sqrt6}&\frac1{\sqrt3}\\[2pt]-\frac1{\sqrt2}&-\frac1{\sqrt6}&\frac1{\sqrt3}\end{pmatrix}.$$
+      <p>Sus columnas son ortonormales, luego $P^tP=I$; y como cada columna es vector propio, $AP=P\,\operatorname{diag}(-1,-1,2)$, de donde</p>
+      $$P^tAP=\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&2\end{pmatrix}.$$
     - |-
       <b>Forma canónica y clase.</b> $Q=-x_1'^2-x_2'^2+2x_3'^2$: $\operatorname{sig}=1$, $\operatorname{rang}=3$ $\Rightarrow$ <b>indefinida</b>.
   - receta: |-
@@ -225,16 +279,21 @@
           Sustituir $a=-1$ y estudiar los valores propios o menores.
   - pasos:
     - |-
-      <p><b>Con $a=-1$:</b> $Q=-x_1^2-2x_1x_2-x_2^2-2x_3^2$, de matriz</p>
-            $$A=\begin{pmatrix}-1&-1&0\\-1&-1&0\\0&0&-2\end{pmatrix}.$$
+      <p><b>Sustituyo $a=-1$.</b> Los coeficientes quedan $a=-1$, $2a=-2$, $a-1=-2$:</p>
+      $$Q=-x_1^2-2x_1x_2-x_2^2-2x_3^2.$$
+      <p>El cruzado $-2x_1x_2$ se reparte: $a_{12}=a_{21}=-1$; no hay cruzados con $x_3$:</p>
+      $$A=\begin{pmatrix}-1&-1&0\\-1&-1&0\\0&0&-2\end{pmatrix}.$$
     - |-
-      <p><b>Valores propios.</b> Es diagonal por bloques:</p>
-            $$|A-\lambda I|=\big[(-1-\lambda)^2-1\big](-2-\lambda)=(\lambda^2+2\lambda)(-2-\lambda)=-\lambda(\lambda+2)^2.$$
-            <p>Raíces: $\lambda=0$ (simple) y $\lambda=-2$ (doble).</p>
+      <p><b>Polinomio característico.</b> Desarrollo por la 3.ª fila (solo tiene el término de la diagonal):</p>
+      $$|A-\lambda I|=(-2-\lambda)\begin{vmatrix}-1-\lambda&-1\\-1&-1-\lambda\end{vmatrix}=(-2-\lambda)\big[(\lambda+1)^2-1\big]=(-2-\lambda)(\lambda^2+2\lambda).$$
+      $$=(-2-\lambda)\,\lambda\,(\lambda+2)=-\lambda(\lambda+2)^2.$$
+      <p>Raíces: $\lambda=0$ (simple) y $\lambda=-2$ (doble).</p>
     - |-
-      <b>Clasificación.</b> Todos $\le0$ y uno es 0 $\Rightarrow$ <b>semidefinida negativa</b>: <b>B cierta, A falsa</b>. (A se descarta enseguida: $Q(e_1)=a_{11}=-1&lt;0$.)
+      <b>Clasificación.</b> Todos los valores propios son $\le0$ y uno es $0$ $\Rightarrow$ <b>semidefinida negativa</b> (Def. 6.7): <b>B cierta, A falsa</b>. (A se descarta enseguida: $Q(e_1)=a_{11}=-1&lt;0$.)
     - |-
-      <b>Comprobación directa:</b> $Q=-(x_1+x_2)^2-2x_3^2\le0$ y $Q(1,-1,0)=0$ con $(1,-1,0)\neq0$.
+      <p><b>Comprobación directa:</b></p>
+      $$Q=-(x_1^2+2x_1x_2+x_2^2)-2x_3^2=-(x_1+x_2)^2-2x_3^2\le0,$$
+      <p>y $Q(1,-1,0)=-0-0=0$ con $(1,-1,0)\neq0$.</p>
     - |-
       <b>Con invariantes:</b> forma canónica $-2y_1^2-2y_2^2$; $\operatorname{rang}=2&lt;3$ y $\operatorname{sig}=0$ $\Rightarrow$ SN.
   - receta: |-
@@ -283,31 +342,39 @@
           Sylvester o valores propios.
   - pasos:
     - |-
+      <p><b>Matriz.</b> Diagonal $1,2,2$; el cruzado $4x_2x_3$ se reparte: $a_{23}=a_{32}=2$; no hay cruzados con $x_1$:</p>
       $$A=\begin{pmatrix}1&0&0\\0&2&2\\0&2&2\end{pmatrix}$$
-            <p>(es la forma de U Ej. 6.19 y de Feb. 2018 A).</p>
+      <p>(es la forma de U Ej. 6.19 y de Feb. 2018 A).</p>
     - |-
-      $$|A-\lambda I|=(1-\lambda)\big[(2-\lambda)^2-4\big]=(1-\lambda)\lambda(\lambda-4):$$
-            <p>$\lambda=1,\ 4,\ 0$.</p>
+      <p><b>Polinomio característico</b> (desarrollo por la 1.ª fila, que solo tiene $1-\lambda$):</p>
+      $$|A-\lambda I|=(1-\lambda)\begin{vmatrix}2-\lambda&2\\2&2-\lambda\end{vmatrix}=(1-\lambda)\big[(2-\lambda)^2-4\big]=(1-\lambda)(\lambda^2-4\lambda)=(1-\lambda)\lambda(\lambda-4).$$
+      <p>Valores propios: $\lambda=1,\ 0,\ 4$.</p>
     - |-
-      Todos $\ge0$ y uno nulo $\Rightarrow$ <b>semidefinida positiva</b>. Testigo: $Q(0,1,-1)=2+2-4=0$ con vector no nulo.
+      <b>Clasificación.</b> Todos $\ge0$ y uno nulo $\Rightarrow$ <b>semidefinida positiva</b>. Testigo: $Q(0,1,-1)=0+2+2+4\cdot1\cdot(-1)=0$ con vector no nulo.
     - |-
-      <b>Sylvester</b> también lo confirma: $\Delta_1=1>0$, $\Delta_2=2>0$, $|A|=0$ (rama SP). Ambas vías coinciden.
+      <p><b>Sylvester</b> también lo confirma:</p>
+      $$\Delta_1=1>0,\qquad\Delta_2=\begin{vmatrix}1&0\\0&2\end{vmatrix}=2>0,\qquad\Delta_3=|A|=1\cdot(2\cdot2-2\cdot2)=0$$
+      <p>(rama SP). Ambas vías coinciden.</p>
   - html: |-
       <p><b>B)</b></p>
   - pasos:
     - |-
-      <p><b>Matriz.</b> $a_{11}=0$, $a_{22}=1$, $a_{33}=0$; $2x_1x_2\Rightarrow a_{12}=1$; $4x_1x_3\Rightarrow a_{13}=2$; $-2x_2x_3\Rightarrow a_{23}=-1$:</p>
-            $$A=\begin{pmatrix}0&1&2\\1&1&-1\\2&-1&0\end{pmatrix}.$$
+      <p><b>Matriz.</b> Cuadrados: $a_{11}=0$, $a_{22}=1$, $a_{33}=0$. Cruzados, a medias: $2x_1x_2\Rightarrow a_{12}=1$; $4x_1x_3\Rightarrow a_{13}=2$; $-2x_2x_3\Rightarrow a_{23}=-1$:</p>
+      $$A=\begin{pmatrix}0&1&2\\1&1&-1\\2&-1&0\end{pmatrix}.$$
     - |-
-      <p><b>Sylvester.</b> $\Delta_1=0$,</p>
-            $$\Delta_2=\begin{vmatrix}0&1\\1&1\end{vmatrix}=-1,$$
-            <p>$|A|=0(0-1)-1(0+2)+2(-1-2)=-8$. Ninguna rama encaja ($\Delta_1=0$ no es $>0$ ni $&lt;0$, y $|A|\neq0$): <b>el criterio no decide</b>.</p>
+      <p><b>Sylvester.</b> Menores principales:</p>
+      $$\Delta_1=0,\qquad\Delta_2=\begin{vmatrix}0&1\\1&1\end{vmatrix}=0\cdot1-1\cdot1=-1,$$
+      $$\Delta_3=|A|=0\begin{vmatrix}1&-1\\-1&0\end{vmatrix}-1\begin{vmatrix}1&-1\\2&0\end{vmatrix}+2\begin{vmatrix}1&1\\2&-1\end{vmatrix}=0-1\cdot(0+2)+2\cdot(-1-2)=-2-6=-8.$$
+      <p>Ninguna rama encaja ($\Delta_1=0$ no es $>0$ ni $&lt;0$, y $|A|\neq0$): <b>el criterio no decide</b>.</p>
     - |-
       <b>Lo que sí se sabe:</b> $Q(e_1)=a_{11}=0$ con $e_1\neq0$ $\Rightarrow$ no es definida; y $|A|=-8\neq0\Rightarrow$ ningún valor propio es 0 $\Rightarrow$ no es semidefinida. Luego <b>indefinida</b>.
     - |-
-      <b>Con dos vectores</b> (la vía más rápida): $Q(0,1,0)=1>0$ y $Q(1,-1,0)=-2+1=-1&lt;0$.
+      <p><b>Con dos vectores</b> (la vía más rápida):</p>
+      $$Q(0,1,0)=1>0,\qquad Q(1,-1,0)=2\cdot1\cdot(-1)+(-1)^2=-2+1=-1&lt;0.$$
     - |-
-      <b>Con valores propios:</b> $|A-\lambda I|=-(\lambda-2)(\lambda^2+\lambda-4)$, raíces $2,\ \tfrac{-1+\sqrt{17}}2\approx1{,}56,\ \tfrac{-1-\sqrt{17}}2\approx-2{,}56$: signos mixtos $\Rightarrow$ indefinida; $\operatorname{sig}=2$, $\operatorname{rang}=3$.
+      <p><b>Con valores propios</b> (desarrollo por la 1.ª fila):</p>
+      $$|A-\lambda I|=-\lambda\big[(1-\lambda)(-\lambda)-1\big]-1\big[-\lambda+2\big]+2\big[-1-2(1-\lambda)\big]=-\lambda^3+\lambda^2+6\lambda-8=-(\lambda-2)(\lambda^2+\lambda-4),$$
+      <p>raíces $2,\ \tfrac{-1+\sqrt{17}}2\approx1{,}56,\ \tfrac{-1-\sqrt{17}}2\approx-2{,}56$: signos mixtos $\Rightarrow$ indefinida; $\operatorname{sig}=2$, $\operatorname{rang}=3$.</p>
   - receta: |-
       si Sylvester no encaja en ninguna rama (algún $\Delta_i=0$ con $|A|\neq0$, o signos que no son «todos $+$» ni «alternos»), no concluyas nada de él: busca <b>dos vectores</b> con $Q$ de signo opuesto (prueba $e_i$, $e_i\pm e_j$) o calcula valores propios.
   - error: |-
@@ -348,21 +415,27 @@
           Matriz, valores propios y signos.
   - pasos:
     - |-
-      <p><b>Matriz</b> ($a_{ij}$ = coeficiente de $x_iy_j$):</p>
-            $$A=\begin{pmatrix}2&-2&-\tfrac12\\-2&0&-3\\-\tfrac12&-3&2\end{pmatrix}.$$
-            <p>Es simétrica, luego es la matriz de $Q$.</p>
+      <p><b>Matriz</b> ($a_{ij}$ = coeficiente de $x_iy_j$; los términos que faltan, como $x_2y_2$, dan 0):</p>
+      $$A=\begin{pmatrix}2&-2&-\tfrac12\\-2&0&-3\\-\tfrac12&-3&2\end{pmatrix}.$$
+      <p>Es simétrica, luego es la matriz de $Q$.</p>
     - |-
-      <p><b>Determinante</b> (1.ª fila):</p>
-            $$|A|=2(0-9)-(-2)\big(-4-\tfrac32\big)+\big(-\tfrac12\big)(6-0)=-18-11-3=-32.$$
+      <p><b>Menores principales.</b></p>
+      $$\Delta_1=2,\qquad\Delta_2=\begin{vmatrix}2&-2\\-2&0\end{vmatrix}=0-4=-4.$$
     - |-
-      <b>A) Falsa.</b> Si $Q$ fuese DP, todos los $\lambda_i>0$ y $|A|=\prod\lambda_i>0$; pero $|A|=-32&lt;0$. (Más rápido: $Q(e_2)=a_{22}=0$ con $e_2\neq0$ contradice «$Q(x)>0$ para todo $x\neq0$».)
+      <p><b>Determinante</b> (desarrollo por la 1.ª fila):</p>
+      $$|A|=2\begin{vmatrix}0&-3\\-3&2\end{vmatrix}-(-2)\begin{vmatrix}-2&-3\\-\frac12&2\end{vmatrix}+\Big(-\frac12\Big)\begin{vmatrix}-2&0\\-\frac12&-3\end{vmatrix}$$
+      $$=2(0-9)+2\Big(-4-\frac32\Big)-\frac12(6-0)=-18-11-3=-32.$$
+    - |-
+      <b>A) Falsa.</b> Para ser DP Sylvester exige $\Delta_2>0$, y $\Delta_2=-4&lt;0$. (También: $Q(e_2)=a_{22}=0$ con $e_2\neq0$ contradice «$Q(x)>0$ para todo $x\neq0$».)
     - |-
       <p><b>B) Falsa.</b></p>
-            $$|A|\neq0\Rightarrow\operatorname{rang}A=3=\operatorname{rang}Q.$$
+      $$|A|=-32\neq0\Rightarrow\operatorname{rang}A=3=\operatorname{rang}Q.$$
     - |-
-      <b>C) Falsa.</b> $\operatorname{sig}=3$ con $n=3$ y $\operatorname{rang}=3$ significaría DP, y A es falsa. <b>De hecho $\operatorname{sig}=2$:</b> $|A|&lt;0\Rightarrow$ uno o tres valores propios negativos; como $\operatorname{tr}A=4>0$ no pueden ser los tres negativos $\Rightarrow$ uno negativo y dos positivos. Es indefinida (valores propios $\approx-2{,}92;\ 2{,}45;\ 4{,}47$).
+      <p><b>C) Falsa.</b> $\operatorname{sig}=3$ con $n=3$ y $\operatorname{rang}=3$ significaría DP, y A es falsa. <b>De hecho $\operatorname{sig}=2$:</b></p>
+      $$|A|=\lambda_1\lambda_2\lambda_3=-32&lt;0,\qquad\operatorname{tr}A=\lambda_1+\lambda_2+\lambda_3=2+0+2=4>0.$$
+      <p>Producto negativo $\Rightarrow$ uno o tres valores propios negativos; suma positiva $\Rightarrow$ no pueden ser los tres $\Rightarrow$ uno negativo y dos positivos. Es indefinida (valores propios $\approx-2{,}92;\ 2{,}45;\ 4{,}47$).</p>
     - |-
-      <b>Ninguna</b> de las tres afirmaciones es cierta, como dice el libro.
+      <b>Conclusión:</b> <b>ninguna</b> de las tres afirmaciones es cierta.
   - receta: |-
       para descartar «definida» basta un $a_{ii}\le0$ (o un $|A|$ de signo incompatible). Para la signatura sin hallar raíces: signo de $|A|$ (paridad de negativos) + traza, o Sylvester.
 - id: ej6-23
@@ -401,17 +474,21 @@
           Menores principales en función de $\alpha$; casos frontera.
   - pasos:
     - |-
-      <p><b>Matriz.</b> $\alpha x_1x_3\Rightarrow a_{13}=\tfrac\alpha2$; $2x_2x_3\Rightarrow a_{23}=1$:</p>
-            $$A=\begin{pmatrix}2&0&\alpha/2\\0&\alpha&1\\\alpha/2&1&2\end{pmatrix}.$$
+      <p><b>Matriz.</b> Diagonal $2,\alpha,2$; cruzados a medias: $\alpha x_1x_3\Rightarrow a_{13}=\tfrac\alpha2$; $2x_2x_3\Rightarrow a_{23}=1$; no hay $x_1x_2$:</p>
+      $$A=\begin{pmatrix}2&0&\alpha/2\\0&\alpha&1\\\alpha/2&1&2\end{pmatrix}.$$
     - |-
-      <p><b>Menores.</b> $\Delta_1=2$; $\Delta_2=2\alpha$;</p>
-            $$|A|=2(2\alpha-1)-0+\tfrac\alpha2\big(0-\tfrac{\alpha^2}2\big)=4\alpha-2-\tfrac{\alpha^3}4=\tfrac14(-\alpha^3+16\alpha-8).$$
+      <p><b>Menores principales.</b></p>
+      $$\Delta_1=2,\qquad\Delta_2=\begin{vmatrix}2&0\\0&\alpha\end{vmatrix}=2\alpha,$$
+      <p>y $|A|$ desarrollando por la 1.ª fila:</p>
+      $$|A|=2\begin{vmatrix}\alpha&1\\1&2\end{vmatrix}-0+\frac\alpha2\begin{vmatrix}0&\alpha\\\frac\alpha2&1\end{vmatrix}=2(2\alpha-1)+\frac\alpha2\Big(0-\frac{\alpha^2}2\Big)=4\alpha-2-\frac{\alpha^3}4.$$
     - |-
-      <b>A) Cierta.</b> Basta un valor. Con $\alpha=2$: $\Delta_1=2>0$, $\Delta_2=4>0$, $|A|=\tfrac14(-8+32-8)=4>0\Rightarrow$ DP por Sylvester (⇔). (Valores propios $2,\ 2\pm\sqrt2$, todos $>0$.)
+      <p><b>A) Cierta.</b> Basta un valor. Con $\alpha=2$:</p>
+      $$\Delta_1=2>0,\qquad\Delta_2=4>0,\qquad|A|=8-2-\frac84=4>0,$$
+      <p>luego $Q$ es DP por Sylvester (⇔). (Sus valores propios son $2,\ 2\pm\sqrt2$, todos $>0$.)</p>
     - |-
       <b>B) Falsa:</b> para $\alpha=2$ es DP, no indefinida.
     - |-
-      <b>C) Falsa:</b> ser DN exige $\Delta_1&lt;0$ y $\Delta_1=2$ para todo $\alpha$. Idea equivalente: $Q(e_1)=a_{11}=2>0$ siempre, lo que impide $Q&lt;0$ en todo $x\neq0$.
+      <b>C) Falsa:</b> ser DN exige $\Delta_1&lt;0$, y $\Delta_1=2$ para todo $\alpha$. Idea equivalente: $Q(e_1)=a_{11}=2>0$ siempre, lo que impide $Q&lt;0$ en todo $x\neq0$.
     - |-
       <b>(Extra, no se pide)</b> DP $\iff\alpha>0$ y $\alpha^3-16\alpha+8&lt;0$, es decir $\alpha\in(r_1,r_2)$ con $r_1\approx0{,}508$ y $r_2\approx3{,}722$ (raíces no racionales de $\alpha^3-16\alpha+8$).
   - receta: |-
@@ -457,14 +534,18 @@
           Todos los menores principales.
   - pasos:
     - |-
-      <p><b>Matriz.</b></p>
-            $$A=\begin{pmatrix}1&a&1\\a&4&0\\1&0&2\end{pmatrix}.$$
+      <p><b>Matriz.</b> Diagonal $1,4,2$; cruzados a medias: $2ax_1x_2\Rightarrow a_{12}=a$; $2x_1x_3\Rightarrow a_{13}=1$; no hay $x_2x_3$:</p>
+      $$A=\begin{pmatrix}1&a&1\\a&4&0\\1&0&2\end{pmatrix}.$$
     - |-
-      <b>Condición necesaria: $|A|=0$.</b> Si $Q$ es SP, algún valor propio es 0 y entonces $|A|=\prod\lambda_i=0$. $|A|=1(8-0)-a(2a-0)+1(0-4)=4-2a^2=0\iff a=\pm\sqrt2$. Sólo estos dos valores pueden servir.
+      <p><b>Condición necesaria: $|A|=0$.</b> Si $Q$ es SP (y no DP), algún valor propio es 0, y entonces $|A|=\lambda_1\lambda_2\lambda_3=0$. Desarrollo por la 1.ª fila:</p>
+      $$|A|=1\begin{vmatrix}4&0\\0&2\end{vmatrix}-a\begin{vmatrix}a&0\\1&2\end{vmatrix}+1\begin{vmatrix}a&4\\1&0\end{vmatrix}=8-a\cdot2a+(0-4)=4-2a^2.$$
+      $$4-2a^2=0\iff a^2=2\iff a=\pm\sqrt2.$$
+      <p>Solo estos dos valores pueden servir.</p>
     - |-
-      <b>Condición suficiente (Sylvester, rama SP).</b> Con $a=\pm\sqrt2$: $\Delta_1=1>0$, $\Delta_2=4-a^2=2>0$ y $|A|=0$ $\Rightarrow$ $Q$ es SP.
+      <p><b>Condición suficiente (Sylvester, rama SP).</b> Con $a=\pm\sqrt2$:</p>
+      $$\Delta_1=1>0,\qquad\Delta_2=\begin{vmatrix}1&a\\a&4\end{vmatrix}=4-a^2=4-2=2>0,\qquad|A|=0\ \Longrightarrow\ Q\text{ es SP}.$$
     - |-
-      <b>Resultado:</b> $Q$ es SP $\iff a=\pm\sqrt2$.
+      <b>Resultado:</b> $\boxed{Q\text{ es SP}\iff a=\pm\sqrt2}$.
     - |-
       <b>Comprobación:</b> para $a=\pm\sqrt2$ los valores propios son $0$ y $\tfrac{7\pm\sqrt5}2$ (ambos $>0$ porque $\sqrt5&lt;7$) y $Q$ se anula en $\operatorname{Nuc}A=\langle(-2,\pm\tfrac{\sqrt2}2,1)\rangle$.
     - |-
@@ -507,17 +588,17 @@
           Determinante y $a_{11}$ o valores propios.
   - pasos:
     - |-
-      <p><b>a)</b></p>
-            $$A=\begin{pmatrix}2&1\\1&1\end{pmatrix}:$$
-            <p>$\Delta_1=2>0$, $|A|=1>0$ $\Rightarrow$ <b>DP</b> (Sylvester ⇔). Control: $Q=(x_1+x_2)^2+x_1^2$ sólo se anula si $x_1=0$ y $x_1+x_2=0$, o sea $x=0$.</p>
+      <p><b>a)</b> Cruzado $2x_1x_2\Rightarrow a_{12}=1$:</p>
+      $$A=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad\Delta_1=2>0,\qquad|A|=2\cdot1-1\cdot1=1>0.$$
+      <p>$\Rightarrow$ <b>DP</b> (Sylvester ⇔). Control: $Q=(x_1+x_2)^2+x_1^2$ solo se anula si $x_1=0$ y $x_1+x_2=0$, o sea $x=0$.</p>
     - |-
-      <p><b>b)</b></p>
-            $$A=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}:$$
-            <p>$|A|=0$, $\Delta_1=-1&lt;0$ $\Rightarrow$ <b>SN</b>. Valores propios $0$ y $-2$. Control: $Q=-(x_1-x_2)^2$, nula en $(1,1)$.</p>
+      <p><b>b)</b> Cruzado $2x_1x_2\Rightarrow a_{12}=1$:</p>
+      $$A=\begin{pmatrix}-1&1\\1&-1\end{pmatrix},\qquad\Delta_1=-1&lt;0,\qquad|A|=(-1)(-1)-1\cdot1=0.$$
+      <p>$\Rightarrow$ <b>SN</b> (rama SN de Sylvester). Valores propios: $|A-\lambda I|=(\lambda+1)^2-1=\lambda(\lambda+2)$, es decir $0$ y $-2$. Control: $Q=-(x_1-x_2)^2$, nula en $(1,1)$.</p>
     - |-
-      <p><b>c)</b></p>
-            $$A=\begin{pmatrix}1&3\\3&1\end{pmatrix}:$$
-            <p>$|A|=1-9=-8&lt;0\Rightarrow$ valores propios de signo opuesto $\Rightarrow$ <b>indefinida</b> (son $4$ y $-2$). Testigos: $Q(1,0)=1>0$, $Q(1,-1)=1-6+1=-4&lt;0$.</p>
+      <p><b>c)</b> Cruzado $6x_1x_2\Rightarrow a_{12}=3$:</p>
+      $$A=\begin{pmatrix}1&3\\3&1\end{pmatrix},\qquad|A|=1-9=-8&lt;0.$$
+      <p>Como $|A|=\lambda_1\lambda_2&lt;0$, los valores propios tienen signo opuesto $\Rightarrow$ <b>indefinida</b> (son $4$ y $-2$: $(1-\lambda)^2-9=(\lambda-4)(\lambda+2)$). Testigos: $Q(1,0)=1>0$, $Q(1,-1)=1-6+1=-4&lt;0$.</p>
   - html: |-
       <div class="recipe"><b>Receta (2×2):</b> $|A|&lt;0\Rightarrow$ indefinida; $|A|>0\Rightarrow$ definida (positiva si $a_{11}>0$); $|A|=0\Rightarrow$ semidefinida (o nula).</div>
   - html: |-
@@ -557,16 +638,24 @@
           Gram-Schmidt dentro del subespacio doble.
   - pasos:
     - |-
+      <p><b>Matriz.</b> Diagonal $2,2,2$ y cada cruzado $2x_ix_j$ da $a_{ij}=1$:</p>
       $$A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}.$$
-            <p>Sumando las tres columnas a la 1.ª (como en E 6.17): $|A-\lambda I|=(4-\lambda)(1-\lambda)^2$. Valores propios $4$ (simple) y $1$ (doble).</p>
     - |-
-      $L_4=\langle(1,1,1)\rangle$. $L_1$: $(A-I)X=0\iff x_1+x_2+x_3=0$; base $\{(1,-1,0),(1,1,-2)\}$, que ya es ortogonal ($1-1+0=0$; se ha elegido a propósito; con otra base habría que aplicar Gram-Schmidt).
+      <p><b>Polinomio característico.</b> $C_1\to C_1+C_2+C_3$ (como en E 6.17) y saco el factor común $4-\lambda$:</p>
+      $$|A-\lambda I|=\begin{vmatrix}4-\lambda&1&1\\4-\lambda&2-\lambda&1\\4-\lambda&1&2-\lambda\end{vmatrix}=(4-\lambda)\begin{vmatrix}1&1&1\\1&2-\lambda&1\\1&1&2-\lambda\end{vmatrix}.$$
+      <p>$F_2\to F_2-F_1$, $F_3\to F_3-F_1$:</p>
+      $$(4-\lambda)\begin{vmatrix}1&1&1\\0&1-\lambda&0\\0&0&1-\lambda\end{vmatrix}=(4-\lambda)(1-\lambda)^2.$$
+      <p>Valores propios $4$ (simple) y $1$ (doble).</p>
     - |-
-      <p>Normalizando,</p>
-            $$P=\Big(\tfrac1{\sqrt3}(1,1,1)\ \ \tfrac1{\sqrt2}(1,-1,0)\ \ \tfrac1{\sqrt6}(1,1,-2)\Big)$$
-            <p>por columnas; $P^tP=I$, $P^tAP=\operatorname{diag}(4,1,1)$.</p>
+      <p><b>Subespacios propios.</b> $A-4I=\begin{pmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{pmatrix}$ es la misma matriz que $A-2I$ en E 6.17, de rango 2: $L_4=\langle(1,1,1)\rangle$. Para $\lambda=1$, $A-I$ es la matriz de unos (rango 1):</p>
+      $$L_1:\ x_1+x_2+x_3=0.$$
+      <p>Elijo en $L_1$ la base $\{(1,-1,0),(1,1,-2)\}$, que ya es ortogonal ($1-1+0=0$; elegida a propósito: con otra base habría que aplicar Gram-Schmidt).</p>
     - |-
-      $Q=4y_1^2+y_2^2+y_3^2$: $\operatorname{rang}=\operatorname{sig}=3=n\Rightarrow$ <b>DP</b>. Control con Sylvester: $\Delta_1=2$, $\Delta_2=3$, $|A|=4$, todos $>0$ ✓ (y $|A|=4\cdot1\cdot1$ ✓).
+      <p><b>Normalizar.</b></p>
+      $$\|(1,1,1)\|=\sqrt3,\qquad\|(1,-1,0)\|=\sqrt2,\qquad\|(1,1,-2)\|=\sqrt6,$$
+      $$P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt]\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt]\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},\qquad P^tP=I,\qquad P^tAP=\operatorname{diag}(4,1,1).$$
+    - |-
+      <b>Conclusión.</b> $Q=4y_1^2+y_2^2+y_3^2$: $\operatorname{rang}=\operatorname{sig}=3=n\Rightarrow$ <b>DP</b>. Control con Sylvester: $\Delta_1=2$, $\Delta_2=4-1=3$, $|A|=4$, todos $>0$ ✓ (y $|A|=4\cdot1\cdot1$ ✓).
   - receta: |-
       la de la forma canónica; el valor propio doble exige Gram-Schmidt dentro de su subespacio.
 - id: ej-propio-3
@@ -604,20 +693,21 @@
           Valores propios (bloques) en función de $a$.
   - pasos:
     - |-
-      $$A=\begin{pmatrix}a&1&0\\1&a&0\\0&0&1\end{pmatrix};$$
-            <p>$\Delta_1=a$, $\Delta_2=a^2-1$, $|A|=a^2-1$.</p>
+      <p><b>Matriz y menores.</b></p>
+      $$A=\begin{pmatrix}a&1&0\\1&a&0\\0&0&1\end{pmatrix};\qquad\Delta_1=a,\qquad\Delta_2=\begin{vmatrix}a&1\\1&a\end{vmatrix}=a^2-1,\qquad|A|=1\cdot(a^2-1)=a^2-1$$
+      <p>(desarrollando $|A|$ por la 3.ª fila).</p>
     - |-
-      <p><b>Valores propios</b> (bloque $2\times2$ y el 1 aislado):</p>
-            $$[(a-\lambda)^2-1](1-\lambda)=0\Rightarrow\lambda=a+1,\ a-1,\ 1.$$
+      <p><b>Valores propios</b> (desarrollo por la 3.ª fila: el bloque $2\times2$ y el 1 aislado):</p>
+      $$|A-\lambda I|=(1-\lambda)\big[(a-\lambda)^2-1\big]=(1-\lambda)(a-\lambda-1)(a-\lambda+1)=0\Rightarrow\lambda=1,\ a-1,\ a+1.$$
     - |-
       <b>Casos:</b>
-            <ul>
-              <li>$a>1$: $\Delta_1,\Delta_2,|A|>0\Rightarrow$ <b>DP</b> (o $a\pm1>0$ y $1>0$).</li>
-              <li>$a=1$: valores propios $2,0,1\Rightarrow$ <b>SP</b>. Aquí la rama SP de Sylvester <b>no se aplica</b> ($\Delta_2=0$ no es $>0$): hay que ir a valores propios.</li>
-              <li>$-1&lt;a&lt;1$: $a-1&lt;0&lt;a+1\Rightarrow$ <b>indefinida</b>.</li>
-              <li>$a=-1$: valores propios $0,-2,1\Rightarrow$ <b>indefinida</b> (¡aunque $|A|=0$! Tener determinante nulo no implica semidefinida). Testigos: $Q(e_3)=1>0$, $Q(1,0,0)=-1&lt;0$.</li>
-              <li>$a&lt;-1$: $a+1&lt;0$, $a-1&lt;0$, $1>0\Rightarrow$ <b>indefinida</b>.</li>
-            </ul>
+      <ul>
+        <li>$a>1$: $\Delta_1,\Delta_2,|A|>0\Rightarrow$ <b>DP</b> (o $a\pm1>0$ y $1>0$).</li>
+        <li>$a=1$: valores propios $2,0,1\Rightarrow$ <b>SP</b>. Aquí la rama SP de Sylvester <b>no se aplica</b> ($\Delta_2=0$ no es $>0$): hay que ir a valores propios.</li>
+        <li>$-1&lt;a&lt;1$: $a-1&lt;0&lt;a+1\Rightarrow$ <b>indefinida</b>.</li>
+        <li>$a=-1$: valores propios $0,-2,1\Rightarrow$ <b>indefinida</b> (¡aunque $|A|=0$! Tener determinante nulo no implica semidefinida). Testigos: $Q(e_3)=1>0$, $Q(1,0,0)=-1&lt;0$.</li>
+        <li>$a&lt;-1$: $a+1&lt;0$, $a-1&lt;0$, $1>0\Rightarrow$ <b>indefinida</b>.</li>
+      </ul>
     - |-
       <b>Nunca</b> es DN ni SN, porque $Q(e_3)=a_{33}=1>0$ para todo $a$.
   - receta: |-
@@ -659,16 +749,28 @@
           Diagonalizar o completar cuadrados.
   - redaccion:
     - |-
-      <p>Matriz simétrica de $Q=x_1^2+x_2^2+4x_1x_2$ (el término $4x_1x_2$ se reparte: $a_{12}=a_{21}=2$):</p>
-      $$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}.$$
+      <p><b>Matriz de $Q$.</b> Los cuadrados van a la diagonal y el término cruzado $4x_1x_2$ se reparte a medias:</p>
+      $$a_{11}=1,\qquad a_{22}=1,\qquad a_{12}=a_{21}=\frac42=2\quad\Longrightarrow\quad A=\begin{pmatrix}1&2\\2&1\end{pmatrix}.$$
     - |-
-      <p>Valores propios:</p>
-      $$|A-\lambda I|=(1-\lambda)^2-4=(\lambda-3)(\lambda+1)\Rightarrow\lambda=3,\ \lambda=-1.$$
+      <p><b>Valores propios.</b></p>
+      $$|A-\lambda I|=\begin{vmatrix}1-\lambda&2\\2&1-\lambda\end{vmatrix}=(1-\lambda)^2-4=\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1).$$
+      <p>Raíces: $\lambda=3$ y $\lambda=-1$.</p>
     - |-
-      <p>Vectores propios: $\lambda=3$: $x_1=x_2$, $v_1=(1,1)$; $\lambda=-1$: $x_1+x_2=0$, $v_2=(1,-1)$. Son ortogonales ($v_1\cdot v_2=0$); normalizando ($\|v_i\|=\sqrt2$) se obtiene la base ortonormal, en el orden «primero $\lambda=3$»:</p>
-      $$B'=\Big\{\tfrac1{\sqrt2}(1,1),\ \tfrac1{\sqrt2}(1,-1)\Big\},\qquad P^tAP=\operatorname{diag}(3,-1).$$
+      <p><b>Vector propio de $\lambda=3$.</b></p>
+      $$(A-3I)X=0:\quad\begin{pmatrix}-2&2\\2&-2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff x_1=x_2\quad\Longrightarrow\quad v_1=(1,1).$$
     - |-
-      <b>Forma canónica:</b> en las coordenadas $(x_1',x_2')$ respecto de $B'$, <b>$Q=3x_1'^2-x_2'^2$</b>.
+      <p><b>Vector propio de $\lambda=-1$.</b></p>
+      $$(A+I)X=0:\quad\begin{pmatrix}2&2\\2&2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff x_1+x_2=0\quad\Longrightarrow\quad v_2=(1,-1).$$
+    - |-
+      <p><b>Base ortonormal.</b> Compruebo la ortogonalidad y normalizo:</p>
+      $$v_1\cdot v_2=1-1=0,\qquad\|v_1\|=\|v_2\|=\sqrt2,$$
+      $$B'=\Big\{\tfrac1{\sqrt2}(1,1),\ \tfrac1{\sqrt2}(1,-1)\Big\},\qquad P=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\ \text{(ortogonal)}.$$
+    - |-
+      <p><b>Matriz de $Q$ en $B'$.</b></p>
+      $$AP=\frac1{\sqrt2}\begin{pmatrix}1+2&1-2\\2+1&2-1\end{pmatrix}=\frac1{\sqrt2}\begin{pmatrix}3&-1\\3&1\end{pmatrix},\qquad P^tAP=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}3&-1\\3&1\end{pmatrix}=\frac12\begin{pmatrix}6&0\\0&-2\end{pmatrix}=\begin{pmatrix}3&0\\0&-1\end{pmatrix}.$$
+    - |-
+      <p><b>Forma canónica.</b> En las coordenadas $(x_1',x_2')$ respecto de $B'$:</p>
+      $$\boxed{Q=3x_1'^2-x_2'^2}$$
   - comentarios:
     - |-
       Hay que decir <b>en qué base</b> está la expresión (la base ortonormal de vectores propios): $3x_1^2-x_2^2$ a secas podría leerse como otra forma distinta en la base canónica.
@@ -711,18 +813,28 @@
           Diagonalizar la matriz ortogonalmente.
   - redaccion:
     - |-
-      <p>Matriz ($4x_1x_2\Rightarrow a_{12}=a_{21}=2$):</p>
+      <p><b>Matriz de $Q$.</b> Diagonal $1,-2$; el cruzado $4x_1x_2$ se reparte: $a_{12}=a_{21}=2$:</p>
       $$A=\begin{pmatrix}1&2\\2&-2\end{pmatrix}.$$
     - |-
-      <p>Valores propios:</p>
-      $$|A-\lambda I|=(1-\lambda)(-2-\lambda)-4=\lambda^2+\lambda-6=(\lambda-2)(\lambda+3)\Rightarrow\lambda=2,\ \lambda=-3.$$
+      <p><b>Valores propios.</b></p>
+      $$|A-\lambda I|=\begin{vmatrix}1-\lambda&2\\2&-2-\lambda\end{vmatrix}=(1-\lambda)(-2-\lambda)-4=-2-\lambda+2\lambda+\lambda^2-4=\lambda^2+\lambda-6.$$
+      $$\lambda=\frac{-1\pm\sqrt{1+24}}2=\frac{-1\pm5}2\quad\Longrightarrow\quad\lambda=2,\quad\lambda=-3.$$
     - |-
-      Vectores propios: $\lambda=2$: $-x_1+2x_2=0$, $v_1=(2,1)$; $\lambda=-3$: $4x_1+2x_2=0$, $v_2=(-1,2)$. Son ortogonales: $v_1\cdot v_2=-2+2=0$.
+      <p><b>Vector propio de $\lambda=2$.</b></p>
+      $$(A-2I)X=0:\quad\begin{pmatrix}-1&2\\2&-4\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff -x_1+2x_2=0\quad\Longrightarrow\quad v_1=(2,1).$$
     - |-
-      <p>Normalizando ($\|v_i\|=\sqrt5$) queda la base $B'=\{\tfrac1{\sqrt5}(2,1),\ \tfrac1{\sqrt5}(-1,2)\}$, con</p>
-      $$P=\tfrac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}\ \text{ortogonal},\qquad P^tAP=\operatorname{diag}(2,-3).$$
+      <p><b>Vector propio de $\lambda=-3$.</b></p>
+      $$(A+3I)X=0:\quad\begin{pmatrix}4&2\\2&1\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff 2x_1+x_2=0\quad\Longrightarrow\quad v_2=(-1,2).$$
     - |-
-      <b>Forma canónica:</b> respecto de $B'$, <b>$Q=2x_1'^2-3x_2'^2$</b>.
+      <p><b>Base ortonormal.</b></p>
+      $$v_1\cdot v_2=-2+2=0,\qquad\|v_1\|=\|v_2\|=\sqrt{4+1}=\sqrt5,$$
+      $$B'=\Big\{\tfrac1{\sqrt5}(2,1),\ \tfrac1{\sqrt5}(-1,2)\Big\},\qquad P=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}\ \text{(ortogonal)}.$$
+    - |-
+      <p><b>Matriz de $Q$ en $B'$.</b></p>
+      $$AP=\frac1{\sqrt5}\begin{pmatrix}2+2&-1+4\\4-2&-2-4\end{pmatrix}=\frac1{\sqrt5}\begin{pmatrix}4&3\\2&-6\end{pmatrix},\qquad P^tAP=\frac15\begin{pmatrix}2&1\\-1&2\end{pmatrix}\begin{pmatrix}4&3\\2&-6\end{pmatrix}=\frac15\begin{pmatrix}10&0\\0&-15\end{pmatrix}=\begin{pmatrix}2&0\\0&-3\end{pmatrix}.$$
+    - |-
+      <p><b>Forma canónica.</b> Respecto de $B'$, con coordenadas $(x_1',x_2')$:</p>
+      $$\boxed{Q=2x_1'^2-3x_2'^2}$$
   - comentarios:
     - |-
       Un coeficiente positivo y uno negativo: $Q$ es indefinida.
@@ -765,20 +877,28 @@
           Diagonalizar por bloques.
   - redaccion:
     - |-
-      <p>Matriz ($4x_2x_3\Rightarrow a_{23}=a_{32}=2$):</p>
+      <p><b>Matriz de $Q$.</b> Diagonal $1,2,2$; el cruzado $4x_2x_3$ se reparte: $a_{23}=a_{32}=2$:</p>
       $$A=\begin{pmatrix}1&0&0\\0&2&2\\0&2&2\end{pmatrix}.$$
     - |-
-      <p>Valores propios (desarrollando por la 1.ª fila):</p>
-      $$|A-\lambda I|=(1-\lambda)\big[(2-\lambda)^2-4\big]=(1-\lambda)\lambda(\lambda-4)\Rightarrow\lambda=1,0,4\ (\text{simples}).$$
+      <p><b>Valores propios</b> (desarrollando por la 1.ª fila):</p>
+      $$|A-\lambda I|=(1-\lambda)\begin{vmatrix}2-\lambda&2\\2&2-\lambda\end{vmatrix}=(1-\lambda)\big[(2-\lambda)^2-4\big]=(1-\lambda)(\lambda^2-4\lambda)=(1-\lambda)\lambda(\lambda-4).$$
+      <p>$\lambda=1,\ 0,\ 4$, todos simples.</p>
     - |-
-      <p>Vectores propios. $\lambda=1$:</p>
-      $$\begin{cases}x_2+2x_3=0\\2x_2+x_3=0\end{cases}\Rightarrow x_2=x_3=0,\quad v_1=(1,0,0).$$
-      <p>$\lambda=0$: $x_1=0$, $x_2+x_3=0$, $v_2=(0,1,-1)$. $\lambda=4$: $-3x_1=0$, $-2x_2+2x_3=0$, $v_3=(0,1,1)$.</p>
+      <p><b>$\lambda=1$.</b></p>
+      $$A-I=\begin{pmatrix}0&0&0\\0&1&2\\0&2&1\end{pmatrix}:\quad\begin{cases}x_2+2x_3=0\\2x_2+x_3=0\end{cases}\Rightarrow x_2=x_3=0,\ x_1\text{ libre}\quad\Longrightarrow\quad v_1=(1,0,0).$$
     - |-
-      <p>Son ortogonales dos a dos (valores propios distintos; $v_2\cdot v_3=1-1=0$). Normalizando:</p>
-      $$B'=\Big\{(1,0,0),\ \tfrac1{\sqrt2}(0,1,-1),\ \tfrac1{\sqrt2}(0,1,1)\Big\},\qquad P^tAP=\operatorname{diag}(1,0,4).$$
+      <p><b>$\lambda=0$.</b></p>
+      $$A=\begin{pmatrix}1&0&0\\0&2&2\\0&2&2\end{pmatrix}:\quad\begin{cases}x_1=0\\2x_2+2x_3=0\end{cases}\quad\Longrightarrow\quad v_2=(0,1,-1).$$
     - |-
-      <b>Respuesta:</b> la base $B'$ anterior; en ella $Q=x_1'^2+4x_3'^2$ (U Ej. 6.20).
+      <p><b>$\lambda=4$.</b></p>
+      $$A-4I=\begin{pmatrix}-3&0&0\\0&-2&2\\0&2&-2\end{pmatrix}:\quad\begin{cases}-3x_1=0\\-2x_2+2x_3=0\end{cases}\quad\Longrightarrow\quad v_3=(0,1,1).$$
+    - |-
+      <p><b>Base ortonormal.</b> Son ortogonales dos a dos (valores propios distintos de una simétrica):</p>
+      $$v_1\cdot v_2=0,\qquad v_1\cdot v_3=0,\qquad v_2\cdot v_3=1-1=0;\qquad\|v_1\|=1,\quad\|v_2\|=\|v_3\|=\sqrt2.$$
+      $$B'=\Big\{(1,0,0),\ \tfrac1{\sqrt2}(0,1,-1),\ \tfrac1{\sqrt2}(0,1,1)\Big\},\qquad P=\begin{pmatrix}1&0&0\\0&\frac1{\sqrt2}&\frac1{\sqrt2}\\0&-\frac1{\sqrt2}&\frac1{\sqrt2}\end{pmatrix},\qquad P^tAP=\begin{pmatrix}1&0&0\\0&0&0\\0&0&4\end{pmatrix}.$$
+    - |-
+      <p><b>Respuesta:</b> la base $B'$ anterior; en ella, con coordenadas $(x_1',x_2',x_3')$,</p>
+      $$\boxed{Q=x_1'^2+4x_3'^2}$$
   - comentarios:
     - |-
       Es el Ejemplo 6.19 (U p.259).
@@ -823,9 +943,19 @@
           Dos valores positivos y uno nulo: semidefinida positiva.
   - redaccion:
     - |-
-      <b>Datos.</b> Existe una base en la que $Q=k_1x_1'^2+k_2x_2'^2+k_3x_3'^2$ (Def. 6.10). El rango es el número de $k_i\neq0$: hay <b>dos</b> no nulos y uno nulo. La signatura es el número de $k_i>0$: <b>dos</b>. Luego los dos no nulos son positivos: (reordenando) $k_1,k_2>0$, $k_3=0$.
+      <p><b>Forma canónica genérica.</b> Toda forma cuadrática de $\mathbb R^3$ tiene una base $B'=\{v_1,v_2,v_3\}$ en la que (Def. 6.10)</p>
+      $$Q=k_1x_1'^2+k_2x_2'^2+k_3x_3'^2.$$
     - |-
-      <b>Clasificación.</b> $Q=k_1x_1'^2+k_2x_2'^2\ge0$ para todo $x$, y el tercer vector de la base, $v_3\neq0$, cumple $Q(v_3)=0$. Por tanto $Q$ es <b>semidefinida positiva</b> (Def. 6.12): $\operatorname{rang}=\operatorname{sig}=2<3=n$.
+      <p><b>Rango.</b> El rango es el número de $k_i\neq0$. Como $\operatorname{rang}Q=2$, hay dos no nulos y uno nulo; reordenando la base:</p>
+      $$k_1\neq0,\qquad k_2\neq0,\qquad k_3=0.$$
+    - |-
+      <p><b>Signatura.</b> La signatura es el número de $k_i>0$. Como $\operatorname{sig}Q=2$, los dos no nulos son positivos:</p>
+      $$k_1>0,\qquad k_2>0\qquad\Longrightarrow\qquad Q=k_1x_1'^2+k_2x_2'^2.$$
+    - |-
+      <p><b>Clasificación.</b> Para todo $x$, $Q(x)=k_1x_1'^2+k_2x_2'^2\ge0$. Pero el tercer vector de la base, $v_3\neq0$, tiene coordenadas $(0,0,1)$:</p>
+      $$Q(v_3)=k_1\cdot0^2+k_2\cdot0^2=0\quad\text{con }v_3\neq0.$$
+      <p>No es definida positiva y sí es $\ge0$, luego (Def. 6.12)</p>
+      $$\boxed{Q\text{ es semidefinida positiva}}\qquad(\operatorname{rang}=\operatorname{sig}=2&lt;3=n).$$
   - comentarios:
     - |-
       Con el cuadro de invariantes (U p.269): $\operatorname{rang}=\operatorname{sig}=2<3=n\Rightarrow$ SP.
@@ -871,16 +1001,23 @@
           Valores propios por el vector propio dado, traza y determinante.
   - redaccion:
     - |-
-      <i>3.er apartado.</i> La signatura es el número de coeficientes positivos de una forma canónica; con $P$ ortogonal éstos son los valores propios de $A$ ($A=\begin{pmatrix}6&2&2\\2&0&4\\2&4&0\end{pmatrix}$, y $A(2,1,1)^t=8\,(2,1,1)^t$, luego $\lambda=8$). Hay que conocer sus signos.
+      <p><b>Datos de los apartados anteriores.</b> Matriz de $Q$ (diagonal $6,0,0$; cruzados a medias: $a_{12}=2$, $a_{13}=2$, $a_{23}=4$) y el autovalor de $(2,1,1)$:</p>
+      $$A=\begin{pmatrix}6&2&2\\2&0&4\\2&4&0\end{pmatrix},\qquad A\begin{pmatrix}2\\1\\1\end{pmatrix}=\begin{pmatrix}12+2+2\\4+0+4\\4+4+0\end{pmatrix}=\begin{pmatrix}16\\8\\8\end{pmatrix}=8\begin{pmatrix}2\\1\\1\end{pmatrix}\ \Rightarrow\ \lambda=8.$$
     - |-
-      <p>Polinomio característico (1.ª fila):</p>
-      $$|A-\lambda I|=(6-\lambda)(\lambda^2-16)-2(-2\lambda-8)+2(8+2\lambda)=-\lambda^3+6\lambda^2+24\lambda-64.$$
+      <p><b>Qué hay que hallar.</b> La signatura es el número de coeficientes positivos de una forma canónica; con la matriz de paso ortogonal esos coeficientes son los valores propios de $A$. Hay que conocer sus signos: calculo el polinomio característico.</p>
     - |-
-      <p>Factorizando con la raíz $\lambda=8$:</p>
-      $$-\lambda^3+6\lambda^2+24\lambda-64=-(\lambda-8)(\lambda^2+2\lambda-8)=-(\lambda-8)(\lambda+4)(\lambda-2).$$
-      <p>Valores propios: $8,\ 2,\ -4$.</p>
+      <p><b>Polinomio característico</b> (desarrollo por la 1.ª fila):</p>
+      $$|A-\lambda I|=(6-\lambda)\begin{vmatrix}-\lambda&4\\4&-\lambda\end{vmatrix}-2\begin{vmatrix}2&4\\2&-\lambda\end{vmatrix}+2\begin{vmatrix}2&-\lambda\\2&4\end{vmatrix}$$
+      $$=(6-\lambda)(\lambda^2-16)-2(-2\lambda-8)+2(8+2\lambda)$$
+      $$=(6\lambda^2-96-\lambda^3+16\lambda)+(4\lambda+16)+(16+4\lambda)=-\lambda^3+6\lambda^2+24\lambda-64.$$
     - |-
-      <b>Signatura:</b> hay dos valores propios positivos ($8$ y $2$) y uno negativo, luego <b>$\operatorname{sig}Q=2$</b> (y $\operatorname{rang}Q=3$).
+      <p><b>Factorizo</b> con la raíz conocida $\lambda=8$ (Ruffini sobre $\lambda^3-6\lambda^2-24\lambda+64$):</p>
+      $$\begin{array}{c|cccc}&1&-6&-24&64\\8&&8&16&-64\\\hline&1&2&-8&0\end{array}$$
+      $$-\lambda^3+6\lambda^2+24\lambda-64=-(\lambda-8)(\lambda^2+2\lambda-8)=-(\lambda-8)(\lambda+4)(\lambda-2),$$
+      <p>pues $\lambda^2+2\lambda-8=0\iff\lambda=\frac{-2\pm\sqrt{4+32}}2=\frac{-2\pm6}2=2,\,-4$. Valores propios: $8,\ 2,\ -4$.</p>
+    - |-
+      <p><b>Signatura.</b> Dos valores propios positivos ($8$ y $2$) y uno negativo ($-4$):</p>
+      $$\boxed{\operatorname{sig}Q=2}\qquad(\text{y }\operatorname{rang}Q=3).$$
   - comentarios:
     - |-
       El 1.er apartado (la matriz $A$) está en el <a href="tema_6_2_formas_cuadraticas.html#ex-sep25-8">tema 6.2</a>, y el 2.º (el autovalor de $(2,1,1)$) en el <a href="tema_4_2_valores_vectores_propios.html#ex-sep25-p8b">tema 4.2</a>.
@@ -926,15 +1063,17 @@
           $2>0$ y $12-a^2/4>0$.
   - redaccion:
     - |-
-      <p>Matriz (el término $ax_1x_2$ se reparte a medias):</p>
+      <p><b>Matriz de $Q$.</b> Diagonal $2,6$; el término $ax_1x_2$ se reparte a medias, $a_{12}=a_{21}=\frac a2$:</p>
       $$A=\begin{pmatrix}2&a/2\\a/2&6\end{pmatrix}.$$
     - |-
-      Por Sylvester (Teor. 6.5), $Q$ es definida positiva $\iff\Delta_1>0$ y $|A|>0$. Aquí $\Delta_1=2>0$ para todo $a$.
+      <p><b>Criterio de Sylvester</b> (Teor. 6.5): $Q$ es definida positiva $\iff\Delta_1>0$ y $\Delta_2=|A|>0$. Calculo los menores:</p>
+      $$\Delta_1=2>0\ \text{ para todo }a,\qquad\Delta_2=\begin{vmatrix}2&a/2\\a/2&6\end{vmatrix}=2\cdot6-\frac a2\cdot\frac a2=12-\frac{a^2}4.$$
     - |-
-      <p>Además:</p>
-      $$|A|=12-\dfrac{a^2}4>0\iff a^2<48\iff|a|<\sqrt{48}=4\sqrt3.$$
+      <p><b>Resuelvo la condición</b> $\Delta_2>0$:</p>
+      $$12-\frac{a^2}4>0\iff a^2&lt;48\iff|a|&lt;\sqrt{48}=\sqrt{16\cdot3}=4\sqrt3.$$
     - |-
-      <b>Resultado:</b> $Q$ es definida positiva $\iff a\in(-4\sqrt3,\,4\sqrt3)$.
+      <p><b>Resultado.</b></p>
+      $$\boxed{Q\text{ es definida positiva}\iff a\in\big(-4\sqrt3,\ 4\sqrt3\big)}$$
   - comentarios:
     - |-
       Fuera del intervalo (no se pide): $|a|=4\sqrt3\Rightarrow|A|=0$, $\Delta_1>0\Rightarrow$ SP; $|a|>4\sqrt3\Rightarrow|A|<0\Rightarrow$ indefinida.
@@ -978,18 +1117,19 @@
           Tres menores principales en función de $a$.
   - redaccion:
     - |-
-      <p>Matriz:</p>
+      <p><b>Matriz de $Q$.</b> Diagonal $2,3,4$; cruzados a medias: $-2x_1x_2\Rightarrow a_{12}=-1$; $2ax_1x_3\Rightarrow a_{13}=a$; no hay $x_2x_3$:</p>
       $$A=\begin{pmatrix}2&-1&a\\-1&3&0\\a&0&4\end{pmatrix}.$$
     - |-
-      <p>Menores principales: $\Delta_1=2>0$;</p>
-      $$\Delta_2=\begin{vmatrix}2&-1\\-1&3\end{vmatrix}=6-1=5>0;$$
+      <p><b>Menores principales.</b></p>
+      $$\Delta_1=2>0,\qquad\Delta_2=\begin{vmatrix}2&-1\\-1&3\end{vmatrix}=6-1=5>0.$$
       <p>$\Delta_3=|A|$ por Sarrus:</p>
-      $$2\cdot3\cdot4+(-1)\cdot0\cdot a+a\cdot(-1)\cdot0-a\cdot3\cdot a-0\cdot0\cdot2-4\cdot(-1)\cdot(-1)=24-3a^2-4=20-3a^2.$$
+      $$|A|=2\cdot3\cdot4+(-1)\cdot0\cdot a+a\cdot(-1)\cdot0-a\cdot3\cdot a-0\cdot0\cdot2-4\cdot(-1)\cdot(-1)=24-3a^2-4=20-3a^2.$$
     - |-
-      <p>Por Sylvester (⇔), $Q$ es definida positiva</p>
-      $$\iff20-3a^2>0\iff a^2<\tfrac{20}3\iff|a|<\sqrt{\tfrac{20}3}=\tfrac{2\sqrt{15}}3\approx2{,}58.$$
+      <p><b>Sylvester</b> (⇔). $\Delta_1,\Delta_2>0$ siempre; falta $\Delta_3>0$:</p>
+      $$20-3a^2>0\iff a^2&lt;\frac{20}3\iff|a|&lt;\sqrt{\frac{20}3}=\frac{\sqrt{20}}{\sqrt3}=\frac{2\sqrt5\,\sqrt3}{3}=\frac{2\sqrt{15}}3\approx2{,}58.$$
     - |-
-      <b>Resultado:</b> $a\in\Big(-\tfrac{2\sqrt{15}}3,\ \tfrac{2\sqrt{15}}3\Big)$.
+      <p><b>Resultado.</b></p>
+      $$\boxed{Q\text{ es definida positiva}\iff a\in\Big(-\frac{2\sqrt{15}}3,\ \frac{2\sqrt{15}}3\Big)}$$
   - comentarios:
     - |-
       El 1.er apartado (la matriz asociada) está en el <a href="tema_6_2_formas_cuadraticas.html#ex-feb25b-8">tema 6.2</a>.

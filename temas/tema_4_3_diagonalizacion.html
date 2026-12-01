@@ -453,14 +453,25 @@
     <dt>Por dónde empiezo</dt><dd>Resuelvo $(A-I)X=0$, cuento la dimensión y comparo con 3.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Ecuación característica</b> (Def. 4.9, U p.152). $A-\lambda I$ es triangular superior, y el determinante de una triangular es el producto de su diagonal (U §1.3): $|A-\lambda I|=(1-\lambda)^3$.</li>
-    <li><b>Raíces y $\alpha$ (A).</b> $(1-\lambda)^3=0\iff\lambda=1$, raíz triple: $\lambda_1=1$, $\alpha_1=3$.</li>
-    <li><p><b>Subespacio propio $L_1$ (B).</b> $(A-I)x=0$ es</p>
-      $$\begin{pmatrix}0&1&1\cr0&0&1\cr0&0&0\end{pmatrix}\begin{pmatrix}x_1\cr x_2\cr x_3\end{pmatrix}=0\iff x_2+x_3=0,\ x_3=0\iff x_2=0,\ x_3=0$$
-      <p>(la segunda ecuación da $x_3=0$; sustituida en la primera, $x_2=0$). Ecuaciones cartesianas: $x_2=0,\ x_3=0$.</p></li>
-    <li><b>Paramétricas y generador (C).</b> $x_1$ no aparece en ninguna ecuación, así que es libre: $x_1=\alpha$, $x_2=0$, $x_3=0$. $L_1=\langle(1,0,0)\rangle$; sistema generador $\{(1,0,0)\}$.</li>
-    <li><b>Multiplicidad geométrica.</b> $d_1=\dim L_1=1$. (Por rangos: $\operatorname{rang}(A-I)=2$, luego $d_1=3-2=1$, U Teor. 3.1 p.111.)</li>
-    <li><b>Veredicto (D).</b> $\alpha_1=3\neq1=d_1$: por el Teorema 4.7, <b>$A$ no es diagonalizable</b>. Con el Teorema 4.6: haría falta $3$ vectores propios independientes (las $3$ columnas de $P$) y solo hay $1$.</li>
+    <li><p><b>Matriz $A-\lambda I$.</b> Resto $\lambda$ en cada elemento de la diagonal principal:</p>
+$$A-\lambda I=\begin{pmatrix}1-\lambda&1&1\\ 0&1-\lambda&1\\ 0&0&1-\lambda\end{pmatrix}.$$
+<p>Es triangular superior, y el determinante de una matriz triangular es el producto de los elementos de su diagonal (U §1.3):</p>
+$$|A-\lambda I|=(1-\lambda)(1-\lambda)(1-\lambda)=(1-\lambda)^3.$$</li>
+    <li><p><b>A) Valores propios y multiplicidad algebraica</b> (Def. 4.9 y 4.11, U p.152-153). Igualo a cero la ecuación característica:</p>
+$$(1-\lambda)^3=0\iff\lambda=1.$$
+<p>El factor $(1-\lambda)$ aparece $3$ veces: $\lambda_1=1$ es raíz triple, $\boxed{\alpha_1=3}$.</p></li>
+    <li><p><b>B) Ecuaciones cartesianas de $L_1$.</b> $L_1=\{x:\ (A-I)x=0\}$. Sustituyo $\lambda=1$:</p>
+$$A-I=\begin{pmatrix}0&1&1\\ 0&0&1\\ 0&0&0\end{pmatrix},\qquad (A-I)\begin{pmatrix}x_1\\ x_2\\ x_3\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}\iff\begin{cases}x_2+x_3=0\\ x_3=0\end{cases}$$
+<p>(la tercera fila es nula y no da ecuación). Sustitución hacia atrás: de la 2.ª, $x_3=0$; en la 1.ª, $x_2+0=0\Rightarrow x_2=0$. Ecuaciones cartesianas:</p>
+$$L_1:\ \begin{cases}x_2=0\\ x_3=0\end{cases}$$</li>
+    <li><p><b>C) Paramétricas y sistema generador.</b> $x_1$ no aparece en ninguna ecuación: es libre, $x_1=\alpha$. Entonces</p>
+$$\begin{cases}x_1=\alpha\\ x_2=0\\ x_3=0\end{cases}\ (\alpha\in\mathbb R)\qquad\Longrightarrow\qquad (x_1,x_2,x_3)=\alpha(1,0,0),$$
+<p>luego $L_1=\langle(1,0,0)\rangle$ y un sistema generador es $\{(1,0,0)\}$.</p></li>
+    <li><p><b>Multiplicidad geométrica.</b> Las filas no nulas de $A-I$, $(0,1,1)$ y $(0,0,1)$, están escalonadas (dos pivotes): $\operatorname{rang}(A-I)=2$. Por U Teor. 3.1 (p.111):</p>
+$$d_1=\dim L_1=3-\operatorname{rang}(A-I)=3-2=1.$$</li>
+    <li><p><b>D) Veredicto.</b> El Teorema 4.7 exige $d_i=\alpha_i$ para cada valor propio, y aquí</p>
+$$d_1=1\neq3=\alpha_1.$$
+<p>Por tanto <b>$A$ no es diagonalizable</b>. (Visto con el Teorema 4.6: harían falta $3$ vectores propios independientes para las $3$ columnas de $P$ y solo hay $1$.)</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> matriz triangular: los valores propios se leen en la diagonal; después basta un rango, $d=n-\operatorname{rang}(A-\lambda I)$, para decidir.</div>
   <p><b>Error típico:</b> «es triangular, ya es casi diagonal, luego es diagonalizable». Ser triangular da los valores propios gratis, pero no dice nada sobre $d_i$. <b>Teoría:</b> U Def. 4.8-4.11 pp.152-155; Teor. 4.7 p.164. (Verificado con sympy.)</p>
@@ -480,22 +491,37 @@
     <dt>Por dónde empiezo</dt><dd>Factorizo el polinomio, estudio $d$ para cada valor y construyo $P$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>Polinomio característico sin desarrollar a ciegas.</b> Haciendo $C_1\to C_1-C_3$ (no cambia el determinante) y sacando el factor común $6-\lambda$ de la columna 1:</p>
-      $$\begin{vmatrix}7-\lambda&-2&1\cr-2&10-\lambda&-2\cr1&-2&7-\lambda\end{vmatrix}=(6-\lambda)\begin{vmatrix}1&-2&1\cr0&10-\lambda&-2\cr-1&-2&7-\lambda\end{vmatrix}.$$
-      <p>Con $F_3\to F_3+F_1$:</p>
-      $$=(6-\lambda)\begin{vmatrix}1&-2&1\cr0&10-\lambda&-2\cr0&-4&8-\lambda\end{vmatrix}=(6-\lambda)\big[(10-\lambda)(8-\lambda)-8\big]=(6-\lambda)(\lambda^2-18\lambda+72),$$
-      <p>y $\lambda^2-18\lambda+72=(\lambda-6)(\lambda-12)$. Luego $|A-\lambda I|=-(\lambda-6)^2(\lambda-12)$.</p></li>
-    <li><b>A) Falsa.</b> $\lambda_1=12$ ($\alpha_1=1$) y $\lambda_2=6$ ($\alpha_2=2$): solo hay dos valores propios distintos.</li>
-    <li><p><b>$L_{12}$.</b></p>
-      $$A-12I=\begin{pmatrix}-5&-2&1\cr-2&-2&-2\cr1&-2&-5\end{pmatrix}$$
-      <p>tiene rango $2$ (Gauss: $\begin{pmatrix}1&0&-1\cr0&1&2\cr0&0&0\end{pmatrix}$); $x_1=x_3$, $x_2=-2x_3$: $L_{12}=\langle(1,-2,1)\rangle$, $d=1$. Comprobación: $A(1,-2,1)^t=(12,-24,12)^t=12(1,-2,1)^t$ ✓.</p></li>
-    <li><p><b>$L_6$.</b></p>
-      $$A-6I=\begin{pmatrix}1&-2&1\cr-2&4&-2\cr1&-2&1\end{pmatrix}:$$
-      <p>las tres filas son proporcionales a $(1,-2,1)$, rango $1$, luego $d=3-1=2$. Ecuación $x_1-2x_2+x_3=0$ (un plano); base $\{(2,1,0),(-1,0,1)\}$.</p></li>
-    <li><b>B) Verdadera.</b> Todo subespacio de $\mathbb R^n$ tiene ecuaciones cartesianas (U p.71); aquí: $L_{12}$: $x_1-x_3=0,\ x_2+2x_3=0$; $L_6$: $x_1-2x_2+x_3=0$ (el número de ecuaciones independientes es $n-\dim L$: $2$ y $1$).</li>
-    <li><p><b>C) Verdadera.</b> $d_{12}=1=\alpha_{12}$ y $d_6=2=\alpha_6$ (Teor. 4.7). Una pareja válida:</p>
-      $$P=\begin{pmatrix}1&2&-1\cr-2&1&0\cr1&0&1\end{pmatrix},$$
-      <p>$\Lambda=\operatorname{diag}(12,6,6)$ (columna 1 en $L_{12}$, columnas 2 y 3 en $L_6$, mismo orden), y $\Lambda=P^{-1}AP$.</p></li>
+    <li><p><b>Planteo el determinante.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}7-\lambda&-2&1\\ -2&10-\lambda&-2\\ 1&-2&7-\lambda\end{vmatrix}.$$
+<p>En vez de desarrollar directamente (saldría un cúbico difícil de factorizar), busco un factor común. Hago $C_1\to C_1-C_3$, que no cambia el determinante (U §1.3):</p>
+$$C_1-C_3=\begin{pmatrix}7-\lambda-1\\ -2-(-2)\\ 1-(7-\lambda)\end{pmatrix}=\begin{pmatrix}6-\lambda\\ 0\\ -(6-\lambda)\end{pmatrix}=(6-\lambda)\begin{pmatrix}1\\0\\-1\end{pmatrix}.$$
+<p>Saco el factor $6-\lambda$ de la columna 1:</p>
+$$|A-\lambda I|=(6-\lambda)\begin{vmatrix}1&-2&1\\ 0&10-\lambda&-2\\ -1&-2&7-\lambda\end{vmatrix}.$$</li>
+    <li><p><b>Hago un cero más y desarrollo.</b> $F_3\to F_3+F_1$: $(-1,-2,7-\lambda)+(1,-2,1)=(0,-4,8-\lambda)$.</p>
+$$|A-\lambda I|=(6-\lambda)\begin{vmatrix}1&-2&1\\ 0&10-\lambda&-2\\ 0&-4&8-\lambda\end{vmatrix}.$$
+<p>Desarrollo por la 1.ª columna (solo queda el $1$):</p>
+$$=(6-\lambda)\big[(10-\lambda)(8-\lambda)-(-2)(-4)\big]=(6-\lambda)\big[80-18\lambda+\lambda^2-8\big]=(6-\lambda)(\lambda^2-18\lambda+72).$$</li>
+    <li><p><b>Raíces del factor de grado 2.</b></p>
+$$\lambda=\frac{18\pm\sqrt{324-288}}{2}=\frac{18\pm6}{2}\in\{12,\ 6\},\qquad \lambda^2-18\lambda+72=(\lambda-6)(\lambda-12).$$
+<p>Luego</p>
+$$|A-\lambda I|=(6-\lambda)(\lambda-6)(\lambda-12)=-(\lambda-6)^2(\lambda-12).$$</li>
+    <li><p><b>A) Falsa.</b> Solo hay dos valores propios distintos: $\lambda_1=12$ con $\alpha_1=1$ y $\lambda_2=6$ con $\alpha_2=2$.</p></li>
+    <li><p><b>Subespacio $L_{12}$.</b> Resuelvo $(A-12I)x=0$ por Gauss:</p>
+$$\begin{pmatrix}-5&-2&1\\ -2&-2&-2\\ 1&-2&-5\end{pmatrix}\underset{F_1\leftrightarrow F_3}{\sim}\begin{pmatrix}1&-2&-5\\ -2&-2&-2\\ -5&-2&1\end{pmatrix}\underset{\substack{F_2\to F_2+2F_1\\ F_3\to F_3+5F_1}}{\sim}\begin{pmatrix}1&-2&-5\\ 0&-6&-12\\ 0&-12&-24\end{pmatrix}\underset{F_3\to F_3-2F_2}{\sim}\begin{pmatrix}1&-2&-5\\ 0&-6&-12\\ 0&0&0\end{pmatrix}.$$
+<p>Rango $2$, $d_{12}=3-2=1$. Sustitución hacia atrás con $x_3=\alpha$:</p>
+$$-6x_2-12\alpha=0\Rightarrow x_2=-2\alpha,\qquad x_1=2x_2+5x_3=-4\alpha+5\alpha=\alpha.$$
+<p>$L_{12}=\langle(1,-2,1)\rangle$. Comprobación: $A(1,-2,1)^t=(7+4+1,\ -2-20-2,\ 1+4+7)^t=(12,-24,12)^t=12(1,-2,1)^t$ ✓.</p></li>
+    <li><p><b>Subespacio $L_6$.</b></p>
+$$A-6I=\begin{pmatrix}1&-2&1\\ -2&4&-2\\ 1&-2&1\end{pmatrix}\underset{\substack{F_2\to F_2+2F_1\\ F_3\to F_3-F_1}}{\sim}\begin{pmatrix}1&-2&1\\ 0&0&0\\ 0&0&0\end{pmatrix}.$$
+<p>Rango $1$, $d_6=3-1=2$. Una sola ecuación, $x_1-2x_2+x_3=0$. Con $x_2=\alpha$, $x_3=\beta$ libres, $x_1=2\alpha-\beta$:</p>
+$$(x_1,x_2,x_3)=(2\alpha-\beta,\alpha,\beta)=\alpha(2,1,0)+\beta(-1,0,1),\qquad L_6=\langle(2,1,0),(-1,0,1)\rangle.$$</li>
+    <li><p><b>B) Verdadera.</b> Todo subespacio de $\mathbb R^n$ tiene ecuaciones cartesianas (U p.71), y el número de ecuaciones independientes es $n-\dim L$. Aquí, de las matrices escalonadas anteriores:</p>
+$$L_{12}:\ \begin{cases}x_1-x_3=0\\ x_2+2x_3=0\end{cases}\qquad\qquad L_6:\ x_1-2x_2+x_3=0.$$</li>
+    <li><p><b>C) Verdadera.</b> Compruebo la condición del Teorema 4.7 para cada valor propio:</p>
+$$d_{12}=1=\alpha_{12},\qquad d_6=2=\alpha_6.$$
+<p>Luego $A$ es diagonalizable. Pongo en $P$ los vectores propios y en $\Lambda$ sus valores propios, en el mismo orden:</p>
+$$P=\begin{pmatrix}1&2&-1\\ -2&1&0\\ 1&0&1\end{pmatrix},\qquad \Lambda=\begin{pmatrix}12&0&0\\ 0&6&0\\ 0&0&6\end{pmatrix}.$$
+<p>$|P|=1\cdot(1-0)-2\cdot(-2-0)+(-1)\cdot(0-1)=1+4+1=6\neq0$, así que $P$ es regular y $\Lambda=P^{-1}AP$. Control de las columnas 2 y 3: $A(2,1,0)^t=(12,6,0)^t=6(2,1,0)^t$ y $A(-1,0,1)^t=(-6,0,6)^t=6(-1,0,1)^t$ ✓.</p></li>
   </ol>
   <p><b>Respuesta:</b> A falsa, B verdadera, C verdadera.</p>
   <div class="recipe"><b>Receta:</b> antes de desarrollar $|A-\lambda I|$, busca una combinación de filas o columnas que deje un factor $(\lambda_0-\lambda)$ común; el polinomio sale ya factorizado. Para el valor propio múltiple, el rango de $A-\lambda I$ decide.</div>
@@ -516,11 +542,15 @@
     <dt>Por dónde empiezo</dt><dd>Argumento con el determinante para A y la matriz $3I$ para B y C.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>A) Verdadera.</b> $0$ es valor propio $\iff\lambda=0$ es raíz de $|A-\lambda I|\iff|A|=0\iff A$ es singular (Def. 4.9 y caracterización de regular por el determinante, U §1.3). Lectura equivalente: existe $x\neq0$ con $Ax=0$, es decir, $\operatorname{Nuc}A\neq\{0\}$, $\operatorname{rang}A\lt n$.</li>
-    <li><p><b>B) Falsa.</b> Son dos implicaciones. «$\Leftarrow$» (todos distintos $\Rightarrow$ diagonalizable) <b>sí</b> es cierta (U p.163). «$\Rightarrow$» (diagonalizable $\Rightarrow$ todos distintos) es falsa:</p>
-      $$A=\begin{pmatrix}3&0\cr0&3\end{pmatrix}$$
-      <p>ya es diagonal (diagonalizable con $P=I$) y su único valor propio $3$ es doble. Basta que falle una flecha para que la equivalencia sea falsa.</p></li>
-    <li><b>C) Verdadera.</b> El mismo ejemplo $3I_2$. Otros no triviales: E 4.25 ($\lambda=6$ doble) y E 4.32 ($\lambda=1$ triple).</li>
+    <li><p><b>A) Verdadera.</b> $0$ es valor propio si y solo si es raíz del polinomio característico $p(\lambda)=|A-\lambda I|$ (Def. 4.9). Evalúo en $\lambda=0$:</p>
+$$p(0)=|A-0\cdot I|=|A|.$$
+<p>Luego $0$ es valor propio $\iff|A|=0\iff A$ es singular (caracterización de regular por el determinante, U §1.3). Lectura equivalente: existe $x\neq0$ con $Ax=0x=0$, es decir, $\operatorname{Nuc}A\neq\{0\}$ y $\operatorname{rang}A\lt n$.</p></li>
+    <li><p><b>B) Falsa.</b> Una equivalencia son dos implicaciones; basta que falle una.</p>
+<p>«$\Leftarrow$» (todos distintos $\Rightarrow$ diagonalizable) <b>sí</b> es cierta: si hay $n$ valores propios distintos, cada uno tiene $\alpha_i=1$ y, por $1\le d_i\le\alpha_i$ (Teor. 4.5), $d_i=1=\alpha_i$ (U p.163).</p>
+<p>«$\Rightarrow$» (diagonalizable $\Rightarrow$ todos distintos) es falsa. Contraejemplo:</p>
+$$A=\begin{pmatrix}3&0\\ 0&3\end{pmatrix},\qquad |A-\lambda I|=(3-\lambda)^2.$$
+<p>Su único valor propio $3$ es doble, y sin embargo $A$ ya es diagonal ($P=I$, $\Lambda=A$): es diagonalizable.</p></li>
+    <li><p><b>C) Verdadera.</b> El mismo ejemplo $3I_2$ lo prueba. Otros no triviales: E 4.25 ($\lambda=6$ doble con $d=2$) y E 4.32 ($\lambda=1$ triple con $d=3$).</p></li>
   </ol>
   <p><b>Respuesta:</b> A verdadera, B falsa, C verdadera.</p>
   <div class="recipe"><b>Receta:</b> una equivalencia «$\Leftrightarrow$» se refuta con un contraejemplo a una de las dos flechas; la matriz $\lambda I$ (o una diagonal con repetidos) es el contraejemplo estándar.</div>
@@ -543,16 +573,24 @@
     <dt>Por dónde empiezo</dt><dd>Detecto coincidencias y estudio los rangos en cada caso.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Valores propios.</b> $A-\lambda I$ es triangular superior: $|A-\lambda I|=(a-\lambda)(-1-\lambda)(1-\lambda)$. Valores propios: $a,\ -1,\ 1$.</li>
-    <li><b>¿Cuándo coinciden?</b> Solo si $a=1$ o $a=-1$: son los tres casos del test.</li>
-    <li><b>A) Verdadera.</b> Si $a\neq1$ y $a\neq-1$, los tres valores propios $1,-1,a$ son distintos: $3$ valores distintos en orden $3\Rightarrow$ diagonalizable (U p.163).</li>
-    <li><p><b>B) Verdadera.</b> Con $a=1$: $\lambda=1$ doble y $\lambda=-1$ simple.</p>
-      $$A-I=\begin{pmatrix}0&b&0\cr0&-2&0\cr0&0&0\end{pmatrix}:$$
-      <p>las filas $(0,b,0)$ y $(0,-2,0)$ son proporcionales, rango $1$, $d=3-1=2=\alpha$. $L_1=\{x_2=0\}=\langle(1,0,0),(0,0,1)\rangle$. El simple tiene $d=1=\alpha$. Diagonalizable (Teor. 4.7).</p></li>
-    <li><p><b>C) Falsa.</b> Con $a=-1$: $\lambda=-1$ doble y $\lambda=1$ simple.</p>
-      $$A+I=\begin{pmatrix}0&b&0\cr0&0&0\cr0&0&2\end{pmatrix};$$
-      <p>como $b\neq0$, las filas $(0,b,0)$ y $(0,0,2)$ son independientes: rango $2$, $d=1\lt2=\alpha$. Ecuaciones $bx_2=0,\ 2x_3=0$: $L_{-1}=\langle(1,0,0)\rangle$. <b>No</b> diagonalizable.</p></li>
-    <li><b>D) Falsa</b> (A y B son ciertas): es un test con dos opciones correctas.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$A-\lambda I=\begin{pmatrix}a-\lambda&b&0\\ 0&-1-\lambda&0\\ 0&0&1-\lambda\end{pmatrix}$$
+<p>es triangular superior, luego su determinante es el producto de la diagonal:</p>
+$$|A-\lambda I|=(a-\lambda)(-1-\lambda)(1-\lambda).$$
+<p>Valores propios: $a$, $-1$ y $1$.</p></li>
+    <li><p><b>¿Cuándo hay valores repetidos?</b> $-1\neq1$ siempre; $a$ coincide con uno de ellos solo si $a=1$ o $a=-1$. Son justo los tres casos del test.</p></li>
+    <li><p><b>A) Verdadera.</b> Si $a\neq1$ y $a\neq-1$, los valores $a,-1,1$ son tres reales distintos en orden $3$: cada uno tiene $\alpha=1$ y, por el Teor. 4.5, $d=1=\alpha$. Diagonalizable (U p.163).</p></li>
+    <li><p><b>B) Verdadera.</b> Con $a=1$: $\lambda=1$ doble ($\alpha=2$) y $\lambda=-1$ simple. Estudio el doble:</p>
+$$A-I=\begin{pmatrix}0&b&0\\ 0&-2&0\\ 0&0&0\end{pmatrix}.$$
+<p>Las filas $(0,b,0)$ y $(0,-2,0)$ son proporcionales (la primera es $-\tfrac b2$ veces la segunda), luego $\operatorname{rang}(A-I)=1$ y</p>
+$$d_1=3-1=2=\alpha_1.$$
+<p>La ecuación es $x_2=0$: $L_1=\langle(1,0,0),(0,0,1)\rangle$. El simple cumple $d=1=\alpha$ (Teor. 4.5). Por el Teor. 4.7, <b>diagonalizable</b>.</p></li>
+    <li><p><b>C) Falsa.</b> Con $a=-1$: $\lambda=-1$ doble y $\lambda=1$ simple. Estudio el doble:</p>
+$$A+I=\begin{pmatrix}0&b&0\\ 0&0&0\\ 0&0&2\end{pmatrix}.$$
+<p>Como $b\neq0$, las filas $(0,b,0)$ y $(0,0,2)$ son independientes (pivotes en columnas distintas): $\operatorname{rang}(A+I)=2$ y</p>
+$$d_{-1}=3-2=1\lt2=\alpha_{-1}.$$
+<p>Ecuaciones $bx_2=0$, $2x_3=0$: $L_{-1}=\langle(1,0,0)\rangle$. Por el Teor. 4.7, <b>no</b> diagonalizable.</p></li>
+    <li><p><b>D) Falsa</b>, porque A y B son ciertas (es un test con dos opciones correctas).</p></li>
   </ol>
   <p><b>Papel de las hipótesis.</b> $b\neq0$ es esencial en C: con $b=0$ y $a=-1$ la matriz sería $\operatorname{diag}(-1,-1,1)$ y sí diagonalizable. La hipótesis $a\neq b$ no interviene en ningún paso: con $a=b$ las conclusiones de A, B y C son las mismas (incluso $a=b=-1$ tampoco es diagonalizable, pues $b\neq0$). Es superflua.</p>
   <div class="recipe"><b>Receta:</b> valores propios que dependen de un parámetro: los casos críticos son los valores que <b>hacen coincidir</b> dos valores propios; fuera de ellos, valores distintos $\Rightarrow$ diagonalizable; en ellos, rango de $A-\lambda I$.</div>
@@ -573,11 +611,20 @@
     <dt>Por dónde empiezo</dt><dd>Rango de $A-I$ según $a$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Polinomio</b> (por la 2.ª fila): $|A-\lambda I|=(2-\lambda)(1-\lambda)^2$ para todo $a$: $\lambda_1=1$ ($\alpha=2$), $\lambda_2=2$ ($\alpha=1$).</li>
-    <li><b>$\lambda_2=2$ es simple:</b> $d_2=1=\alpha_2$ para todo $a$ (Teor. 4.5); no hay que estudiarlo.</li>
-    <li><b>$\lambda_1=1$:</b> el cálculo de $L_1$ está detallado en el Ejemplo 4.14 (apartado 3): $d_1=2$ si $a=0$ ($L_1=\langle(1,0,0),(0,0,1)\rangle$) y $d_1=1$ si $a\neq0$ ($L_1=\langle(0,0,1)\rangle$, porque $x_2=0$ y $ax_1=0$).</li>
-    <li><b>Conclusión</b> (Teor. 4.7): diagonalizable $\iff d_1=2\iff a=0$.</li>
-    <li>A) <b>Falsa</b> (para $a\neq0$, $d_1=1\lt2$). B) <b>Verdadera</b>. C) <b>Falsa</b>: «pares» incluye $a=2,4,\dots$ (con $a\neq0$ no es diagonalizable); que $0$ sea par no salva la opción, que afirma la propiedad para todos los pares. D) <b>Falsa</b>, porque B es cierta.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}1-\lambda&a&0\\ 0&2-\lambda&0\\ a&1&1-\lambda\end{vmatrix}.$$
+<p>Desarrollo por la 2.ª fila, que solo tiene el elemento $(2,2)$ no nulo (signo $(-1)^{2+2}=+$):</p>
+$$|A-\lambda I|=(2-\lambda)\begin{vmatrix}1-\lambda&0\\ a&1-\lambda\end{vmatrix}=(2-\lambda)(1-\lambda)^2.$$
+<p>Para todo $a$: $\lambda_1=1$ con $\alpha_1=2$ y $\lambda_2=2$ con $\alpha_2=1$.</p></li>
+    <li><p><b>$\lambda_2=2$ es simple:</b> por el Teor. 4.5, $1\le d_2\le\alpha_2=1$, luego $d_2=1=\alpha_2$ para todo $a$. No hace falta estudiarlo.</p></li>
+    <li><p><b>$\lambda_1=1$, el doble.</b> Sustituyo:</p>
+$$A-I=\begin{pmatrix}0&a&0\\ 0&1&0\\ a&1&0\end{pmatrix},\qquad (A-I)x=0\iff\begin{cases}ax_2=0\\ x_2=0\\ ax_1+x_2=0\end{cases}$$
+<p>La 1.ª fila es $a$ veces la 2.ª, así que no aporta. Quedan $(0,1,0)$ y $(a,1,0)$:</p>
+<ul><li>Si $a=0$: la 3.ª fila es $(0,1,0)$, igual a la 2.ª. $\operatorname{rang}(A-I)=1$, $d_1=3-1=2$. Ecuación $x_2=0$, $L_1=\langle(1,0,0),(0,0,1)\rangle$.</li>
+<li>Si $a\neq0$: $(0,1,0)$ y $(a,1,0)$ son independientes. $\operatorname{rang}(A-I)=2$, $d_1=1$. De $x_2=0$ y $ax_1=0$ sale $x_1=x_2=0$: $L_1=\langle(0,0,1)\rangle$.</li></ul></li>
+    <li><p><b>Conclusión</b> (Teor. 4.7): como $d_2=\alpha_2$ siempre,</p>
+$$A\text{ diagonalizable}\iff d_1=2=\alpha_1\iff a=0.$$</li>
+    <li><p>A) <b>Falsa</b> (para $a\neq0$, $d_1=1\lt2$). B) <b>Verdadera</b>. C) <b>Falsa</b>: «para valores pares de $a$» incluye $a=2,4,\dots$, que no son diagonalizables; que $0$ sea par no salva la opción, que afirma la propiedad para todos los pares. D) <b>Falsa</b>, porque B es cierta.</p></li>
   </ol>
   <p><b>Respuesta: B.</b></p>
   <div class="recipe"><b>Receta:</b> con parámetro: (1) ¿cambia el parámetro los valores propios? (2) estudia solo los múltiples con $\operatorname{rang}(A-\lambda I)$ discutiendo según el parámetro (los casos salen de dónde se divide por una expresión que puede anularse).</div>
@@ -598,21 +645,23 @@
     <dt>Por dónde empiezo</dt><dd>Bases de $L_1$ y $L_2$; $P$ y $\Lambda$ en el mismo orden.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>Cuándo existe $P$.</b> Por E 4.27, $A$ es diagonalizable solo si $a=0$; para $a\neq0$ no existe ninguna matriz de paso. Así que solo trabajamos con</p>
-      $$A=\begin{pmatrix}1&0&0\cr0&2&0\cr0&1&1\end{pmatrix}.$$</li>
-    <li><b>Base de $L_1$</b> (de 4.27): ecuación $x_2=0$, base $\{(1,0,0),(0,0,1)\}$.</li>
-    <li><p><b>Base de $L_2$:</b></p>
-      $$A-2I=\begin{pmatrix}-1&0&0\cr0&0&0\cr0&1&-1\end{pmatrix}\Rightarrow x_1=0,\ x_2=x_3;$$
-      <p>base $\{(0,1,1)\}$.</p></li>
-    <li><p><b>$P$ y $\Lambda$ en el mismo orden:</b></p>
-      $$P=\begin{pmatrix}1&0&0\cr0&0&1\cr0&1&1\end{pmatrix},$$
-      $$\Lambda=\begin{pmatrix}1&0&0\cr0&1&0\cr0&0&2\end{pmatrix}.$$
-      <p>$|P|=-1\neq0$ (regular). <b>Comprobación sin invertir:</b></p>
-      $$AP=\begin{pmatrix}1&0&0\cr0&0&2\cr0&1&2\end{pmatrix}=P\Lambda$$
-      <p>✓ (la 3.ª columna de $AP$ es $2\cdot(0,1,1)$).</p></li>
-    <li><b>A) Falsa:</b> la única matriz diagonalizable de la familia es la de $a=0$; no hay «dependencia de $a$».</li>
-    <li><b>B) Verdadera:</b> es una matriz de paso válida (asociada a $\Lambda=\operatorname{diag}(1,1,2)$). Ni $\Lambda$ ni <b>$P$ son únicas</b> (U p.166): la matriz $Q$ de columnas $(0,0,1),(0,1,1),(1,0,0)$ da $\operatorname{diag}(1,2,1)$. La opción B debe entenderse como «<i>pueden</i> ser».</li>
-    <li><b>C) Falsa</b>, porque B es cierta.</li>
+    <li><p><b>Cuándo existe $P$.</b> Por E 4.27, $A$ solo es diagonalizable si $a=0$; para $a\neq0$ no existe ninguna matriz de paso. Trabajo, pues, con</p>
+$$A=\begin{pmatrix}1&0&0\\ 0&2&0\\ 0&1&1\end{pmatrix},\qquad\text{valores propios }1\ (\alpha=2),\ 2\ (\alpha=1).$$</li>
+    <li><p><b>Base de $L_1$.</b></p>
+$$A-I=\begin{pmatrix}0&0&0\\ 0&1&0\\ 0&1&0\end{pmatrix}\iff x_2=0.$$
+<p>Libres $x_1=\alpha$, $x_3=\beta$: $(\alpha,0,\beta)=\alpha(1,0,0)+\beta(0,0,1)$; base $\{(1,0,0),(0,0,1)\}$.</p></li>
+    <li><p><b>Base de $L_2$.</b></p>
+$$A-2I=\begin{pmatrix}-1&0&0\\ 0&0&0\\ 0&1&-1\end{pmatrix}\iff\begin{cases}-x_1=0\\ x_2-x_3=0\end{cases}\iff x_1=0,\ x_2=x_3.$$
+<p>Con $x_3=\gamma$: $(0,\gamma,\gamma)=\gamma(0,1,1)$; base $\{(0,1,1)\}$.</p></li>
+    <li><p><b>$P$ y $\Lambda$ en el mismo orden</b> (columna $j$ de $P$ ↔ elemento $j$ de $\Lambda$):</p>
+$$P=\begin{pmatrix}1&0&0\\ 0&0&1\\ 0&1&1\end{pmatrix},\qquad \Lambda=\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&2\end{pmatrix}.$$
+<p>Por la 1.ª fila, $|P|=1\cdot(0\cdot1-1\cdot1)=-1\neq0$: regular.</p></li>
+    <li><p><b>Comprobación sin invertir</b> ($\Lambda=P^{-1}AP\iff AP=P\Lambda$). Columna a columna:</p>
+$$A\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix},\quad A\begin{pmatrix}0\\0\\1\end{pmatrix}=\begin{pmatrix}0\\0\\1\end{pmatrix},\quad A\begin{pmatrix}0\\1\\1\end{pmatrix}=\begin{pmatrix}0\\2\\1+1\end{pmatrix}=2\begin{pmatrix}0\\1\\1\end{pmatrix},$$
+$$AP=\begin{pmatrix}1&0&0\\ 0&0&2\\ 0&1&2\end{pmatrix}=P\Lambda\ ✓.$$</li>
+    <li><p><b>A) Falsa:</b> la única matriz diagonalizable de la familia es la de $a=0$; no hay «dependencia de $a$».</p></li>
+    <li><p><b>B) Verdadera:</b> es una matriz de paso válida (asociada a $\Lambda=\operatorname{diag}(1,1,2)$). Ni $\Lambda$ ni <b>$P$ son únicas</b> (U p.166): la matriz de columnas $(0,0,1),(0,1,1),(1,0,0)$ da $\operatorname{diag}(1,2,1)$. La opción B debe entenderse como «<i>pueden</i> ser».</p></li>
+    <li><p><b>C) Falsa</b>, porque B es cierta.</p></li>
   </ol>
   <p><b>Respuesta: B.</b></p>
   <div class="recipe"><b>Receta:</b> columnas de $P$ = bases de los $L_i$ y la diagonal de $\Lambda$ en el mismo orden; comprobar con $AP=P\Lambda$.</div>
@@ -635,17 +684,18 @@
     <dt>Por dónde empiezo</dt><dd>Polinomio y rango de $A+I$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>A mano.</b></p>
-      $$|A-\lambda I|=\begin{vmatrix}-1-\lambda&3&0\cr0&-1-\lambda&0\cr0&2&-1-\lambda\end{vmatrix};$$
-      <p>por la 1.ª columna (un solo elemento no nulo):</p>
-      $$(-1-\lambda)\begin{vmatrix}-1-\lambda&0\cr2&-1-\lambda\end{vmatrix}=(-1-\lambda)^3.$$
-      <p>Único valor propio $\lambda=-1$, $\alpha=3$.</p></li>
-    <li>$$A+I=\begin{pmatrix}0&3&0\cr0&0&0\cr0&2&0\end{pmatrix}:$$
-      <p>filas proporcionales, rango $1$, $d=3-1=2$. Ecuación $x_2=0$: $L_{-1}=\langle(1,0,0),(0,0,1)\rangle$ (coincide con Maxima).</p></li>
-    <li><b>A) Falsa:</b> el único autovalor es $-1$; el $3$ es su multiplicidad algebraica.</li>
-    <li><b>B) Falsa:</b> solo hay un subespacio propio y su dimensión es $2$. (Además un subespacio propio nunca tiene dimensión $0$: $d_i\ge1$, Teor. 4.5.)</li>
-    <li><b>C) Falsa:</b> $d=2\neq3=\alpha$ (Teor. 4.7). Faltaría una tercera columna para $P$.</li>
-    <li><b>D) Verdadera.</b></li>
+    <li><p><b>Polinomio a mano.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}-1-\lambda&3&0\\ 0&-1-\lambda&0\\ 0&2&-1-\lambda\end{vmatrix}.$$
+<p>Desarrollo por la 1.ª columna (un solo elemento no nulo, signo $+$):</p>
+$$=(-1-\lambda)\begin{vmatrix}-1-\lambda&0\\ 2&-1-\lambda\end{vmatrix}=(-1-\lambda)\big[(-1-\lambda)^2-0\cdot2\big]=(-1-\lambda)^3.$$
+<p>Único valor propio $\lambda=-1$, con $\alpha=3$. Es lo que dice la salida de Maxima: <code>[[-1],[3]]</code> = (valores propios, multiplicidades).</p></li>
+    <li><p><b>Subespacio propio.</b></p>
+$$A+I=\begin{pmatrix}0&3&0\\ 0&0&0\\ 0&2&0\end{pmatrix}\iff\begin{cases}3x_2=0\\ 2x_2=0\end{cases}\iff x_2=0.$$
+<p>Las filas $(0,3,0)$ y $(0,2,0)$ son proporcionales: rango $1$, $d=3-1=2$. Con $x_1=\alpha$, $x_3=\beta$: $L_{-1}=\langle(1,0,0),(0,0,1)\rangle$, que coincide con Maxima.</p></li>
+    <li><p><b>A) Falsa:</b> el único autovalor es $-1$; el $3$ es su multiplicidad algebraica.</p></li>
+    <li><p><b>B) Falsa:</b> solo hay un subespacio propio y su dimensión es $2$. (Además un subespacio propio nunca tiene dimensión $0$: $d_i\ge1$, Teor. 4.5.)</p></li>
+    <li><p><b>C) Falsa:</b> $d=2\neq3=\alpha$ (Teor. 4.7). Faltaría una tercera columna para $P$.</p></li>
+    <li><p><b>D) Verdadera.</b></p></li>
   </ol>
   <p><b>Respuesta: D.</b></p>
   <div class="recipe"><b>Receta:</b> en la salida de <code>eigenvectors</code>: primer bloque = (valores, $\alpha$); luego, cuántos vectores hay en cada base $=d$. Diagonalizable $\iff$ en cada valor el número de vectores coincide con su $\alpha$.</div>
@@ -666,20 +716,28 @@
     <dt>Por dónde empiezo</dt><dd>Construyo $P$, la invierto y multiplico.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>A)</b> <code>[[4,-2],[1,2]]</code>: valores propios $\lambda_1=4$ ($\alpha_1=1$) y $\lambda_2=-2$ ($\alpha_2=2$). Como $1+2=3$, $A$ es $3\times3$.</li>
-    <li><b>B)</b> <code>[1,1,2]</code> es una base de $L_4$: $d_1=1$. <code>[1,0,-1]</code>, <code>[0,1,1]</code> son una base de $L_{-2}$ (dos vectores no proporcionales): $d_2=2$. Como $d_i=\alpha_i$, $A$ es diagonalizable (Teor. 4.7).</li>
-    <li><p><b>C)</b></p>
-      $$\Lambda=\begin{pmatrix}4&0&0\cr0&-2&0\cr0&0&-2\end{pmatrix}.$$</li>
-    <li><p><b>D)</b> Columnas de $P$ = vectores propios en el mismo orden que $\Lambda$:</p>
-      $$P=\begin{pmatrix}1&1&0\cr1&0&1\cr2&-1&1\end{pmatrix}.$$
-      <p>Es regular (imprescindible para $P^{-1}$): por la primera fila,</p>
-      $$|P|=1\cdot(0\cdot1-1\cdot(-1))-1\cdot(1\cdot1-1\cdot2)+0=1+1=2\neq0.$$</li>
-    <li><b>E)</b> De $\Lambda=P^{-1}AP$ se despeja $A=P\Lambda P^{-1}$ (multiplicando por $P$ a la izquierda y por $P^{-1}$ a la derecha). Inversa por Gauss-Jordan sobre $(P\mid I)$: $F_2-F_1$ y $F_3-2F_1$; luego $F_3-3F_2$ deja el pivote $-2$ en la posición $(3,3)$; se normaliza y se sube:
-      $$\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\cr1&0&1&0&1&0\cr2&-1&1&0&0&1\end{array}\right)\xrightarrow{F_2-F_1,\ F_3-2F_1}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\cr0&-1&1&-1&1&0\cr0&-3&1&-2&0&1\end{array}\right)\xrightarrow{F_3-3F_2}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\cr0&-1&1&-1&1&0\cr0&0&-2&1&-3&1\end{array}\right)\longrightarrow\left(\begin{array}{ccc|ccc}1&0&0&\tfrac12&-\tfrac12&\tfrac12\cr0&1&0&\tfrac12&\tfrac12&-\tfrac12\cr0&0&1&-\tfrac12&\tfrac32&-\tfrac12\end{array}\right),\qquad P^{-1}=\tfrac12\begin{pmatrix}1&-1&1\cr1&1&-1\cr-1&3&-1\end{pmatrix}.$$<p>Truco: $\Lambda P^{-1}$ multiplica la fila $i$ de $P^{-1}$ por $\lambda_i$:</p>
-      $$\Lambda P^{-1}=\tfrac12\begin{pmatrix}4&-4&4\cr-2&-2&2\cr2&-6&2\end{pmatrix}.$$
-      <p>Entonces</p>
-      $$A=P(\Lambda P^{-1})=\begin{pmatrix}1&-3&3\cr3&-5&3\cr6&-6&4\end{pmatrix}.$$</li>
-    <li><b>Comprobación (siempre):</b> $A(1,1,2)^t=(1-3+6,\ 3-5+6,\ 6-6+8)^t=(4,4,8)^t=4(1,1,2)^t$ ✓; $A(1,0,-1)^t=(-2,0,2)^t=-2(1,0,-1)^t$ ✓; $A(0,1,1)^t=(0,-2,-2)^t=-2(0,1,1)^t$ ✓.</li>
+    <li><p><b>A) Lectura de la salida.</b> <code>[[4,-2],[1,2]]</code> = (valores propios, multiplicidades algebraicas): $\lambda_1=4$ con $\alpha_1=1$ y $\lambda_2=-2$ con $\alpha_2=2$. Como $1+2=3$, $A$ es $3\times3$.</p></li>
+    <li><p><b>B) Dimensiones.</b> <code>[1,1,2]</code> es una base de $L_4$: $d_1=1$. <code>[1,0,-1]</code> y <code>[0,1,1]</code> son una base de $L_{-2}$ (no son proporcionales): $d_2=2$. Como $d_1=\alpha_1$ y $d_2=\alpha_2$, $A$ es diagonalizable (Teor. 4.7).</p></li>
+    <li><p><b>C) Matriz diagonal semejante</b>: los valores propios, cada uno tantas veces como su multiplicidad,</p>
+$$\Lambda=\begin{pmatrix}4&0&0\\ 0&-2&0\\ 0&0&-2\end{pmatrix}.$$</li>
+    <li><p><b>D) Matriz de paso.</b> Columnas = vectores propios en el mismo orden que $\Lambda$:</p>
+$$P=\begin{pmatrix}1&1&0\\ 1&0&1\\ 2&-1&1\end{pmatrix}.$$
+<p>Es regular (imprescindible para $P^{-1}$); por la primera fila,</p>
+$$|P|=1\cdot(0\cdot1-1\cdot(-1))-1\cdot(1\cdot1-1\cdot2)+0=1+1=2\neq0.$$</li>
+    <li><p><b>E) Despejo $A$.</b> De $\Lambda=P^{-1}AP$, multiplicando por $P$ a la izquierda y por $P^{-1}$ a la derecha:</p>
+$$A=P\Lambda P^{-1}.$$
+<p>Necesito $P^{-1}$. Gauss-Jordan sobre $(P\mid I)$; primero hago ceros bajo el pivote $(1,1)$:</p>
+$$\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\\ 1&0&1&0&1&0\\ 2&-1&1&0&0&1\end{array}\right)\underset{\substack{F_2\to F_2-F_1\\ F_3\to F_3-2F_1}}{\sim}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\\ 0&-1&1&-1&1&0\\ 0&-3&1&-2&0&1\end{array}\right)\underset{F_3\to F_3-3F_2}{\sim}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\\ 0&-1&1&-1&1&0\\ 0&0&-2&1&-3&1\end{array}\right).$$</li>
+    <li><p>Normalizo el último pivote y hago ceros hacia arriba:</p>
+$$\underset{F_3\to-\frac12F_3}{\sim}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\\ 0&-1&1&-1&1&0\\ 0&0&1&-\tfrac12&\tfrac32&-\tfrac12\end{array}\right)\underset{F_2\to F_2-F_3}{\sim}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\\ 0&-1&0&-\tfrac12&-\tfrac12&\tfrac12\\ 0&0&1&-\tfrac12&\tfrac32&-\tfrac12\end{array}\right)$$
+$$\underset{F_2\to-F_2}{\sim}\left(\begin{array}{ccc|ccc}1&1&0&1&0&0\\ 0&1&0&\tfrac12&\tfrac12&-\tfrac12\\ 0&0&1&-\tfrac12&\tfrac32&-\tfrac12\end{array}\right)\underset{F_1\to F_1-F_2}{\sim}\left(\begin{array}{ccc|ccc}1&0&0&\tfrac12&-\tfrac12&\tfrac12\\ 0&1&0&\tfrac12&\tfrac12&-\tfrac12\\ 0&0&1&-\tfrac12&\tfrac32&-\tfrac12\end{array}\right).$$
+$$P^{-1}=\frac12\begin{pmatrix}1&-1&1\\ 1&1&-1\\ -1&3&-1\end{pmatrix}.$$</li>
+    <li><p><b>Producto $\Lambda P^{-1}$.</b> Multiplicar por la diagonal a la izquierda multiplica la fila $i$ de $P^{-1}$ por $\lambda_i$ ($4$, $-2$, $-2$):</p>
+$$\Lambda P^{-1}=\frac12\begin{pmatrix}4&-4&4\\ -2&-2&2\\ 2&-6&2\end{pmatrix}=\begin{pmatrix}2&-2&2\\ -1&-1&1\\ 1&-3&1\end{pmatrix}.$$</li>
+    <li><p><b>Producto $P(\Lambda P^{-1})$</b>, fila de $P$ por columna:</p>
+$$\begin{aligned}\text{fila }1\ (1,1,0)&:\ (2-1,\ -2-1,\ 2+1)=(1,-3,3)\\ \text{fila }2\ (1,0,1)&:\ (2+1,\ -2-3,\ 2+1)=(3,-5,3)\\ \text{fila }3\ (2,-1,1)&:\ (4+1+1,\ -4+1-3,\ 4-1+1)=(6,-6,4)\end{aligned}$$
+$$\boxed{A=\begin{pmatrix}1&-3&3\\ 3&-5&3\\ 6&-6&4\end{pmatrix}}$$</li>
+    <li><p><b>Comprobación (siempre):</b> $A(1,1,2)^t=(1-3+6,\ 3-5+6,\ 6-6+8)^t=(4,4,8)^t=4(1,1,2)^t$ ✓; $A(1,0,-1)^t=(-2,0,2)^t=-2(1,0,-1)^t$ ✓; $A(0,1,1)^t=(0,-2,-2)^t=-2(0,1,1)^t$ ✓.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> valores y vectores propios conocidos $\Rightarrow A=P\Lambda P^{-1}$. Para ahorrar cuentas, calcula primero $\Lambda P^{-1}$ (escalar filas) y luego multiplica por $P$; comprueba con $Av_i=\lambda_iv_i$.</div>
   <p><b>Error típico:</b> escribir $A=P^{-1}\Lambda P$ (orden equivocado) o poner los vectores como <b>filas</b> de $P$. <b>Teoría:</b> U Def. 4.12 p.161; p.162; Teor. 4.7 p.164. (Verificado con sympy: el polinomio característico de $A$ es $-(\lambda-4)(\lambda+2)^2$.)</p>
@@ -699,15 +757,23 @@
     <dt>Por dónde empiezo</dt><dd>Desarrollo, rango de $A-I$ y comparo con $\alpha$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>Polinomio.</b> Desarrollando por la primera fila (solo tiene $1-\lambda$), luego otra vez por la primera del menor, y otra:</p>
-      $$|A-\lambda I|=(1-\lambda)^3\begin{vmatrix}1-\lambda&1\cr1&1-\lambda\end{vmatrix}=(1-\lambda)^3[(1-\lambda)^2-1]=(1-\lambda)^3(\lambda^2-2\lambda)=-\lambda(\lambda-1)^3(\lambda-2).$$
-      <p>Valores propios (E los numera así): $\lambda_1=0$ ($\alpha=1$), $\lambda_2=1$ ($\alpha=3$), $\lambda_3=2$ ($\alpha=1$). Suman $1+3+1=5$: todas las raíces son reales.</p></li>
-    <li><b>$\lambda_2=1$, el único múltiple.</b> $A-I$ tiene ceros salvo las dos últimas filas, $(0,0,0,0,1)$ y $(0,0,0,1,0)$: rango $2$, $d_2=5-2=3$. Ecuaciones cartesianas de $L_1$: $x_4=0,\ x_5=0$; base $\{e_1,e_2,e_3\}$.</li>
-    <li><b>Los simples:</b> por $1\le d_i\le\alpha_i=1$, $d_1=d_3=1$. $L_0=\operatorname{Nuc}A$: $x_1=x_2=x_3=0$, $x_4+x_5=0$, base $\{(0,0,0,1,-1)\}$ (rango $4$). $L_2$: ecuaciones $x_1=x_2=x_3=0$, $x_4-x_5=0$, base $\{(0,0,0,1,1)\}$.</li>
-    <li><b>A) Verdadera:</b> $L_1$ (el de $\lambda=1$) tiene dimensión $3$.</li>
-    <li><b>B) Verdadera:</b> $d_i=\alpha_i$ para los tres valores propios (Teor. 4.7). $P$ con columnas $(0,0,0,1,-1)$, $e_1,e_2,e_3$, $(0,0,0,1,1)$ y $\Lambda=\operatorname{diag}(0,1,1,1,2)$.</li>
-    <li><b>C) Falsa:</b> una sola ecuación cartesiana (no nula) en $\mathbb R^5$ define un subespacio de dimensión $5-1=4$ (núcleo de una matriz $1\times5$ de rango $1$, U Teor. 3.1 p.111); los subespacios propios tienen dimensiones $1,3,1$: ninguno es de dimensión $4$.</li>
-    <li><b>D) Falsa</b>, porque A y B son verdaderas.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}1-\lambda&0&0&0&0\\ 0&1-\lambda&0&0&0\\ 0&0&1-\lambda&0&0\\ 0&0&0&1-\lambda&1\\ 0&0&0&1&1-\lambda\end{vmatrix}.$$
+<p>La 1.ª fila solo tiene $1-\lambda$; desarrollo por ella, y repito con la 1.ª fila de cada menor (dos veces más):</p>
+$$=(1-\lambda)^3\begin{vmatrix}1-\lambda&1\\ 1&1-\lambda\end{vmatrix}=(1-\lambda)^3\big[(1-\lambda)^2-1\big].$$
+<p>Y $(1-\lambda)^2-1=1-2\lambda+\lambda^2-1=\lambda^2-2\lambda=\lambda(\lambda-2)$, luego</p>
+$$|A-\lambda I|=(1-\lambda)^3\lambda(\lambda-2)=-\lambda(\lambda-1)^3(\lambda-2).$$
+<p>Valores propios: $\lambda_1=0$ ($\alpha=1$), $\lambda_2=1$ ($\alpha=3$), $\lambda_3=2$ ($\alpha=1$). Suman $1+3+1=5$: todas las raíces son reales.</p></li>
+    <li><p><b>$\lambda_2=1$, el único múltiple.</b></p>
+$$A-I=\begin{pmatrix}0&0&0&0&0\\ 0&0&0&0&0\\ 0&0&0&0&0\\ 0&0&0&0&1\\ 0&0&0&1&0\end{pmatrix}\iff\begin{cases}x_5=0\\ x_4=0\end{cases}$$
+<p>Rango $2$, $d_2=5-2=3$. Libres $x_1,x_2,x_3$: $L_1=\langle e_1,e_2,e_3\rangle$.</p></li>
+    <li><p><b>Los simples</b> tienen $d=1$ por $1\le d_i\le\alpha_i=1$ (Teor. 4.5). Sus subespacios:</p>
+$$L_0:\ A x=0\iff\begin{cases}x_1=0,\ x_2=0,\ x_3=0\\ x_4+x_5=0\end{cases}\Rightarrow L_0=\langle(0,0,0,1,-1)\rangle,$$
+$$L_2:\ (A-2I)x=0\iff\begin{cases}-x_1=0,\ -x_2=0,\ -x_3=0\\ -x_4+x_5=0\\ x_4-x_5=0\end{cases}\Rightarrow L_2=\langle(0,0,0,1,1)\rangle.$$</li>
+    <li><p><b>A) Verdadera:</b> $L_1$ (el de $\lambda=1$) tiene dimensión $3$.</p></li>
+    <li><p><b>B) Verdadera:</b> $d_i=\alpha_i$ para los tres valores propios (Teor. 4.7). Por ejemplo, $P$ con columnas $(0,0,0,1,-1)$, $e_1,e_2,e_3$, $(0,0,0,1,1)$ y $\Lambda=\operatorname{diag}(0,1,1,1,2)$.</p></li>
+    <li><p><b>C) Falsa:</b> una sola ecuación cartesiana (no nula) en $\mathbb R^5$ define un subespacio de dimensión $5-1=4$ (núcleo de una matriz $1\times5$ de rango $1$, U Teor. 3.1 p.111); los subespacios propios tienen dimensiones $1,3,1$: ninguno es de dimensión $4$.</p></li>
+    <li><p><b>D) Falsa</b>, porque A y B son verdaderas.</p></li>
   </ol>
   <p><b>Respuesta:</b> A y B verdaderas, C y D falsas. <b>Nota importante:</b> $A$ tiene rango $4$ (no es regular, $0$ es valor propio) y <b>es diagonalizable</b>. <b>Salida de Maxima:</b> <code>[[[0,1,2],[1,3,1]],[[[0,0,0,1,-1]],[[1,0,0,0,0],[0,1,0,0,0],[0,0,1,0,0]],[[0,0,0,1,1]]]]</code>: valores $0,1,2$, multiplicidades $1,3,1$, y una base de cada subespacio.</p>
   <div class="recipe"><b>Receta:</b> matriz diagonal por bloques: el polinomio característico es el producto de los de los bloques, y los rangos de $A-\lambda I$ se suman bloque a bloque.</div>
@@ -730,19 +796,20 @@
     <dt>Por dónde empiezo</dt><dd>Polinomio, vectores propios y comprobar $AP=P\Lambda$.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$$|A-\lambda I|=(4-\lambda)(3-\lambda)-2=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2).$$
-      <p>Atajo $2\times2$: $\lambda^2-(\operatorname{tr}A)\lambda+|A|$, con traza $7$ y $|A|=10$.</p></li>
-    <li>Dos valores distintos en orden $2$ $\Rightarrow$ diagonalizable (U p.163).</li>
-    <li><p>$\lambda=5$:</p>
-      $$A-5I=\begin{pmatrix}-1&1\cr2&-2\end{pmatrix},$$
-      <p>$x_1=x_2$, $v_1=(1,1)$. $\lambda=2$:</p>
-      $$A-2I=\begin{pmatrix}2&1\cr2&1\end{pmatrix},$$
-      <p>$2x_1+x_2=0$, $v_2=(1,-2)$.</p></li>
-    <li>$$P=\begin{pmatrix}1&1\cr1&-2\end{pmatrix},$$
-      $$\Lambda=\begin{pmatrix}5&0\cr0&2\end{pmatrix}.$$
-      <p>Comprobación:</p>
-      $$AP=\begin{pmatrix}5&2\cr5&-4\end{pmatrix}=P\Lambda$$
-      <p>✓.</p></li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}4-\lambda&1\\ 2&3-\lambda\end{vmatrix}=(4-\lambda)(3-\lambda)-1\cdot2=12-7\lambda+\lambda^2-2=\lambda^2-7\lambda+10.$$
+<p>Raíces: $\lambda=\dfrac{7\pm\sqrt{49-40}}2=\dfrac{7\pm3}2\in\{5,2\}$, es decir, $(\lambda-5)(\lambda-2)$. (Atajo $2\times2$: $\lambda^2-(\operatorname{tr}A)\lambda+|A|$, con traza $7$ y $|A|=10$.)</p></li>
+    <li><p><b>Diagonalizable.</b> Dos valores propios reales distintos en orden $2$ (U p.163).</p></li>
+    <li><p><b>$\lambda=5$.</b></p>
+$$A-5I=\begin{pmatrix}-1&1\\ 2&-2\end{pmatrix}\iff -x_1+x_2=0\iff x_1=x_2.$$
+<p>(La 2.ª fila es $-2$ veces la 1.ª.) Con $x_2=1$: $v_1=(1,1)$.</p></li>
+    <li><p><b>$\lambda=2$.</b></p>
+$$A-2I=\begin{pmatrix}2&1\\ 2&1\end{pmatrix}\iff 2x_1+x_2=0\iff x_2=-2x_1.$$
+<p>Con $x_1=1$: $v_2=(1,-2)$.</p></li>
+    <li><p><b>$P$ y $\Lambda$</b> en el mismo orden:</p>
+$$P=\begin{pmatrix}1&1\\ 1&-2\end{pmatrix},\qquad \Lambda=\begin{pmatrix}5&0\\ 0&2\end{pmatrix},\qquad |P|=-2-1=-3\neq0.$$
+<p>Comprobación $AP=P\Lambda$:</p>
+$$AP=\begin{pmatrix}4+1&4-2\\ 2+3&2-6\end{pmatrix}=\begin{pmatrix}5&2\\ 5&-4\end{pmatrix},\qquad P\Lambda=\begin{pmatrix}5\cdot1&2\cdot1\\ 5\cdot1&2\cdot(-2)\end{pmatrix}=\begin{pmatrix}5&2\\ 5&-4\end{pmatrix}\ ✓.$$</li>
   </ol>
 </details>
 </article>
@@ -759,16 +826,21 @@
     <dt>Por dónde empiezo</dt><dd>Un vector propio por valor.</dd>
   </dl></div>
   <ol class="steps">
-    <li>Triangular: valores propios $2,3,1$, distintos $\Rightarrow$ diagonalizable.</li>
-    <li><p>$\lambda=2$:</p>
-      $$A-2I=\begin{pmatrix}0&1&0\cr0&1&1\cr0&0&-1\end{pmatrix}\Rightarrow x_2=x_3=0:$$
-      <p>$(1,0,0)$. $\lambda=3$:</p>
-      $$A-3I=\begin{pmatrix}-1&1&0\cr0&0&1\cr0&0&-2\end{pmatrix}\Rightarrow x_3=0,\ x_1=x_2:$$
-      <p>$(1,1,0)$. $\lambda=1$:</p>
-      $$A-I=\begin{pmatrix}1&1&0\cr0&2&1\cr0&0&0\end{pmatrix}\Rightarrow x_3=-2x_2,\ x_1=-x_2;$$
-      <p>con $x_2=-1$: $(1,-1,2)$.</p></li>
-    <li>$$P=\begin{pmatrix}1&1&1\cr0&1&-1\cr0&0&2\end{pmatrix},$$
-      <p>$\Lambda=\operatorname{diag}(2,3,1)$ ($|P|=2\neq0$). Verificado: $P^{-1}AP=\operatorname{diag}(2,3,1)$.</p></li>
+    <li><p><b>Valores propios.</b> $A-\lambda I$ es triangular superior:</p>
+$$|A-\lambda I|=(2-\lambda)(3-\lambda)(1-\lambda).$$
+<p>Valores $2,3,1$, distintos: diagonalizable (U p.163).</p></li>
+    <li><p><b>$\lambda=2$.</b></p>
+$$A-2I=\begin{pmatrix}0&1&0\\ 0&1&1\\ 0&0&-1\end{pmatrix}\iff\begin{cases}x_2=0\\ x_2+x_3=0\\ -x_3=0\end{cases}\iff x_2=x_3=0.$$
+<p>$x_1$ libre: $v_1=(1,0,0)$.</p></li>
+    <li><p><b>$\lambda=3$.</b></p>
+$$A-3I=\begin{pmatrix}-1&1&0\\ 0&0&1\\ 0&0&-2\end{pmatrix}\iff\begin{cases}-x_1+x_2=0\\ x_3=0\end{cases}\iff x_1=x_2,\ x_3=0.$$
+<p>$v_2=(1,1,0)$.</p></li>
+    <li><p><b>$\lambda=1$.</b></p>
+$$A-I=\begin{pmatrix}1&1&0\\ 0&2&1\\ 0&0&0\end{pmatrix}\iff\begin{cases}x_1+x_2=0\\ 2x_2+x_3=0\end{cases}\iff x_1=-x_2,\ x_3=-2x_2.$$
+<p>Con $x_2=-1$ (para que $x_1$ salga positivo): $v_3=(1,-1,2)$.</p></li>
+    <li><p><b>$P$ y $\Lambda$.</b></p>
+$$P=\begin{pmatrix}1&1&1\\ 0&1&-1\\ 0&0&2\end{pmatrix},\qquad\Lambda=\begin{pmatrix}2&0&0\\ 0&3&0\\ 0&0&1\end{pmatrix},\qquad |P|=1\cdot1\cdot2=2\neq0.$$
+<p>Control de la columna difícil: $A(1,-1,2)^t=(2-1,\ -3+2,\ 2)^t=(1,-1,2)^t=1\cdot v_3$ ✓. Luego $P^{-1}AP=\Lambda$.</p></li>
   </ol>
 </details>
 </article>
@@ -785,12 +857,15 @@
     <dt>Por dónde empiezo</dt><dd>Calculo $d$ y comparo con 2.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>$A$:</b> $\lambda^2-4\lambda+4=(\lambda-2)^2$, $\alpha=2$.</p>
-      $$A-2I=\begin{pmatrix}1&1\cr-1&-1\end{pmatrix}$$
-      <p>tiene rango $1$, luego $d=1\lt2$: <b>no</b> diagonalizable. (No es triangular: el valor doble no se ve a simple vista.)</p></li>
-    <li><p><b>$B$:</b> valores $2$ ($\alpha=2$) y $1$.</p>
-      $$B-2I=\begin{pmatrix}0&1&0\cr0&0&0\cr0&0&-1\end{pmatrix}$$
-      <p>tiene rango $2$, $d=1\lt2$: <b>no</b> diagonalizable, aunque el valor simple esté «bien».</p></li>
+    <li><p><b>Matriz $A$: polinomio.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}3-\lambda&1\\ -1&1-\lambda\end{vmatrix}=(3-\lambda)(1-\lambda)-1\cdot(-1)=3-4\lambda+\lambda^2+1=\lambda^2-4\lambda+4=(\lambda-2)^2.$$
+<p>$\lambda=2$ doble, $\alpha=2$. (No es triangular: el valor doble no se ve a simple vista.)</p></li>
+    <li><p><b>Multiplicidad geométrica.</b></p>
+$$A-2I=\begin{pmatrix}1&1\\ -1&-1\end{pmatrix}:$$
+<p>la 2.ª fila es $-1$ veces la 1.ª, rango $1$, $d=2-1=1\lt2=\alpha$. Por el Teor. 4.7, <b>$A$ no es diagonalizable</b>.</p></li>
+    <li><p><b>Matriz $B$.</b> Es triangular superior: $|B-\lambda I|=(2-\lambda)^2(1-\lambda)$. Valores $2$ ($\alpha=2$) y $1$ ($\alpha=1$, que cumple $d=1$ por el Teor. 4.5). Estudio el doble:</p>
+$$B-2I=\begin{pmatrix}0&1&0\\ 0&0&0\\ 0&0&-1\end{pmatrix}:$$
+<p>las filas $(0,1,0)$ y $(0,0,-1)$ son independientes, rango $2$, $d=3-2=1\lt2$: <b>$B$ no es diagonalizable</b>, aunque el valor simple esté «bien».</p></li>
   </ol>
 </details>
 </article>
@@ -807,14 +882,16 @@
     <dt>Por dónde empiezo</dt><dd>$d$ según $a$ y $P,\Lambda$ si procede.</dd>
   </dl></div>
   <ol class="steps">
-    <li>Triangular: $\lambda=1$ ($\alpha=2$), $\lambda=2$ ($\alpha=1$), para todo $a$.</li>
-    <li>$$A-I=\begin{pmatrix}0&a&1\cr0&0&0\cr0&0&1\end{pmatrix}.$$
-      <p>Si $a\neq0$, las filas $(0,a,1)$ y $(0,0,1)$ son independientes: rango $2$, $d=1$: <b>no</b>. Si $a=0$: filas $(0,0,1)$ y $(0,0,1)$, rango $1$, $d=2$: <b>sí</b>.</p></li>
-    <li><p>Para $a=0$: $L_1=\{x_3=0\}=\langle(1,0,0),(0,1,0)\rangle$; $L_2$:</p>
-      $$A-2I=\begin{pmatrix}-1&0&1\cr0&-1&0\cr0&0&0\end{pmatrix}\Rightarrow x_2=0,\ x_1=x_3:$$
-      <p>$(1,0,1)$.</p>
-      $$P=\begin{pmatrix}1&0&1\cr0&1&0\cr0&0&1\end{pmatrix},$$
-      <p>$\Lambda=\operatorname{diag}(1,1,2)$.</p></li>
+    <li><p><b>Valores propios.</b> $A-\lambda I$ es triangular superior: $|A-\lambda I|=(1-\lambda)^2(2-\lambda)$. Para todo $a$: $\lambda=1$ ($\alpha=2$) y $\lambda=2$ ($\alpha=1$, con $d=1$ por el Teor. 4.5).</p></li>
+    <li><p><b>Estudio el doble.</b></p>
+$$A-I=\begin{pmatrix}0&a&1\\ 0&0&0\\ 0&0&1\end{pmatrix}.$$
+<ul><li>Si $a\neq0$: las filas $(0,a,1)$ y $(0,0,1)$ son independientes (pivotes en las columnas 2 y 3), rango $2$, $d=3-2=1\lt2$: <b>no</b> diagonalizable.</li>
+<li>Si $a=0$: las filas son $(0,0,1)$ y $(0,0,1)$, iguales; rango $1$, $d=2=\alpha$: <b>sí</b> (Teor. 4.7).</li></ul></li>
+    <li><p><b>Subespacios para $a=0$.</b> $L_1$: la ecuación es $x_3=0$, con $x_1,x_2$ libres, $L_1=\langle(1,0,0),(0,1,0)\rangle$. $L_2$:</p>
+$$A-2I=\begin{pmatrix}-1&0&1\\ 0&-1&0\\ 0&0&0\end{pmatrix}\iff\begin{cases}-x_1+x_3=0\\ -x_2=0\end{cases}\iff x_1=x_3,\ x_2=0\Rightarrow L_2=\langle(1,0,1)\rangle.$$</li>
+    <li><p><b>$P$ y $\Lambda$</b> (para $a=0$):</p>
+$$P=\begin{pmatrix}1&0&1\\ 0&1&0\\ 0&0&1\end{pmatrix},\qquad\Lambda=\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&2\end{pmatrix},\qquad|P|=1\neq0.$$
+<p>Control: $A(1,0,1)^t=(1+1,\ 0,\ 2)^t=2(1,0,1)^t$ ✓.</p></li>
   </ol>
   <p><b>Solución:</b> diagonalizable $\iff a=0$.</p>
 </details>
@@ -832,19 +909,19 @@
     <dt>Por dónde empiezo</dt><dd>$P$, $P^{-1}$ y producto.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>Por qué funciona:</b></p>
-      $$A=P\Lambda P^{-1}\Rightarrow A^2=P\Lambda P^{-1}P\Lambda P^{-1}=P\Lambda^2P^{-1},$$
-      <p>y en general $A^k=P\Lambda^kP^{-1}$; $\Lambda^k$ se obtiene elevando la diagonal.</p></li>
-    <li>$$P=\begin{pmatrix}1&1\cr1&-2\end{pmatrix},$$
-      <p>$|P|=-3$,</p>
-      $$P^{-1}=\frac1{-3}\begin{pmatrix}-2&-1\cr-1&1\end{pmatrix}=\frac13\begin{pmatrix}2&1\cr1&-1\end{pmatrix};$$
-      <p>$\Lambda^k=\operatorname{diag}(5^k,2^k)$.</p></li>
-    <li><p>$\Lambda^kP^{-1}$ multiplica la fila $i$ de $P^{-1}$ por $\lambda_i^k$:</p>
-      $$\frac13\begin{pmatrix}2\cdot5^k&5^k\cr2^k&-2^k\end{pmatrix}.$$
-      <p>Entonces</p>$$A^k=P\Lambda^kP^{-1}=\frac13\begin{pmatrix}2\cdot5^k+2^k&5^k-2^k\cr2\cdot5^k-2\cdot2^k&5^k+2\cdot2^k\end{pmatrix}.$$</li>
-    <li><p><b>Comprobaciones:</b> $k=0$ da $I$; $k=1$ da $A$; $k=2$ da</p>
-      $$\begin{pmatrix}18&7\cr14&11\end{pmatrix}=A^2$$
-      <p>✓ (y $k=3$: $\begin{pmatrix}86&39\cr78&47\end{pmatrix}$).</p></li>
+    <li><p><b>Por qué funciona.</b> De $\Lambda=P^{-1}AP$ sale $A=P\Lambda P^{-1}$, y al multiplicar las $P^{-1}P$ del medio se anulan:</p>
+$$A^2=P\Lambda P^{-1}P\Lambda P^{-1}=P\Lambda^2P^{-1},\qquad\text{y en general}\qquad A^k=P\Lambda^kP^{-1}.$$
+<p>$\Lambda^k$ se obtiene elevando cada elemento de la diagonal.</p></li>
+    <li><p><b>Datos del ejemplo propio 1.</b></p>
+$$P=\begin{pmatrix}1&1\\ 1&-2\end{pmatrix},\quad |P|=-3,\quad P^{-1}=\frac1{-3}\begin{pmatrix}-2&-1\\ -1&1\end{pmatrix}=\frac13\begin{pmatrix}2&1\\ 1&-1\end{pmatrix},\quad\Lambda^k=\begin{pmatrix}5^k&0\\ 0&2^k\end{pmatrix}.$$
+<p>(Inversa $2\times2$: se intercambia la diagonal, se cambia el signo de la otra diagonal y se divide por $|P|$.)</p></li>
+    <li><p><b>Producto $\Lambda^kP^{-1}$:</b> multiplica la fila $1$ de $P^{-1}$ por $5^k$ y la fila $2$ por $2^k$:</p>
+$$\Lambda^kP^{-1}=\frac13\begin{pmatrix}2\cdot5^k&5^k\\ 2^k&-2^k\end{pmatrix}.$$</li>
+    <li><p><b>Producto $P(\Lambda^kP^{-1})$</b>, fila por columna:</p>
+$$A^k=\frac13\begin{pmatrix}1\cdot2\cdot5^k+1\cdot2^k&1\cdot5^k+1\cdot(-2^k)\\ 1\cdot2\cdot5^k-2\cdot2^k&1\cdot5^k-2\cdot(-2^k)\end{pmatrix}=\boxed{\frac13\begin{pmatrix}2\cdot5^k+2^k&5^k-2^k\\ 2\cdot5^k-2\cdot2^k&5^k+2\cdot2^k\end{pmatrix}}$$</li>
+    <li><p><b>Comprobaciones:</b> $k=0$ da $\frac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$; $k=1$ da $\frac13\begin{pmatrix}12&3\\6&9\end{pmatrix}=A$; $k=2$ da</p>
+$$\frac13\begin{pmatrix}50+4&25-4\\ 50-8&25+8\end{pmatrix}=\begin{pmatrix}18&7\\ 14&11\end{pmatrix}=A^2\ ✓$$
+<p>(y $k=3$: $\begin{pmatrix}86&39\\78&47\end{pmatrix}$).</p></li>
   </ol>
 </details>
 </article>
@@ -861,19 +938,22 @@
     <dt>Por dónde empiezo</dt><dd>Construyo $P$ y $\Lambda$ y multiplico.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>a)</b></p>
-      $$P=\begin{pmatrix}1&1\cr1&-1\end{pmatrix},$$
-      $$P^{-1}=\frac12\begin{pmatrix}1&1\cr1&-1\end{pmatrix},$$
-      $$A=P\operatorname{diag}(3,1)P^{-1}=\begin{pmatrix}2&1\cr1&2\end{pmatrix}.$$
-      <p>Comprobación: $A(1,1)^t=(3,3)^t$ ✓.</p></li>
-    <li><p><b>b)</b></p>
-      $$P=\begin{pmatrix}1&0&1\cr0&1&1\cr0&1&0\end{pmatrix}$$
-      <p>($|P|=-1$),</p>
-      $$P^{-1}=\begin{pmatrix}1&-1&1\cr0&0&1\cr0&1&-1\end{pmatrix},$$
-      <p>$\Lambda=\operatorname{diag}(1,1,2)$.</p>
-      $$\Lambda P^{-1}=\begin{pmatrix}1&-1&1\cr0&0&1\cr0&2&-2\end{pmatrix}$$
-      $$A=P\Lambda P^{-1}=\begin{pmatrix}1&1&-1\cr0&2&-1\cr0&0&1\end{pmatrix}.$$
-      <p>Comprobación: $A(0,1,1)^t=(0,1,1)^t$ ✓; $A(1,1,0)^t=(2,2,0)^t$ ✓.</p></li>
+    <li><p><b>a) Planteo.</b> Columnas de $P$ = vectores propios, $\Lambda$ en el mismo orden, y $A=P\Lambda P^{-1}$:</p>
+$$P=\begin{pmatrix}1&1\\ 1&-1\end{pmatrix},\quad |P|=-2,\quad P^{-1}=\frac1{-2}\begin{pmatrix}-1&-1\\ -1&1\end{pmatrix}=\frac12\begin{pmatrix}1&1\\ 1&-1\end{pmatrix},\quad\Lambda=\begin{pmatrix}3&0\\ 0&1\end{pmatrix}.$$</li>
+    <li><p><b>a) Productos.</b> $\Lambda P^{-1}$ multiplica la fila 1 por $3$ y la fila 2 por $1$; luego multiplico por $P$:</p>
+$$\Lambda P^{-1}=\frac12\begin{pmatrix}3&3\\ 1&-1\end{pmatrix},\qquad A=P(\Lambda P^{-1})=\frac12\begin{pmatrix}3+1&3-1\\ 3-1&3+1\end{pmatrix}=\boxed{\begin{pmatrix}2&1\\ 1&2\end{pmatrix}}$$
+<p>Comprobación: $A(1,1)^t=(3,3)^t$ ✓ y $A(1,-1)^t=(1,-1)^t$ ✓.</p></li>
+    <li><p><b>b) Planteo.</b></p>
+$$P=\begin{pmatrix}1&0&1\\ 0&1&1\\ 0&1&0\end{pmatrix},\qquad\Lambda=\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&2\end{pmatrix}.$$
+<p>Por la 1.ª columna, $|P|=1\cdot(1\cdot0-1\cdot1)=-1\neq0$.</p></li>
+    <li><p><b>b) $P^{-1}$ por Gauss-Jordan.</b></p>
+$$\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\ 0&1&1&0&1&0\\ 0&1&0&0&0&1\end{array}\right)\underset{F_3\to F_3-F_2}{\sim}\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\ 0&1&1&0&1&0\\ 0&0&-1&0&-1&1\end{array}\right)\underset{F_3\to-F_3}{\sim}\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\ 0&1&1&0&1&0\\ 0&0&1&0&1&-1\end{array}\right)$$
+$$\underset{\substack{F_1\to F_1-F_3\\ F_2\to F_2-F_3}}{\sim}\left(\begin{array}{ccc|ccc}1&0&0&1&-1&1\\ 0&1&0&0&0&1\\ 0&0&1&0&1&-1\end{array}\right),\qquad P^{-1}=\begin{pmatrix}1&-1&1\\ 0&0&1\\ 0&1&-1\end{pmatrix}.$$</li>
+    <li><p><b>b) Productos.</b> $\Lambda P^{-1}$ deja las filas 1 y 2 y duplica la 3:</p>
+$$\Lambda P^{-1}=\begin{pmatrix}1&-1&1\\ 0&0&1\\ 0&2&-2\end{pmatrix}.$$
+<p>Fila de $P$ por columna: fila $(1,0,1)$: $(1,\ -1+2,\ 1-2)=(1,1,-1)$; fila $(0,1,1)$: $(0,\ 0+2,\ 1-2)=(0,2,-1)$; fila $(0,1,0)$: $(0,0,1)$.</p>
+$$\boxed{A=\begin{pmatrix}1&1&-1\\ 0&2&-1\\ 0&0&1\end{pmatrix}}$$
+<p>Comprobación: $A(1,0,0)^t=(1,0,0)^t$ ✓; $A(0,1,1)^t=(0,1,1)^t$ ✓; $A(1,1,0)^t=(2,2,0)^t$ ✓.</p></li>
   </ol>
 </details>
 </article>
@@ -890,16 +970,16 @@
     <dt>Por dónde empiezo</dt><dd>Pruebo $AP=P\Lambda$ con ambos órdenes.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p>$\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$. Con</p>
-      $$P=\begin{pmatrix}1&1\cr1&-1\end{pmatrix}:$$
-      $$AP=\begin{pmatrix}3&-1\cr3&1\end{pmatrix}=P\operatorname{diag}(3,-1)$$
-      <p>✓.</p></li>
-    <li><p>Con la <b>misma</b> $P$ y $\Lambda=\operatorname{diag}(-1,3)$:</p>
-      $$P\Lambda=\begin{pmatrix}-1&3\cr-1&-3\end{pmatrix}\neq AP.$$
-      <p><b>Falso.</b></p></li>
-    <li><p>Si se intercambian las columnas,</p>
-      $$Q=\begin{pmatrix}1&1\cr-1&1\end{pmatrix},$$
-      <p>entonces $Q^{-1}AQ=\operatorname{diag}(-1,3)$ ✓.</p></li>
+    <li><p><b>Valores propios.</b> $|A-\lambda I|=(1-\lambda)^2-4=\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$, luego $3$ y $-1$, como dice el enunciado.</p></li>
+    <li><p><b>Pareja $(P,\operatorname{diag}(3,-1))$.</b> Calculo los dos lados de $AP=P\Lambda$:</p>
+$$AP=\begin{pmatrix}1&2\\ 2&1\end{pmatrix}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}=\begin{pmatrix}1+2&1-2\\ 2+1&2-1\end{pmatrix}=\begin{pmatrix}3&-1\\ 3&1\end{pmatrix},\qquad P\begin{pmatrix}3&0\\0&-1\end{pmatrix}=\begin{pmatrix}3&-1\\ 3&1\end{pmatrix}.$$
+<p>Coinciden: <b>válida</b> ✓.</p></li>
+    <li><p><b>Pareja $(P,\operatorname{diag}(-1,3))$.</b> Con la <b>misma</b> $P$, multiplicar por $\Lambda$ a la derecha escala la columna 1 por $-1$ y la 2 por $3$:</p>
+$$P\begin{pmatrix}-1&0\\0&3\end{pmatrix}=\begin{pmatrix}-1&3\\ -1&-3\end{pmatrix}\neq\begin{pmatrix}3&-1\\ 3&1\end{pmatrix}=AP.$$
+<p><b>No válida</b>: el $-1$ está en la posición de la columna $(1,1)$, que es vector propio de $3$.</p></li>
+    <li><p><b>Pareja $(Q,\operatorname{diag}(-1,3))$.</b> En $Q$ la 1.ª columna $(1,-1)$ es vector propio de $-1$ y la 2.ª, $(1,1)$, de $3$:</p>
+$$AQ=\begin{pmatrix}1-2&1+2\\ 2-1&2+1\end{pmatrix}=\begin{pmatrix}-1&3\\ 1&3\end{pmatrix},\qquad Q\begin{pmatrix}-1&0\\0&3\end{pmatrix}=\begin{pmatrix}-1&3\\ 1&3\end{pmatrix}.$$
+<p>Coinciden y $|Q|=2\neq0$, luego $Q^{-1}AQ=\operatorname{diag}(-1,3)$: <b>válida</b> ✓.</p></li>
   </ol>
   <p><b>Moraleja</b> (U p.166): $P$ y $\Lambda$ no son únicas, pero se mueven juntas.</p>
 </details>
@@ -917,10 +997,14 @@
     <dt>Por dónde empiezo</dt><dd>Polinomio y número de raíces reales.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>$A$ (giro de $90^\circ$).</b> $|A-\lambda I|=\lambda^2+1$, sin raíces reales. No hay ningún vector propio real (un giro de $90^\circ$ no deja ninguna dirección fija): no existe base de vectores propios (Teor. 4.6). <b>No diagonalizable en $\mathbb R$.</b></li>
-    <li><p><b>$B$.</b> Desarrollando por la primera fila:</p>
-      $$(1-\lambda)\big[(1-\lambda)(3-\lambda)+2\big]=(1-\lambda)(\lambda^2-4\lambda+5);$$
-      <p>el discriminante es $16-20\lt0$. Solo $\lambda=1$ es real, con $\alpha=1=d$, pero $\sum\alpha_i=1\lt3$: <b>no diagonalizable</b> en $\mathbb R$.</p></li>
+    <li><p><b>$A$ (giro de $90^\circ$).</b></p>
+$$|A-\lambda I|=\begin{vmatrix}-\lambda&-1\\ 1&-\lambda\end{vmatrix}=\lambda^2-(-1)\cdot1=\lambda^2+1.$$
+<p>$\lambda^2+1=0$ no tiene raíces reales. No hay ningún vector propio real (un giro de $90^\circ$ no deja ninguna dirección fija): no existe base de vectores propios (Teor. 4.6). <b>No diagonalizable en $\mathbb R$.</b></p></li>
+    <li><p><b>$B$: polinomio.</b> Desarrollo por la 1.ª fila, que solo tiene $1-\lambda$:</p>
+$$|B-\lambda I|=(1-\lambda)\begin{vmatrix}1-\lambda&-2\\ 1&3-\lambda\end{vmatrix}=(1-\lambda)\big[(1-\lambda)(3-\lambda)+2\big]=(1-\lambda)(\lambda^2-4\lambda+5).$$</li>
+    <li><p><b>$B$: raíces.</b> El discriminante de $\lambda^2-4\lambda+5$ es $16-20=-4\lt0$: no tiene raíces reales. Solo $\lambda=1$ es real, con $\alpha=1=d$, pero</p>
+$$\sum\alpha_i=1\lt3:$$
+<p>no hay $3$ vectores propios independientes. <b>No diagonalizable</b> en $\mathbb R$ (Teor. 4.7 exige que todas las raíces sean reales).</p></li>
   </ol>
   <p><b>Trampa:</b> «el único valor propio cumple $d=\alpha$» no basta; hay que comprobar antes que todas las raíces sean reales.</p>
 </details>
@@ -938,11 +1022,18 @@
     <dt>Por dónde empiezo</dt><dd>Núcleo y vector $(1,1,1)$.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$\operatorname{rang}A=1\lt3\Rightarrow|A|=0\Rightarrow0$ es valor propio (E 4.26 A) y $d_0=\dim\operatorname{Nuc}A=3-1=2$.</li>
-    <li>Como $1\le d_0\le\alpha_0$, $\alpha_0\ge2$. Además $A(1,1,1)^t=(3,3,3)^t$: $3$ es valor propio. Como $\alpha_0+\alpha_3\le3$ y $\alpha_3\ge1$: $\alpha_0=2$, $\alpha_3=1$ (coincide con $|A-\lambda I|=-\lambda^2(\lambda-3)$; la traza $3=0+0+3$).</li>
-    <li>$d_0=2=\alpha_0$, $d_3=1=\alpha_3$: <b>diagonalizable</b>. $L_0$: $x_1+x_2+x_3=0$, base $(1,-1,0),(1,0,-1)$; $L_3=\langle(1,1,1)\rangle$.</li>
-    <li>$$P=\begin{pmatrix}1&1&1\cr-1&0&1\cr0&-1&1\end{pmatrix}$$
-      <p>($|P|=3$), $\Lambda=\operatorname{diag}(0,0,3)$ (verificado con sympy).</p></li>
+    <li><p><b>Polinomio sin desarrollar a ciegas.</b> $C_1\to C_1+C_2+C_3$ (no cambia el determinante): la columna 1 pasa a ser $(3-\lambda,3-\lambda,3-\lambda)$ y saco el factor común:</p>
+$$|A-\lambda I|=\begin{vmatrix}1-\lambda&1&1\\ 1&1-\lambda&1\\ 1&1&1-\lambda\end{vmatrix}=(3-\lambda)\begin{vmatrix}1&1&1\\ 1&1-\lambda&1\\ 1&1&1-\lambda\end{vmatrix}.$$
+<p>$F_2\to F_2-F_1$ y $F_3\to F_3-F_1$ dejan una triangular:</p>
+$$=(3-\lambda)\begin{vmatrix}1&1&1\\ 0&-\lambda&0\\ 0&0&-\lambda\end{vmatrix}=(3-\lambda)\lambda^2=-\lambda^2(\lambda-3).$$
+<p>$\lambda=0$ con $\alpha_0=2$ y $\lambda=3$ con $\alpha_3=1$ (control: traza $3=0+0+3$).</p></li>
+    <li><p><b>$\lambda=0$.</b> $L_0=\operatorname{Nuc}A$: las tres filas son $(1,1,1)$, rango $1$, $d_0=3-1=2=\alpha_0$. Ecuación $x_1+x_2+x_3=0$; con $x_2=\alpha$, $x_3=\beta$: $x_1=-\alpha-\beta$,</p>
+$$(-\alpha-\beta,\alpha,\beta)=-\alpha(1,-1,0)-\beta(1,0,-1),\qquad L_0=\langle(1,-1,0),(1,0,-1)\rangle.$$
+<p>(Que $0$ sea valor propio ya se veía en $|A|=0$, E 4.26 A.)</p></li>
+    <li><p><b>$\lambda=3$.</b> Simple, $d_3=1$. Como cada fila de $A$ suma $3$, $A(1,1,1)^t=(3,3,3)^t$: $L_3=\langle(1,1,1)\rangle$.</p></li>
+    <li><p><b>Veredicto y matrices.</b> $d_0=2=\alpha_0$ y $d_3=1=\alpha_3$: <b>diagonalizable</b> (Teor. 4.7).</p>
+$$P=\begin{pmatrix}1&1&1\\ -1&0&1\\ 0&-1&1\end{pmatrix},\qquad\Lambda=\begin{pmatrix}0&0&0\\ 0&0&0\\ 0&0&3\end{pmatrix},$$
+<p>$|P|=1\cdot(0+1)-1\cdot(-1-0)+1\cdot(1-0)=3\neq0$. Un valor propio $0$ no impide diagonalizar.</p></li>
   </ol>
   <p><b>Moraleja:</b> una matriz singular puede ser perfectamente diagonalizable: «singular» y «diagonalizable» son independientes.</p>
 </details>
@@ -960,14 +1051,23 @@
     <dt>Por dónde empiezo</dt><dd>Caso concreto con $d$; general con desigualdades.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>a)</b> Se multiplica y se comprueba $A^2=A$. $|A-\lambda I|=-\lambda(\lambda-1)^2$.</p>
-      $$A-I=\begin{pmatrix}0&0&1\cr0&0&1\cr0&0&-1\end{pmatrix},$$
-      <p>rango $1$, $d_1=2=\alpha_1$; $\lambda=0$ simple. Diagonalizable:</p>
-      $$P=\begin{pmatrix}1&0&1\cr0&1&1\cr0&0&-1\end{pmatrix}$$
-      <p>(columnas $(1,0,0),(0,1,0)\in L_1$ y $(1,1,-1)\in L_0$), $\Lambda=\operatorname{diag}(1,1,0)$.</p></li>
-    <li><b>b) Valores propios posibles.</b> Si $Av=\lambda v$, $v\neq0$, entonces $A^2v=\lambda^2v$ y $A^2v=Av=\lambda v$, luego $(\lambda^2-\lambda)v=0$ y, como $v\neq0$, $\lambda\in\{0,1\}$.</li>
-    <li>$L_0=\operatorname{Nuc}A$ tiene dimensión $n-r$, con $r=\operatorname{rang}A$ (U Teor. 3.1, p.111). Todo vector de la imagen es propio de valor $1$: si $y=Ax$, $Ay=A^2x=Ax=y$. Luego $\operatorname{Im}A\subseteq L_1$ y $d_1\ge r$.</li>
-    <li>Entonces $d_0+d_1\ge n$. Pero $d_i\le\alpha_i$ (Teor. 4.5) y $\alpha_0+\alpha_1\le n$ (grado del polinomio). Todo son igualdades: $d_0=\alpha_0$, $d_1=\alpha_1$ y $\alpha_0+\alpha_1=n$ (todas las raíces son reales). Por el Teor. 4.7, $A$ es diagonalizable, semejante a $\operatorname{diag}(1,\dots,1,0,\dots,0)$ con $r$ unos. (Los casos $A=I$ y $A=0$ valen igual con el subespacio que falta reducido a $\{0\}$.)</li>
+    <li><p><b>a) $A^2=A$.</b> Fila por columna:</p>
+$$A^2=\begin{pmatrix}1&0&1\\ 0&1&1\\ 0&0&0\end{pmatrix}\begin{pmatrix}1&0&1\\ 0&1&1\\ 0&0&0\end{pmatrix}=\begin{pmatrix}1&0&1+0+0\\ 0&1&0+1+0\\ 0&0&0\end{pmatrix}=A\ ✓.$$</li>
+    <li><p><b>a) Valores propios.</b> $A-\lambda I$ es triangular superior: $|A-\lambda I|=(1-\lambda)^2(-\lambda)=-\lambda(\lambda-1)^2$. $\lambda=1$ ($\alpha=2$), $\lambda=0$ ($\alpha=1$).</p></li>
+    <li><p><b>a) Subespacios.</b></p>
+$$A-I=\begin{pmatrix}0&0&1\\ 0&0&1\\ 0&0&-1\end{pmatrix}\iff x_3=0:$$
+<p>rango $1$, $d_1=2=\alpha_1$, $L_1=\langle(1,0,0),(0,1,0)\rangle$. Para $\lambda=0$, $Ax=0\iff x_1+x_3=0,\ x_2+x_3=0$; con $x_3=-1$: $L_0=\langle(1,1,-1)\rangle$.</p></li>
+    <li><p><b>a) Diagonalización.</b> $d_i=\alpha_i$ para ambos (Teor. 4.7):</p>
+$$P=\begin{pmatrix}1&0&1\\ 0&1&1\\ 0&0&-1\end{pmatrix},\qquad\Lambda=\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&0\end{pmatrix},\qquad|P|=-1\neq0.$$</li>
+    <li><p><b>b) Valores propios posibles.</b> Si $Av=\lambda v$ con $v\neq0$, aplico $A$ otra vez:</p>
+$$A^2v=A(\lambda v)=\lambda^2v\qquad\text{y}\qquad A^2v=Av=\lambda v.$$
+<p>Restando, $(\lambda^2-\lambda)v=0$ y, como $v\neq0$, $\lambda(\lambda-1)=0$: $\lambda\in\{0,1\}$.</p></li>
+    <li><p><b>b) Dimensiones.</b> $L_0=\operatorname{Nuc}A$ tiene dimensión $n-r$, con $r=\operatorname{rang}A$ (U Teor. 3.1, p.111). Todo vector de la imagen es propio de valor $1$: si $y=Ax$,</p>
+$$Ay=A^2x=Ax=y.$$
+<p>Luego $\operatorname{Im}A\subseteq L_1$ y $d_1\ge\dim\operatorname{Im}A=r$.</p></li>
+    <li><p><b>b) Cierre.</b> Sumando, $d_0+d_1\ge(n-r)+r=n$. Pero $d_i\le\alpha_i$ (Teor. 4.5) y $\alpha_0+\alpha_1\le n$ (grado del polinomio):</p>
+$$n\le d_0+d_1\le\alpha_0+\alpha_1\le n.$$
+<p>Todo son igualdades: $d_0=\alpha_0$, $d_1=\alpha_1$ y $\alpha_0+\alpha_1=n$ (todas las raíces son reales). Por el Teor. 4.7, $A$ es diagonalizable, semejante a $\operatorname{diag}(1,\dots,1,0,\dots,0)$ con $r$ unos. (Los casos $A=I$ y $A=0$ valen igual con el subespacio que falta reducido a $\{0\}$.)</p></li>
   </ol>
 </details>
 </article>
@@ -1003,9 +1103,15 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Factorización completa.</b> $\lambda^2-1=(\lambda-1)(\lambda+1)$, luego $$\det(A-\lambda I)=(\lambda+6)(\lambda-1)(\lambda+1).$$ Los valores propios son $-6$, $1$ y $-1$: <b>reales y distintos</b>.</li>
-    <li><b>Multiplicidades.</b> Cada raíz aparece una vez, $\alpha=1$ (Def. 4.11). Por el Teorema 4.5, $1\le d\le\alpha=1$, luego $d=1=\alpha$ en los tres.</li>
-    <li><b>Conclusión.</b> Por el Teorema 4.7 (corolario de U p.163: $3$ valores propios distintos en orden $3$), <b>sí se puede saber: $A$ es diagonalizable</b>, semejante a $\operatorname{diag}(-6,1,-1)$. No hace falta conocer $A$.</li>
+    <li><p><b>Factorizo por completo el polinomio.</b> $\lambda^2-1$ es una diferencia de cuadrados:</p>
+$$\lambda^2-1=(\lambda-1)(\lambda+1)\quad\Longrightarrow\quad\det(A-\lambda I)=(\lambda+6)(\lambda-1)(\lambda+1).$$</li>
+    <li><p><b>Valores propios.</b> Igualo a cero:</p>
+$$(\lambda+6)(\lambda-1)(\lambda+1)=0\iff\lambda\in\{-6,\ 1,\ -1\}.$$
+<p>Son tres valores propios <b>reales y distintos</b>, cada uno con multiplicidad algebraica $\alpha=1$ (Def. 4.11).</p></li>
+    <li><p><b>Multiplicidades geométricas.</b> Por el Teorema 4.5, $1\le d\le\alpha=1$, luego en los tres</p>
+$$d=1=\alpha.$$</li>
+    <li><p><b>Conclusión.</b> Todas las raíces son reales y $d_i=\alpha_i$ para cada valor propio; por el Teorema 4.7 (o el corolario de U p.163: $3$ valores propios distintos en orden $3$), <b>sí se puede saber: $A$ es diagonalizable</b>, semejante a</p>
+$$\begin{pmatrix}-6&0&0\\ 0&1&0\\ 0&0&-1\end{pmatrix}.$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1031,10 +1137,19 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Matriz de $f$ en la base canónica</b> (columnas = imágenes de $e_1,e_2$): $$A=\begin{pmatrix}7&4\cr-2&1\end{pmatrix}.$$ Es un endomorfismo de $\mathbb R^2$.</li>
-    <li><b>C es falsa:</b> toda matriz asociada a $f$ es $2\times2$ y su rango es $\le2$, nunca $3$.</li>
-    <li><b>A es falsa:</b> una matriz ortogonal cumple $A^tA=I$ (tema 5.2), así que sus columnas tienen norma $1$; la primera, $(7,-2)$, tiene norma $\sqrt{53}\neq1$.</li>
-    <li><b>B:</b> $\operatorname{tr}A=8$ y $|A|=7+8=15$, luego $$p(\lambda)=\lambda^2-8\lambda+15=(\lambda-3)(\lambda-5).$$ Dos valores propios reales distintos en $\mathbb R^2$: $f$ es diagonalizable (Teor. 4.7) y en la base de vectores propios su matriz es $\operatorname{diag}(3,5)$. <b>Respuesta: B.</b></li>
+    <li><p><b>Matriz de $f$ en la base canónica</b> (columnas = imágenes de $e_1$ y $e_2$): $f(1,0)=(7,-2)$ y $f(0,1)=(4,1)$, luego</p>
+$$A=\begin{pmatrix}7&4\\ -2&1\end{pmatrix}.$$
+<p>$f$ es un endomorfismo de $\mathbb R^2$.</p></li>
+    <li><p><b>C) Falsa.</b> Toda matriz asociada a $f$ es $2\times2$ y su rango es $\le2$; nunca puede ser $3$.</p></li>
+    <li><p><b>A) Falsa.</b> Una matriz ortogonal cumple $A^tA=I$ (tema 5.2), así que sus columnas tienen norma $1$. La primera columna, $(7,-2)$, tiene norma</p>
+$$\sqrt{7^2+(-2)^2}=\sqrt{53}\neq1.$$</li>
+    <li><p><b>B) Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}7-\lambda&4\\ -2&1-\lambda\end{vmatrix}=(7-\lambda)(1-\lambda)-4\cdot(-2)=7-8\lambda+\lambda^2+8=\lambda^2-8\lambda+15.$$</li>
+    <li><p><b>B) Raíces.</b></p>
+$$\lambda=\frac{8\pm\sqrt{64-60}}{2}=\frac{8\pm2}{2}\in\{5,\ 3\},\qquad p(\lambda)=(\lambda-3)(\lambda-5).$$</li>
+    <li><p><b>B) Conclusión.</b> Dos valores propios reales y distintos en $\mathbb R^2$: $\alpha=d=1$ en ambos (Teor. 4.5), luego $f$ es diagonalizable (Teor. 4.7) y en una base de vectores propios su matriz es</p>
+$$\begin{pmatrix}3&0\\ 0&5\end{pmatrix}.$$
+<p><b>Respuesta: B.</b></p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1060,9 +1175,15 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio característico.</b> $A-\lambda I$ es triangular superior, así que $p(\lambda)=(1-\lambda)(2-\lambda)(3-\lambda)$.</li>
-    <li><b>Valores propios:</b> $1,2,3$, reales y distintos, con $\alpha=1$ cada uno ($d=1=\alpha$ por el Teor. 4.5).</li>
-    <li><b>Diagonalizable</b> (corolario de U p.163 o Teor. 4.7): $A$ es semejante a $$\Lambda=\begin{pmatrix}1&0&0\cr0&2&0\cr0&0&3\end{pmatrix}.$$ <b>Esta es la matriz diagonal pedida.</b></li>
+    <li><p><b>Matriz $A-\lambda I$.</b></p>
+$$A-\lambda I=\begin{pmatrix}1-\lambda&1&1\\ 0&2-\lambda&1\\ 0&0&3-\lambda\end{pmatrix}.$$
+<p>Es triangular superior; su determinante es el producto de la diagonal:</p>
+$$p(\lambda)=|A-\lambda I|=(1-\lambda)(2-\lambda)(3-\lambda).$$</li>
+    <li><p><b>Valores propios.</b></p>
+$$p(\lambda)=0\iff\lambda\in\{1,\ 2,\ 3\}.$$
+<p>Reales y distintos, con $\alpha=1$ cada uno; por el Teor. 4.5, $1\le d\le\alpha=1$, luego $d=1=\alpha$.</p></li>
+    <li><p><b>Conclusión.</b> Por el Teorema 4.7 (o el corolario de U p.163), $A$ es diagonalizable y es semejante a la matriz diagonal formada por sus valores propios:</p>
+$$\boxed{\Lambda=\begin{pmatrix}1&0&0\\ 0&2&0\\ 0&0&3\end{pmatrix}}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1090,9 +1211,14 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio característico.</b> $A$ es triangular: $|A-\lambda I|=(9-\lambda)^2$. Único valor propio $\lambda=9$, con $\alpha=2$.</li>
-    <li><b>Multiplicidad geométrica.</b> $$A-9I=\begin{pmatrix}0&9\cr0&0\end{pmatrix}$$ tiene rango $1$, luego $d=2-1=1$ y $L_9=\{y=0\}=\langle(1,0)\rangle$.</li>
-    <li><b>Conclusión.</b> $d=1\neq2=\alpha$: por el Teorema 4.7, $A$ <b>no es diagonalizable</b>; <b>no existe ninguna matriz diagonal semejante a $A$</b>.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}9-\lambda&9\\ 0&9-\lambda\end{vmatrix}=(9-\lambda)(9-\lambda)-9\cdot0=(9-\lambda)^2.$$
+<p>Único valor propio $\lambda=9$, con multiplicidad algebraica $\alpha=2$.</p></li>
+    <li><p><b>Multiplicidad geométrica.</b></p>
+$$A-9I=\begin{pmatrix}0&9\\ 0&0\end{pmatrix},\qquad (A-9I)\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\iff 9y=0\iff y=0.$$
+<p>$\operatorname{rang}(A-9I)=1$, así que</p>
+$$d=2-1=1,\qquad L_9=\langle(1,0)\rangle.$$</li>
+    <li><p><b>Conclusión.</b> $d=1\neq2=\alpha$: por el Teorema 4.7, $A$ <b>no es diagonalizable</b>, es decir, <b>no existe ninguna matriz diagonal semejante a $A$</b>.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1118,10 +1244,19 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio</b> (por la 1.ª columna, con dos ceros): $$(2-\lambda)\big[(3-\lambda)(1-\lambda)+1\big]=(2-\lambda)(\lambda^2-4\lambda+4)=(2-\lambda)^3.$$ Único valor propio $\lambda=2$, con $\alpha=3$.</li>
-    <li><b>Subespacio propio.</b> $$A-2I=\begin{pmatrix}0&2&-2\cr0&1&-1\cr0&1&-1\end{pmatrix}:$$ las filas son proporcionales a $(0,1,-1)$, rango $1$. Ecuación $x_2-x_3=0$; $L_2=\langle(1,0,0),(0,1,1)\rangle$, $d=3-1=2$.</li>
-    <li><b>Conclusión.</b> $d=2\neq3=\alpha$: por el Teorema 4.7, <b>$A$ no es diagonalizable</b> y la matriz diagonal pedida <b>no existe</b>.</li>
-    <li><b>Ecuaciones de los subespacios propios.</b> Hay uno solo, $L_2:\ x_2-x_3=0$, de dimensión $2$.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}2-\lambda&2&-2\\ 0&3-\lambda&-1\\ 0&1&1-\lambda\end{vmatrix}.$$
+<p>Desarrollo por la 1.ª columna, que tiene dos ceros:</p>
+$$=(2-\lambda)\begin{vmatrix}3-\lambda&-1\\ 1&1-\lambda\end{vmatrix}=(2-\lambda)\big[(3-\lambda)(1-\lambda)-(-1)\cdot1\big]=(2-\lambda)\big[3-4\lambda+\lambda^2+1\big].$$
+$$=(2-\lambda)(\lambda^2-4\lambda+4)=(2-\lambda)(\lambda-2)^2=(2-\lambda)^3.$$
+<p>Único valor propio $\lambda=2$, con $\alpha=3$.</p></li>
+    <li><p><b>Subespacio propio $L_2$.</b> Resuelvo $(A-2I)x=0$ por Gauss:</p>
+$$A-2I=\begin{pmatrix}0&2&-2\\ 0&1&-1\\ 0&1&-1\end{pmatrix}\underset{\substack{F_1\to F_1-2F_2\\ F_3\to F_3-F_2}}{\sim}\begin{pmatrix}0&0&0\\ 0&1&-1\\ 0&0&0\end{pmatrix}.$$
+<p>Rango $1$; queda la ecuación $x_2-x_3=0$. Con $x_1=\alpha$, $x_3=\beta$ libres, $x_2=\beta$:</p>
+$$(x_1,x_2,x_3)=(\alpha,\beta,\beta)=\alpha(1,0,0)+\beta(0,1,1),\qquad L_2=\langle(1,0,0),(0,1,1)\rangle,\qquad d=3-1=2.$$</li>
+    <li><p><b>Conclusión.</b> $d=2\neq3=\alpha$: por el Teorema 4.7, <b>$A$ no es diagonalizable</b> y la matriz diagonal semejante pedida <b>no existe</b>.</p></li>
+    <li><p><b>Ecuaciones de los subespacios propios.</b> Hay uno solo:</p>
+$$L_2:\ x_2-x_3=0\qquad(\dim L_2=2).$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1147,9 +1282,17 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio</b> (por la 1.ª fila, con dos ceros): $$(3-\lambda)\begin{vmatrix}4-\lambda&-1\cr1&2-\lambda\end{vmatrix}=(3-\lambda)\big[(4-\lambda)(2-\lambda)+1\big]=(3-\lambda)(\lambda^2-6\lambda+9)=(3-\lambda)^3.$$ Único valor propio $\lambda=3$, con $\alpha=3$.</li>
-    <li><b>Subespacio propio.</b> $$A-3I=\begin{pmatrix}0&0&0\cr0&1&-1\cr0&1&-1\end{pmatrix}$$ tiene rango $1$; ecuación $y-z=0$; $L_3=\langle(1,0,0),(0,1,1)\rangle$, $d=2$.</li>
-    <li><b>Conclusión.</b> $d=2\lt3=\alpha$, luego por el Teorema 4.7 $A$ no es diagonalizable. $\blacksquare$</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}3-\lambda&0&0\\ 0&4-\lambda&-1\\ 0&1&2-\lambda\end{vmatrix}.$$
+<p>Desarrollo por la 1.ª fila, que solo tiene $3-\lambda$:</p>
+$$=(3-\lambda)\begin{vmatrix}4-\lambda&-1\\ 1&2-\lambda\end{vmatrix}=(3-\lambda)\big[(4-\lambda)(2-\lambda)-(-1)\cdot1\big]=(3-\lambda)\big[8-6\lambda+\lambda^2+1\big].$$
+$$=(3-\lambda)(\lambda^2-6\lambda+9)=(3-\lambda)(\lambda-3)^2=(3-\lambda)^3.$$
+<p>Único valor propio $\lambda=3$, con $\alpha=3$.</p></li>
+    <li><p><b>Subespacio propio.</b></p>
+$$A-3I=\begin{pmatrix}0&0&0\\ 0&1&-1\\ 0&1&-1\end{pmatrix}\underset{F_3\to F_3-F_2}{\sim}\begin{pmatrix}0&0&0\\ 0&1&-1\\ 0&0&0\end{pmatrix}.$$
+<p>Rango $1$; ecuación $y-z=0$. Con $x=\alpha$, $z=\beta$: $(\alpha,\beta,\beta)=\alpha(1,0,0)+\beta(0,1,1)$, así que</p>
+$$L_3=\langle(1,0,0),(0,1,1)\rangle,\qquad d=3-1=2.$$</li>
+    <li><p><b>Conclusión.</b> $d=2\lt3=\alpha$: no hay $3$ vectores propios independientes y, por el Teorema 4.7, <b>$A$ no es diagonalizable</b>. $\blacksquare$</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1175,10 +1318,17 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Sustituir $b=a$:</b> $2a-b=a$, $2a-2b=0$, $-a+b=0$, $-a+2b=a$, luego $$A=\begin{pmatrix}a&0&0\cr1&a&2\cr0&0&a\end{pmatrix}.$$</li>
-    <li><b>Polinomio</b> (por la 1.ª fila): $$(a-\lambda)\begin{vmatrix}a-\lambda&2\cr0&a-\lambda\end{vmatrix}=(a-\lambda)^3.$$ Único valor propio $\lambda=a$, con $\alpha=3$.</li>
-    <li><b>Subespacio propio.</b> $$A-aI=\begin{pmatrix}0&0&0\cr1&0&2\cr0&0&0\end{pmatrix}$$ tiene rango $1$ <b>para todo $a$</b>. Ecuación $x+2z=0$, $L_a=\langle(0,1,0),(-2,0,1)\rangle$, $d=2$.</li>
-    <li><b>Conclusión.</b> $d=2\neq3=\alpha$: para $a=b$, $A$ <b>no es diagonalizable</b> (Teor. 4.7).</li>
+    <li><p><b>Sustituyo $b=a$</b> en cada entrada:</p>
+$$2a-b=a,\qquad 2a-2b=0,\qquad -a+b=0,\qquad -a+2b=a,$$
+$$A=\begin{pmatrix}a&0&0\\ 1&a&2\\ 0&0&a\end{pmatrix}.$$</li>
+    <li><p><b>Polinomio característico.</b> Desarrollo por la 1.ª fila, que solo tiene $a-\lambda$:</p>
+$$|A-\lambda I|=\begin{vmatrix}a-\lambda&0&0\\ 1&a-\lambda&2\\ 0&0&a-\lambda\end{vmatrix}=(a-\lambda)\begin{vmatrix}a-\lambda&2\\ 0&a-\lambda\end{vmatrix}=(a-\lambda)(a-\lambda)^2=(a-\lambda)^3.$$
+<p>Único valor propio $\lambda=a$, con $\alpha=3$.</p></li>
+    <li><p><b>Subespacio propio.</b></p>
+$$A-aI=\begin{pmatrix}0&0&0\\ 1&0&2\\ 0&0&0\end{pmatrix}\iff x+2z=0.$$
+<p>Rango $1$ <b>para todo $a$</b>. Con $y=\alpha$, $z=\beta$ libres, $x=-2\beta$:</p>
+$$(-2\beta,\alpha,\beta)=\alpha(0,1,0)+\beta(-2,0,1),\qquad L_a=\langle(0,1,0),(-2,0,1)\rangle,\qquad d=3-1=2.$$</li>
+    <li><p><b>Conclusión.</b> $d=2\neq3=\alpha$: por el Teorema 4.7, para $a=b$ la matriz $A$ <b>no es diagonalizable</b>.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1207,11 +1357,23 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio.</b> $A-\lambda I$ es triangular superior: $p(\lambda)=(a-\lambda)(-2-\lambda)(2-\lambda)$. Valores propios: $a$, $-2$ y $2$.</li>
-    <li><b>Caso $a\neq\pm2$.</b> Tres valores propios reales distintos, $\alpha=d=1$ (Teor. 4.5): <b>diagonalizable</b> para cualquier $b$ (corolario de U p.163).</li>
-    <li><b>Caso $a=2$.</b> $\lambda=2$ doble y $\lambda=-2$ simple. $$A-2I=\begin{pmatrix}0&b&0\cr0&-4&0\cr0&0&0\end{pmatrix}:$$ las filas $(0,b,0)$ y $(0,-4,0)$ son proporcionales, rango $1$; ecuación $y=0$, $L_2=\langle(1,0,0),(0,0,1)\rangle$, $d_2=2=\alpha_2$. El valor simple cumple $d=\alpha=1$: <b>diagonalizable</b> (Teor. 4.7).</li>
-    <li><b>Caso $a=-2$.</b> $\lambda=-2$ doble y $\lambda=2$ simple. $$A+2I=\begin{pmatrix}0&b&0\cr0&0&0\cr0&0&4\end{pmatrix}:$$ como $b\neq0$, las filas $(0,b,0)$ y $(0,0,4)$ son independientes, rango $2$; ecuaciones $y=0,\ z=0$, $L_{-2}=\langle(1,0,0)\rangle$, $d=1\lt2=\alpha$: <b>no diagonalizable</b>.</li>
-    <li><b>Resumen.</b> $A$ es diagonalizable $\iff a\neq-2$.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$A-\lambda I=\begin{pmatrix}a-\lambda&b&0\\ 0&-2-\lambda&0\\ 0&0&2-\lambda\end{pmatrix}$$
+<p>es triangular superior, luego</p>
+$$p(\lambda)=(a-\lambda)(-2-\lambda)(2-\lambda).$$
+<p>Valores propios: $a$, $-2$ y $2$. Solo se repiten si $a=2$ o $a=-2$.</p></li>
+    <li><p><b>Caso $a\neq2$ y $a\neq-2$.</b> Tres valores propios reales y distintos, cada uno con $\alpha=1$ y, por el Teor. 4.5, $d=1=\alpha$. Por el Teor. 4.7, <b>$A$ es diagonalizable</b>, para cualquier $b$.</p></li>
+    <li><p><b>Caso $a=2$.</b> $\lambda=2$ doble ($\alpha=2$) y $\lambda=-2$ simple ($d=\alpha=1$). Estudio el doble:</p>
+$$A-2I=\begin{pmatrix}0&b&0\\ 0&-4&0\\ 0&0&0\end{pmatrix}\underset{F_1\to F_1+\frac b4F_2}{\sim}\begin{pmatrix}0&0&0\\ 0&-4&0\\ 0&0&0\end{pmatrix}.$$
+<p>Rango $1$; ecuación $y=0$, $L_2=\langle(1,0,0),(0,0,1)\rangle$ y</p>
+$$d_2=3-1=2=\alpha_2.$$
+<p>Por el Teor. 4.7, <b>$A$ es diagonalizable</b>.</p></li>
+    <li><p><b>Caso $a=-2$.</b> $\lambda=-2$ doble ($\alpha=2$) y $\lambda=2$ simple. Estudio el doble:</p>
+$$A+2I=\begin{pmatrix}0&b&0\\ 0&0&0\\ 0&0&4\end{pmatrix}.$$
+<p>Como $b\neq0$, las filas $(0,b,0)$ y $(0,0,4)$ tienen el pivote en columnas distintas: son independientes y el rango es $2$. Ecuaciones $by=0$, $4z=0$, es decir, $y=z=0$: $L_{-2}=\langle(1,0,0)\rangle$ y</p>
+$$d_{-2}=3-2=1\lt2=\alpha_{-2}.$$
+<p>Por el Teor. 4.7, <b>$A$ no es diagonalizable</b>.</p></li>
+    <li><p><b>Resumen.</b> $A$ es diagonalizable $\iff a\neq-2$ (es decir, si $a\neq\pm2$ y si $a=2$; no lo es si $a=-2$).</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1237,11 +1399,21 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio</b> (por la 1.ª fila, $(5-\lambda,0,0)$): $$(5-\lambda)\begin{vmatrix}-1-\lambda&a\cr0&b-\lambda\end{vmatrix}=(5-\lambda)(-1-\lambda)(b-\lambda).$$ Valores propios: $5$, $-1$ y $b$.</li>
-    <li><b>Caso $b\neq5$ y $b\neq-1$.</b> Tres valores distintos: <b>diagonalizable</b> para todo $a$.</li>
-    <li><b>Caso $b=5$.</b> $\lambda=5$ doble, $\lambda=-1$ simple. $$A-5I=\begin{pmatrix}0&0&0\cr0&-6&a\cr3&0&0\end{pmatrix}:$$ las filas $(0,-6,a)$ y $(3,0,0)$ son independientes para todo $a$ (la primera tiene $-6\neq0$ en la 2.ª columna). Rango $2$, $d_5=1\lt2$: <b>no diagonalizable, para todo $a$</b>.</li>
-    <li><b>Caso $b=-1$.</b> $\lambda=-1$ doble, $\lambda=5$ simple. $$A+I=\begin{pmatrix}6&0&0\cr0&0&a\cr3&0&0\end{pmatrix}$$ (la fila 3 es la mitad de la 1). Si $a\neq0$: filas $(6,0,0)$ y $(0,0,a)$ independientes, rango $2$, $d=1\lt2$: <b>no</b>. Si $a=0$: solo queda $(6,0,0)$, rango $1$, $d=2=\alpha$: <b>sí</b>, con $L_{-1}=\langle(0,1,0),(0,0,1)\rangle$ y $L_5=\langle(2,0,1)\rangle$.</li>
-    <li><b>Resumen.</b> $A$ es diagonalizable $\iff$ ($b\neq5$ y $b\neq-1$) <b>o</b> ($b=-1$ y $a=0$).</li>
+    <li><p><b>Polinomio característico.</b> Desarrollo por la 1.ª fila, $(5-\lambda,0,0)$:</p>
+$$|A-\lambda I|=\begin{vmatrix}5-\lambda&0&0\\ 0&-1-\lambda&a\\ 3&0&b-\lambda\end{vmatrix}=(5-\lambda)\begin{vmatrix}-1-\lambda&a\\ 0&b-\lambda\end{vmatrix}=(5-\lambda)(-1-\lambda)(b-\lambda).$$
+<p>Valores propios: $5$, $-1$ y $b$. Se repiten solo si $b=5$ o $b=-1$.</p></li>
+    <li><p><b>Caso $b\neq5$ y $b\neq-1$.</b> Tres valores propios reales distintos, $d=\alpha=1$ en cada uno (Teor. 4.5): <b>diagonalizable</b> para todo $a$ (Teor. 4.7).</p></li>
+    <li><p><b>Caso $b=5$.</b> $\lambda=5$ doble, $\lambda=-1$ simple. Estudio el doble:</p>
+$$A-5I=\begin{pmatrix}0&0&0\\ 0&-6&a\\ 3&0&0\end{pmatrix}.$$
+<p>Las filas $(0,-6,a)$ y $(3,0,0)$ son independientes para todo $a$ (la segunda tiene un $3$ en la columna 1, donde la primera tiene $0$, y la primera tiene $-6\neq0$ en la columna 2). Rango $2$:</p>
+$$d_5=3-2=1\lt2=\alpha_5.$$
+<p><b>No diagonalizable, para todo $a$.</b></p></li>
+    <li><p><b>Caso $b=-1$.</b> $\lambda=-1$ doble, $\lambda=5$ simple. Estudio el doble:</p>
+$$A+I=\begin{pmatrix}6&0&0\\ 0&0&a\\ 3&0&0\end{pmatrix}\underset{F_3\to F_3-\frac12F_1}{\sim}\begin{pmatrix}6&0&0\\ 0&0&a\\ 0&0&0\end{pmatrix}.$$
+<ul><li>Si $a\neq0$: filas $(6,0,0)$ y $(0,0,a)$ independientes, rango $2$, $d_{-1}=1\lt2$: <b>no</b> diagonalizable.</li>
+<li>Si $a=0$: solo queda $(6,0,0)$, rango $1$, $d_{-1}=3-1=2=\alpha_{-1}$; el simple cumple $d=\alpha=1$: <b>diagonalizable</b> (Teor. 4.7).</li></ul></li>
+    <li><p><b>Resumen.</b></p>
+$$A\text{ diagonalizable}\iff\big(b\neq5\ \text{y}\ b\neq-1\big)\ \text{o}\ \big(b=-1\ \text{y}\ a=0\big).$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1268,10 +1440,23 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Matriz en la canónica:</b> $$A=\begin{pmatrix}-7&6\cr-9&8\end{pmatrix}.$$ Por la Def. 4.12, $f$ es diagonalizable si lo es $A$.</li>
-    <li><b>Polinomio.</b> $\operatorname{tr}A=1$, $|A|=-56+54=-2$: $p(\lambda)=\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$. Valores propios $2$ y $-1$, reales y distintos: <b>$f$ es diagonalizable</b>.</li>
-    <li><b>Vectores propios.</b> $\lambda=2$: $$A-2I=\begin{pmatrix}-9&6\cr-9&6\end{pmatrix},$$ $3x=2y$, $v_1=(2,3)$. $\lambda=-1$: $$A+I=\begin{pmatrix}-6&6\cr-9&9\end{pmatrix},$$ $x=y$, $v_2=(1,1)$.</li>
-    <li><b>Base y matriz diagonal.</b> $B'=\{(2,3),(1,1)\}$ es base de $\mathbb R^2$ ($\begin{vmatrix}2&1\cr3&1\end{vmatrix}=-1\neq0$) formada por vectores propios. Por el Teor. 4.6, la matriz de $f$ en $B'$ es $$D=\begin{pmatrix}2&0\cr0&-1\end{pmatrix}:$$ el valor propio de $v_1$ va en la 1.ª posición y el de $v_2$ en la 2.ª. <b>Respuesta:</b> $f$ es diagonalizable, $B'=\{(2,3),(1,1)\}$ y $D=\operatorname{diag}(2,-1)$.</li>
+    <li><p><b>Matriz de $f$ en la base canónica</b> (columnas = $f(1,0)=(-7,-9)$ y $f(0,1)=(6,8)$):</p>
+$$A=\begin{pmatrix}-7&6\\ -9&8\end{pmatrix}.$$
+<p>Por la Def. 4.12, $f$ es diagonalizable si y solo si lo es $A$.</p></li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}-7-\lambda&6\\ -9&8-\lambda\end{vmatrix}=(-7-\lambda)(8-\lambda)-6\cdot(-9)=-56-\lambda+\lambda^2+54=\lambda^2-\lambda-2.$$
+$$\lambda=\frac{1\pm\sqrt{1+8}}{2}=\frac{1\pm3}{2}\in\{2,\ -1\},\qquad p(\lambda)=(\lambda-2)(\lambda+1).$$
+<p>Dos valores propios reales y distintos en $\mathbb R^2$: <b>$f$ es diagonalizable</b> (U p.163).</p></li>
+    <li><p><b>Vector propio de $\lambda=2$.</b></p>
+$$A-2I=\begin{pmatrix}-9&6\\ -9&6\end{pmatrix}\iff -9x+6y=0\iff 3x=2y.$$
+<p>Con $x=2$, $y=3$: $v_1=(2,3)$.</p></li>
+    <li><p><b>Vector propio de $\lambda=-1$.</b></p>
+$$A+I=\begin{pmatrix}-6&6\\ -9&9\end{pmatrix}\iff -6x+6y=0\iff x=y.$$
+<p>$v_2=(1,1)$.</p></li>
+    <li><p><b>Base y matriz diagonal.</b> $B'=\{(2,3),(1,1)\}$ es base de $\mathbb R^2$ porque</p>
+$$\begin{vmatrix}2&1\\ 3&1\end{vmatrix}=2-3=-1\neq0,$$
+<p>y está formada por vectores propios. Por el Teor. 4.6, la matriz de $f$ en $B'$ es diagonal, con el valor propio de $v_1$ en la 1.ª posición y el de $v_2$ en la 2.ª:</p>
+$$\boxed{D=\begin{pmatrix}2&0\\ 0&-1\end{pmatrix},\qquad B'=\{(2,3),(1,1)\}}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1299,10 +1484,19 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Valores propios.</b> $A$ es triangular inferior: $p(\lambda)=(-1-\lambda)(1-\lambda)=(\lambda+1)(\lambda-1)$. Valores $-1$ y $1$, distintos: por U p.163 existe una diagonal semejante, $D=\operatorname{diag}(-1,1)$.</li>
-    <li><b>Vectores propios.</b> $\lambda=-1$: $$A+I=\begin{pmatrix}0&0\cr2&2\end{pmatrix},$$ $x+y=0$, $v_1=(1,-1)$. $\lambda=1$: $$A-I=\begin{pmatrix}-2&0\cr2&0\end{pmatrix},$$ $x=0$, $v_2=(0,1)$.</li>
-    <li><b>Matriz de paso.</b> $$P=\begin{pmatrix}1&0\cr-1&1\end{pmatrix},$$ $|P|=1$, $$P^{-1}=\begin{pmatrix}1&0\cr1&1\end{pmatrix};$$ $P^{-1}AP=D$.</li>
-    <li><b>Potencia.</b> $D^{546}=\operatorname{diag}((-1)^{546},1^{546})=I$ porque $546$ es par. Entonces $A^{546}=PD^{546}P^{-1}=PIP^{-1}=I$: $$\boldsymbol{A^{546}=\begin{pmatrix}1&0\cr0&1\end{pmatrix}}.$$</li>
+    <li><p><b>Valores propios.</b> $A$ es triangular inferior, así que</p>
+$$|A-\lambda I|=\begin{vmatrix}-1-\lambda&0\\ 2&1-\lambda\end{vmatrix}=(-1-\lambda)(1-\lambda)=(\lambda+1)(\lambda-1).$$
+<p>Valores propios $-1$ y $1$, reales y distintos: por U p.163, $A$ es diagonalizable, es decir, <b>sí existe una diagonal semejante</b>: $D=\operatorname{diag}(-1,1)$.</p></li>
+    <li><p><b>Vector propio de $\lambda=-1$.</b></p>
+$$A+I=\begin{pmatrix}0&0\\ 2&2\end{pmatrix}\iff 2x+2y=0\iff y=-x,\qquad v_1=(1,-1).$$</li>
+    <li><p><b>Vector propio de $\lambda=1$.</b></p>
+$$A-I=\begin{pmatrix}-2&0\\ 2&0\end{pmatrix}\iff -2x=0\iff x=0,\qquad v_2=(0,1).$$</li>
+    <li><p><b>Matriz de paso y su inversa.</b> Columnas de $P$ = $v_1,v_2$ (mismo orden que $D$):</p>
+$$P=\begin{pmatrix}1&0\\ -1&1\end{pmatrix},\qquad|P|=1\cdot1-0\cdot(-1)=1,\qquad P^{-1}=\frac11\begin{pmatrix}1&0\\ 1&1\end{pmatrix}=\begin{pmatrix}1&0\\ 1&1\end{pmatrix},$$
+<p>y $P^{-1}AP=D$, es decir, $A=PDP^{-1}$.</p></li>
+    <li><p><b>Potencia.</b> Como $A=PDP^{-1}$, se tiene $A^{546}=PD^{546}P^{-1}$ (las $P^{-1}P$ intermedias se anulan). Elevo la diagonal:</p>
+$$D^{546}=\begin{pmatrix}(-1)^{546}&0\\ 0&1^{546}\end{pmatrix}=\begin{pmatrix}1&0\\ 0&1\end{pmatrix}=I\qquad(546\text{ es par}).$$
+$$A^{546}=PIP^{-1}=PP^{-1}=\boxed{\begin{pmatrix}1&0\\ 0&1\end{pmatrix}}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1327,10 +1521,22 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio.</b> $\operatorname{tr}A=5$, $|A|=6$: $p(\lambda)=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$. Valores propios $2$ y $3$, distintos: diagonalizable (U p.163).</li>
-    <li><b>Vectores propios.</b> $\lambda=2$: $$A-2I=\begin{pmatrix}-2&2\cr-3&3\end{pmatrix},$$ $x=y$, $v_1=(1,1)$. $\lambda=3$: $$A-3I=\begin{pmatrix}-3&2\cr-3&2\end{pmatrix},$$ $3x=2y$, $v_2=(2,3)$ (se evitan fracciones).</li>
-    <li><b>$P$ y $P^{-1}$.</b> $$P=\begin{pmatrix}1&2\cr1&3\end{pmatrix},$$ $|P|=1$, $$P^{-1}=\begin{pmatrix}3&-2\cr-1&1\end{pmatrix}$$ (U p.27-28). Se cumple $P^{-1}AP=\operatorname{diag}(2,3)$.</li>
-    <li><b>Potencia</b> ($P\Lambda^k$ es escalar las columnas de $P$): $$A^{100}=P\begin{pmatrix}2^{100}&0\cr0&3^{100}\end{pmatrix}P^{-1}=\begin{pmatrix}2^{100}&2\cdot3^{100}\cr2^{100}&3^{101}\end{pmatrix}\begin{pmatrix}3&-2\cr-1&1\end{pmatrix}=\begin{pmatrix}3\cdot2^{100}-2\cdot3^{100}&-2^{101}+2\cdot3^{100}\cr3\cdot2^{100}-3^{101}&-2^{101}+3^{101}\end{pmatrix}.$$</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}-\lambda&2\\ -3&5-\lambda\end{vmatrix}=-\lambda(5-\lambda)-2\cdot(-3)=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3).$$
+<p>Valores propios $2$ y $3$, reales y distintos: $A$ es diagonalizable (U p.163).</p></li>
+    <li><p><b>Vector propio de $\lambda=2$.</b></p>
+$$A-2I=\begin{pmatrix}-2&2\\ -3&3\end{pmatrix}\iff -2x+2y=0\iff x=y,\qquad v_1=(1,1).$$</li>
+    <li><p><b>Vector propio de $\lambda=3$.</b></p>
+$$A-3I=\begin{pmatrix}-3&2\\ -3&2\end{pmatrix}\iff -3x+2y=0\iff 3x=2y,\qquad v_2=(2,3)$$
+<p>(tomo $x=2$ para evitar fracciones).</p></li>
+    <li><p><b>$P$ y $P^{-1}$.</b></p>
+$$P=\begin{pmatrix}1&2\\ 1&3\end{pmatrix},\qquad |P|=3-2=1,\qquad P^{-1}=\frac11\begin{pmatrix}3&-2\\ -1&1\end{pmatrix}=\begin{pmatrix}3&-2\\ -1&1\end{pmatrix}$$
+<p>(inversa $2\times2$, U p.27-28). Entonces $P^{-1}AP=D=\operatorname{diag}(2,3)$ y $A=PDP^{-1}$.</p></li>
+    <li><p><b>Fórmula de la potencia.</b> $A^{100}=PD^{100}P^{-1}$, con $D^{100}=\operatorname{diag}(2^{100},3^{100})$. Primero $PD^{100}$, que escala la columna 1 de $P$ por $2^{100}$ y la 2 por $3^{100}$:</p>
+$$PD^{100}=\begin{pmatrix}2^{100}&2\cdot3^{100}\\ 2^{100}&3\cdot3^{100}\end{pmatrix}=\begin{pmatrix}2^{100}&2\cdot3^{100}\\ 2^{100}&3^{101}\end{pmatrix}.$$</li>
+    <li><p><b>Producto por $P^{-1}$</b>, fila por columna:</p>
+$$A^{100}=\begin{pmatrix}2^{100}&2\cdot3^{100}\\ 2^{100}&3^{101}\end{pmatrix}\begin{pmatrix}3&-2\\ -1&1\end{pmatrix}=\begin{pmatrix}3\cdot2^{100}-2\cdot3^{100}&-2\cdot2^{100}+2\cdot3^{100}\\ 3\cdot2^{100}-3^{101}&-2\cdot2^{100}+3^{101}\end{pmatrix}.$$
+$$\boxed{A^{100}=\begin{pmatrix}3\cdot2^{100}-2\cdot3^{100}&2\cdot3^{100}-2^{101}\\ 3\cdot2^{100}-3^{101}&3^{101}-2^{101}\end{pmatrix}}$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1355,10 +1561,21 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Polinomio.</b> $$p(\lambda)=(-2-\lambda)^2-1=(-2-\lambda-1)(-2-\lambda+1)=(\lambda+3)(\lambda+1).$$ Valores propios $-1$ y $-3$, distintos: diagonalizable.</li>
-    <li><b>Vectores propios.</b> $\lambda=-1$: $$A+I=\begin{pmatrix}-1&1\cr1&-1\end{pmatrix},$$ $x=y$, $v_1=(1,1)$. $\lambda=-3$: $$A+3I=\begin{pmatrix}1&1\cr1&1\end{pmatrix},$$ $x+y=0$, $v_2=(1,-1)$.</li>
-    <li><b>Matriz $P$.</b> $$P=\begin{pmatrix}1&1\cr1&-1\end{pmatrix},$$ $|P|=-2\neq0$, $$P^{-1}=\frac12\begin{pmatrix}1&1\cr1&-1\end{pmatrix},$$ $$P^{-1}AP=\begin{pmatrix}-1&0\cr0&-3\end{pmatrix}=D.$$</li>
-    <li><b>$A^{51}$.</b> De $A=PDP^{-1}$, $A^{51}=PD^{51}P^{-1}$, es decir, $$P^{-1}A^{51}P=D^{51}=\begin{pmatrix}(-1)^{51}&0\cr0&(-3)^{51}\end{pmatrix}=\begin{pmatrix}-1&0\cr0&-3^{51}\end{pmatrix},$$ que es diagonal (el exponente es impar, $(-3)^{51}=-3^{51}$). Por la Def. 4.12, <b>$A^{51}$ es diagonalizable</b>, con la <b>misma</b> $P$.</li>
+    <li><p><b>Polinomio característico.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}-2-\lambda&1\\ 1&-2-\lambda\end{vmatrix}=(-2-\lambda)^2-1.$$
+<p>Es una diferencia de cuadrados:</p>
+$$(-2-\lambda)^2-1=(-2-\lambda-1)(-2-\lambda+1)=(-3-\lambda)(-1-\lambda)=(\lambda+3)(\lambda+1).$$
+<p>Valores propios $-1$ y $-3$, reales y distintos: $A$ es diagonalizable (U p.163), luego $P$ existe.</p></li>
+    <li><p><b>Vector propio de $\lambda=-1$.</b></p>
+$$A+I=\begin{pmatrix}-1&1\\ 1&-1\end{pmatrix}\iff -x+y=0\iff x=y,\qquad v_1=(1,1).$$</li>
+    <li><p><b>Vector propio de $\lambda=-3$.</b></p>
+$$A+3I=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}\iff x+y=0\iff y=-x,\qquad v_2=(1,-1).$$</li>
+    <li><p><b>Matriz $P$ y comprobación.</b></p>
+$$P=\begin{pmatrix}1&1\\ 1&-1\end{pmatrix},\qquad|P|=-1-1=-2\neq0,\qquad P^{-1}=\frac1{-2}\begin{pmatrix}-1&-1\\ -1&1\end{pmatrix}=\frac12\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}.$$
+$$AP=\begin{pmatrix}-2+1&-2-1\\ 1-2&1+2\end{pmatrix}=\begin{pmatrix}-1&-3\\ -1&3\end{pmatrix},\qquad P^{-1}AP=\frac12\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}\begin{pmatrix}-1&-3\\ -1&3\end{pmatrix}=\frac12\begin{pmatrix}-2&0\\ 0&-6\end{pmatrix}=\begin{pmatrix}-1&0\\ 0&-3\end{pmatrix}=D.$$</li>
+    <li><p><b>$A^{51}$.</b> De $P^{-1}AP=D$ sale $A=PDP^{-1}$ y, multiplicando $51$ veces (las $P^{-1}P$ intermedias se anulan), $A^{51}=PD^{51}P^{-1}$. Luego</p>
+$$P^{-1}A^{51}P=D^{51}=\begin{pmatrix}(-1)^{51}&0\\ 0&(-3)^{51}\end{pmatrix}=\begin{pmatrix}-1&0\\ 0&-3^{51}\end{pmatrix}$$
+<p>($51$ es impar). Es diagonal; por la Def. 4.12, <b>$A^{51}$ es diagonalizable</b>, con la <b>misma</b> matriz de paso $P$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -1386,20 +1603,18 @@
     <dt>Por dónde empiezo</dt><dd>$P,D$ y $PD^nP^{-1}$.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$\operatorname{tr}A=5$, $|A|=4+2=6$: $p(\lambda)=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$. Dos valores distintos: diagonalizable.</li>
-    <li><p>$\lambda=2$:</p>
-      $$A-2I=\begin{pmatrix}2&-2\cr1&-1\end{pmatrix},$$
-      <p>$x=y$, $v_1=(1,1)$. $\lambda=3$:</p>
-      $$A-3I=\begin{pmatrix}1&-2\cr1&-2\end{pmatrix},$$
-      <p>$x=2y$, $v_2=(2,1)$.</p></li>
-    <li>$$P=\begin{pmatrix}1&2\cr1&1\end{pmatrix},$$
-      <p>$|P|=-1$,</p>
-      $$P^{-1}=\begin{pmatrix}-1&2\cr1&-1\end{pmatrix},$$
-      <p>$D=\operatorname{diag}(2,3)$. Comprobación:</p>
-      $$AP=\begin{pmatrix}2&6\cr2&3\end{pmatrix}=PD.$$</li>
-    <li>$$A^n=PD^nP^{-1}=\begin{pmatrix}2^n&2\cdot3^n\cr2^n&3^n\end{pmatrix}\begin{pmatrix}-1&2\cr1&-1\end{pmatrix}=\begin{pmatrix}2\cdot3^n-2^n&2^{n+1}-2\cdot3^n\cr3^n-2^n&2^{n+1}-3^n\end{pmatrix}.$$
-      <p>Con $n=1$ sale $A$; con $n=3$,</p>
-      $$\begin{pmatrix}46&-38\cr19&-11\end{pmatrix}=A^3.$$</li>
+    <li><p><b>Polinomio.</b></p>
+$$|A-\lambda I|=\begin{vmatrix}4-\lambda&-2\\ 1&1-\lambda\end{vmatrix}=(4-\lambda)(1-\lambda)-(-2)\cdot1=4-5\lambda+\lambda^2+2=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3).$$
+<p>Dos valores propios reales distintos: diagonalizable (U p.163).</p></li>
+    <li><p><b>Vectores propios.</b></p>
+$$\lambda=2:\ A-2I=\begin{pmatrix}2&-2\\ 1&-1\end{pmatrix}\iff x-y=0,\ v_1=(1,1);\qquad \lambda=3:\ A-3I=\begin{pmatrix}1&-2\\ 1&-2\end{pmatrix}\iff x=2y,\ v_2=(2,1).$$</li>
+    <li><p><b>$P$, $P^{-1}$ y $D$.</b></p>
+$$P=\begin{pmatrix}1&2\\ 1&1\end{pmatrix},\quad |P|=1-2=-1,\quad P^{-1}=\frac1{-1}\begin{pmatrix}1&-2\\ -1&1\end{pmatrix}=\begin{pmatrix}-1&2\\ 1&-1\end{pmatrix},\quad D=\begin{pmatrix}2&0\\ 0&3\end{pmatrix}.$$
+<p>Comprobación:</p>
+$$AP=\begin{pmatrix}4-2&8-2\\ 1+1&2+1\end{pmatrix}=\begin{pmatrix}2&6\\ 2&3\end{pmatrix}=PD\ ✓.$$</li>
+    <li><p><b>Potencia.</b> $A^n=PD^nP^{-1}$; $PD^n$ escala la columna 1 por $2^n$ y la 2 por $3^n$:</p>
+$$A^n=\begin{pmatrix}2^n&2\cdot3^n\\ 2^n&3^n\end{pmatrix}\begin{pmatrix}-1&2\\ 1&-1\end{pmatrix}=\begin{pmatrix}-2^n+2\cdot3^n&2\cdot2^n-2\cdot3^n\\ -2^n+3^n&2\cdot2^n-3^n\end{pmatrix}=\boxed{\begin{pmatrix}2\cdot3^n-2^n&2^{n+1}-2\cdot3^n\\ 3^n-2^n&2^{n+1}-3^n\end{pmatrix}}$$
+<p>Con $n=1$ sale $\begin{pmatrix}4&-2\\1&1\end{pmatrix}=A$ ✓; con $n=3$, $\begin{pmatrix}46&-38\\19&-11\end{pmatrix}=A^3$ ✓.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> $PD^n$ = multiplicar cada columna de $P$ por la potencia de su valor propio; después, multiplicar por $P^{-1}$.</div>
 </details>
@@ -1417,18 +1632,16 @@
     <dt>Por dónde empiezo</dt><dd>Rango y $P$.</dd>
   </dl></div>
   <ol class="steps">
-    <li>Triangular inferior: $p(\lambda)=(1-\lambda)(2-\lambda)^2$: $1$ ($\alpha=1$) y $2$ ($\alpha=2$).</li>
-    <li><p>Solo hay que estudiar el doble:</p>
-      $$A-2I=\begin{pmatrix}-1&0&0\cr1&0&0\cr-1&0&0\end{pmatrix}$$
-      <p>tiene rango $1$, $d_2=2=\alpha_2$; ecuación $x=0$, $L_2=\langle(0,1,0),(0,0,1)\rangle$.</p></li>
-    <li><p>$\lambda=1$:</p>
-      $$A-I=\begin{pmatrix}0&0&0\cr1&1&0\cr-1&0&1\end{pmatrix},$$
-      <p>$x+y=0$, $z=x$: $L_1=\langle(1,-1,1)\rangle$.</p></li>
-    <li><p>$d_i=\alpha_i$ para ambos: diagonalizable.</p>
-      $$P=\begin{pmatrix}1&0&0\cr-1&1&0\cr1&0&1\end{pmatrix},$$
-      <p>$D=\operatorname{diag}(1,2,2)$ (mismo orden), $|P|=1$,</p>
-      $$P^{-1}=\begin{pmatrix}1&0&0\cr1&1&0\cr-1&0&1\end{pmatrix}$$
-      <p>y $P^{-1}AP=D$.</p></li>
+    <li><p><b>Polinomio.</b> $A-\lambda I$ es triangular inferior: $p(\lambda)=(1-\lambda)(2-\lambda)^2$. Valores $1$ ($\alpha=1$, $d=1$ por el Teor. 4.5) y $2$ ($\alpha=2$).</p></li>
+    <li><p><b>Estudio el doble.</b></p>
+$$A-2I=\begin{pmatrix}-1&0&0\\ 1&0&0\\ -1&0&0\end{pmatrix}:$$
+<p>las tres filas son múltiplos de $(1,0,0)$, rango $1$, $d_2=3-1=2=\alpha_2$. Ecuación $x=0$, con $y,z$ libres: $L_2=\langle(0,1,0),(0,0,1)\rangle$.</p></li>
+    <li><p><b>$\lambda=1$.</b></p>
+$$A-I=\begin{pmatrix}0&0&0\\ 1&1&0\\ -1&0&1\end{pmatrix}\iff\begin{cases}x+y=0\\ -x+z=0\end{cases}\iff y=-x,\ z=x.$$
+<p>Con $x=1$: $L_1=\langle(1,-1,1)\rangle$.</p></li>
+    <li><p><b>Veredicto, $P$ y $D$.</b> $d_i=\alpha_i$ para ambos: diagonalizable (Teor. 4.7).</p>
+$$P=\begin{pmatrix}1&0&0\\ -1&1&0\\ 1&0&1\end{pmatrix},\qquad D=\begin{pmatrix}1&0&0\\ 0&2&0\\ 0&0&2\end{pmatrix},\qquad|P|=1\neq0.$$
+<p>Comprobación $AP=PD$ por columnas: $A(1,-1,1)^t=(1,\ 1-2,\ -1+2)^t=(1,-1,1)^t$ ✓; $A(0,1,0)^t=(0,2,0)^t$ ✓; $A(0,0,1)^t=(0,0,2)^t$ ✓. Luego $P^{-1}AP=D$.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> valor propio doble $\Rightarrow$ diagonalizable si y solo si $\operatorname{rang}(A-\lambda I)=n-2$.</div>
 </details>
@@ -1446,14 +1659,16 @@
     <dt>Por dónde empiezo</dt><dd>Rango por casos.</dd>
   </dl></div>
   <ol class="steps">
-    <li>Triangular superior: $p(\lambda)=(2-\lambda)^2(1-\lambda)$, que no depende de $a$. $\lambda=2$ doble y $\lambda=1$ simple.</li>
-    <li>$$A-2I=\begin{pmatrix}0&a&1\cr0&0&0\cr0&0&-1\end{pmatrix}.$$
-      <p>Si $a\neq0$: filas $(0,a,1)$ y $(0,0,-1)$ independientes, rango $2$, $d_2=1\lt2$: <b>no</b>. Si $a=0$: filas $(0,0,1)$ y $(0,0,-1)$ proporcionales, rango $1$, $d_2=2$: <b>sí</b>.</p></li>
-    <li><p>Con $a=0$: $L_2$ es $z=0$, $L_2=\langle(1,0,0),(0,1,0)\rangle$.</p>
-      $$A-I=\begin{pmatrix}1&0&1\cr0&1&0\cr0&0&0\end{pmatrix}$$
-      <p>da $x=-z,\ y=0$: $L_1=\langle(-1,0,1)\rangle$.</p>
-      $$P=\begin{pmatrix}1&0&-1\cr0&1&0\cr0&0&1\end{pmatrix},$$
-      <p>$D=\operatorname{diag}(2,2,1)$ y $P^{-1}AP=D$ (sympy).</p></li>
+    <li><p><b>Polinomio.</b> $A-\lambda I$ es triangular superior: $p(\lambda)=(2-\lambda)^2(1-\lambda)$, que no depende de $a$. $\lambda=2$ doble y $\lambda=1$ simple ($d=1$ por el Teor. 4.5).</p></li>
+    <li><p><b>Estudio el doble.</b></p>
+$$A-2I=\begin{pmatrix}0&a&1\\ 0&0&0\\ 0&0&-1\end{pmatrix}.$$
+<ul><li>Si $a\neq0$: filas $(0,a,1)$ y $(0,0,-1)$ independientes (pivotes en columnas 2 y 3), rango $2$, $d_2=1\lt2$: <b>no</b> diagonalizable.</li>
+<li>Si $a=0$: filas $(0,0,1)$ y $(0,0,-1)$ proporcionales, rango $1$, $d_2=2=\alpha_2$: <b>sí</b> (Teor. 4.7).</li></ul></li>
+    <li><p><b>Subespacios con $a=0$.</b> $L_2$: ecuación $z=0$, $L_2=\langle(1,0,0),(0,1,0)\rangle$.</p>
+$$A-I=\begin{pmatrix}1&0&1\\ 0&1&0\\ 0&0&0\end{pmatrix}\iff\begin{cases}x+z=0\\ y=0\end{cases}\iff x=-z,\ y=0\Rightarrow L_1=\langle(-1,0,1)\rangle.$$</li>
+    <li><p><b>$P$ y $D$</b> (para $a=0$):</p>
+$$P=\begin{pmatrix}1&0&-1\\ 0&1&0\\ 0&0&1\end{pmatrix},\qquad D=\begin{pmatrix}2&0&0\\ 0&2&0\\ 0&0&1\end{pmatrix},\qquad|P|=1.$$
+<p>Control: $A(-1,0,1)^t=(-2+1,\ 0,\ 1)^t=(-1,0,1)^t$ ✓, luego $P^{-1}AP=D$.</p></li>
   </ol>
   <p><b>Receta y error típico.</b> El parámetro no aparece en $p(\lambda)$ y, aun así, decide la respuesta a través del rango (como en el Ejemplo 4.14 de U y en X Feb. 2025). Error típico: concluir «diagonalizable para todo $a$» porque los valores propios no dependen de $a$.</p>
 </details>

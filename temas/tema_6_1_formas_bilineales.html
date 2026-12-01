@@ -467,20 +467,31 @@
     <dt>Por dónde empiezo</dt><dd>Fijo $y$ y miro si $x\mapsto f(x,y)$ es lineal; luego fijo $x$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Para negar</b> basta que <i>una</i> de las cuatro igualdades de la Def. 6.1 falle en <i>un</i> caso. Elegimos $\lambda=2$, $x=(0,1)$, $y=(1,1)$.</li>
-    <li>$f(2x,y)=f((0,2),(1,1))=0+1=1$, mientras que $2f(x,y)=2(0+1)=2$. Como $1\neq2$, falla $f(\lambda x,y)=\lambda f(x,y)$.</li>
-    <li><b>Por qué falla en general:</b> $f(\lambda x,y)=\lambda x_1+y_2$ pero $\lambda f(x,y)=\lambda x_1+\lambda y_2$; el sumando $y_2$ no lleva ninguna $x$ y no «escala» al multiplicar $x$ por $\lambda$.</li>
-    <li><b>Atajo</b> (propiedad de U p.248): toda bilineal cumple $f(0,y)=0$, y aquí $f((0,0),(0,1))=0+1=1\neq0$. (Con $y=(0,0)$ no se vería: $f(0,0)=0$ sí se cumple.)</li>
+    <li><p><b>Para negar</b> basta que <i>una</i> de las cuatro igualdades de la Def. 6.1 falle en <i>un</i> caso concreto. Pruebo $f(\lambda x,y)=\lambda f(x,y)$ con $\lambda=2$, $x=(0,1)$, $y=(1,1)$.</p></li>
+    <li><p><b>1.er miembro:</b> $2x=(0,2)$, luego</p>
+$$f(2x,y)=f((0,2),(1,1))=x_1+y_2=0+1=1.$$
+<p><b>2.º miembro:</b></p>
+$$2f(x,y)=2f((0,1),(1,1))=2(0+1)=2.$$
+<p>Como $1\neq2$, falla la igualdad: $f$ <b>no es bilineal</b>.</p></li>
+    <li><p><b>Por qué falla en general:</b></p>
+$$f(\lambda x,y)=\lambda x_1+y_2,\qquad \lambda f(x,y)=\lambda x_1+\lambda y_2.$$
+<p>El sumando $y_2$ no lleva ninguna $x$ y no se multiplica por $\lambda$ al multiplicar $x$ por $\lambda$.</p></li>
+    <li><p><b>Atajo</b> (propiedad de U p.248): toda bilineal cumple $f(0,y)=0$. Aquí</p>
+$$f((0,0),(0,1))=0+1=1\neq0.$$
+<p>(Con $y=(0,0)$ no se vería: $f((0,0),(0,0))=0$ sí se cumple.)</p></li>
   </ol>
   <p><b>B) Sí es bilineal.</b> Con $x,x',y,y'$ y $\lambda$ <b>cualesquiera</b> (hay que probarlo en general, no con números):</p>
   <ol class="steps">
-    <li>$f(x+x',y)=(x_1+x_1')y_2=x_1y_2+x_1'y_2=f(x,y)+f(x',y)$ (distributiva en $\mathbb R$).</li>
-    <li>$$f(\lambda x,y)=(\lambda x_1)y_2=\lambda(x_1y_2)=\lambda f(x,y)$$
-      <p>(asociatividad).</p></li>
-    <li>$f(x,y+y')=x_1(y_2+y_2')=x_1y_2+x_1y_2'=f(x,y)+f(x,y')$.</li>
-    <li><p>$f(x,\lambda y)=x_1(\lambda y_2)=\lambda f(x,y)$. Las cuatro se cumplen y $f$ va de $\mathbb R^2\times\mathbb R^2$ a $\mathbb R$: es <b>forma bilineal</b>, con matriz</p>
-      $$\begin{pmatrix}0&1\\0&0\end{pmatrix}$$
-      <p>(solo $a_{12}=f(e_1,e_2)=1$).</p></li>
+    <li><p><b>(1) $f(x+x',y)=f(x,y)+f(x',y)$.</b> La 1.ª componente de $x+x'$ es $x_1+x_1'$; por la distributiva en $\mathbb R$:</p>
+$$f(x+x',y)=(x_1+x_1')y_2=x_1y_2+x_1'y_2=f(x,y)+f(x',y).$$</li>
+    <li><p><b>(2) $f(\lambda x,y)=\lambda f(x,y)$.</b> Por la asociatividad del producto en $\mathbb R$:</p>
+$$f(\lambda x,y)=(\lambda x_1)y_2=\lambda(x_1y_2)=\lambda f(x,y).$$</li>
+    <li><p><b>(3) $f(x,y+y')=f(x,y)+f(x,y')$.</b> La 2.ª componente de $y+y'$ es $y_2+y_2'$:</p>
+$$f(x,y+y')=x_1(y_2+y_2')=x_1y_2+x_1y_2'=f(x,y)+f(x,y').$$</li>
+    <li><p><b>(4) $f(x,\lambda y)=\lambda f(x,y)$.</b></p>
+$$f(x,\lambda y)=x_1(\lambda y_2)=\lambda(x_1y_2)=\lambda f(x,y).$$</li>
+    <li><p><b>Conclusión.</b> Las cuatro igualdades se cumplen y $f$ va de $\mathbb R^2\times\mathbb R^2$ a $\mathbb R$: es <b>forma bilineal</b>. Su matriz en la canónica solo tiene $a_{12}=f(e_1,e_2)=1$:</p>
+$$A=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}.$$</li>
   </ol>
   <div class="recipe"><b>Receta:</b> bilineal ⇔ polinomio con todos los sumandos de la forma $a_{ij}x_iy_j$. Si lo es, pruébalo con las 4 igualdades (o reconoce $X^tAY$); si no, busca un contraejemplo numérico (o usa $f(0,y)\neq0$).</div>
   <p><b>Error típico:</b> «tiene grado 1 en $x$ y grado 1 en $y$»: $x_1+y_2$ no es bilineal. Cada sumando debe tener grado 1 en $x$ <i>y</i> grado 1 en $y$. <b>Teoría:</b> U Def. 6.1 p.244; propiedades p.248.</p>
@@ -500,11 +511,19 @@
     <dt>Por dónde empiezo</dt><dd>Desarrollo $f(\lambda x+\mu x',y)$ y $f(x,\lambda y+\mu y')$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>$f(x+x',y)=f(x,y)+f(x',y)$.</b> 1.er miembro: $(x_1+x_1')y_1-(x_1+x_1')y_2-3(x_2+x_2')y_1+3(x_2+x_2')y_2$; al desarrollar con la distributiva queda $(x_1y_1-x_1y_2-3x_2y_1+3x_2y_2)+(x_1'y_1-x_1'y_2-3x_2'y_1+3x_2'y_2)$, que es el 2.º miembro.</li>
-    <li><b>$f(\lambda x,y)=\lambda f(x,y)$.</b> 1.er miembro: $\lambda x_1y_1-\lambda x_1y_2-3\lambda x_2y_1+3\lambda x_2y_2$; sacando $\lambda$ factor común es el 2.º miembro.</li>
-    <li><b>$f(x,y+y')=f(x,y)+f(x,y')$.</b> $x_1(y_1+y_1')-x_1(y_2+y_2')-3x_2(y_1+y_1')+3x_2(y_2+y_2')$ se separa en los términos con $y$ y los términos con $y'$: es $f(x,y)+f(x,y')$.</li>
-    <li><b>$f(x,\lambda y)=\lambda f(x,y)$.</b> El 1.er miembro, $\lambda x_1y_1-\lambda x_1y_2-3\lambda x_2y_1+3\lambda x_2y_2$, coincide con el 2.º.</li>
-    <li><b>Conclusión:</b> $f$ es lineal en cada variable, luego bilineal; como va de $\mathbb R^2\times\mathbb R^2$ a $\mathbb R$, es <b>forma</b> bilineal.</li>
+    <li><p><b>Qué hay que probar.</b> Sean $x=(x_1,x_2)$, $x'=(x_1',x_2')$, $y=(y_1,y_2)$, $y'=(y_1',y_2')$ y $\lambda\in\mathbb R$ <b>cualesquiera</b>. Por la Def. 6.1, $f$ es bilineal si se cumplen las cuatro igualdades siguientes. En cada una calculo el 1.er miembro y lo transformo en el 2.º.</p></li>
+    <li><p><b>(1) $f(x+x',y)=f(x,y)+f(x',y)$.</b> El primer vector es $x+x'=(x_1+x_1',\,x_2+x_2')$:</p>
+$$f(x+x',y)=(x_1+x_1')y_1-(x_1+x_1')y_2-3(x_2+x_2')y_1+3(x_2+x_2')y_2.$$
+<p>Aplico la propiedad distributiva y separo los términos sin prima de los términos con prima:</p>
+$$=\big(x_1y_1-x_1y_2-3x_2y_1+3x_2y_2\big)+\big(x_1'y_1-x_1'y_2-3x_2'y_1+3x_2'y_2\big)=f(x,y)+f(x',y).$$</li>
+    <li><p><b>(2) $f(\lambda x,y)=\lambda f(x,y)$.</b> Con $\lambda x=(\lambda x_1,\lambda x_2)$:</p>
+$$f(\lambda x,y)=\lambda x_1y_1-\lambda x_1y_2-3\lambda x_2y_1+3\lambda x_2y_2=\lambda\big(x_1y_1-x_1y_2-3x_2y_1+3x_2y_2\big)=\lambda f(x,y).$$</li>
+    <li><p><b>(3) $f(x,y+y')=f(x,y)+f(x,y')$.</b> Con $y+y'=(y_1+y_1',\,y_2+y_2')$:</p>
+$$f(x,y+y')=x_1(y_1+y_1')-x_1(y_2+y_2')-3x_2(y_1+y_1')+3x_2(y_2+y_2')$$
+$$=\big(x_1y_1-x_1y_2-3x_2y_1+3x_2y_2\big)+\big(x_1y_1'-x_1y_2'-3x_2y_1'+3x_2y_2'\big)=f(x,y)+f(x,y').$$</li>
+    <li><p><b>(4) $f(x,\lambda y)=\lambda f(x,y)$.</b> Con $\lambda y=(\lambda y_1,\lambda y_2)$:</p>
+$$f(x,\lambda y)=x_1\lambda y_1-x_1\lambda y_2-3x_2\lambda y_1+3x_2\lambda y_2=\lambda\big(x_1y_1-x_1y_2-3x_2y_1+3x_2y_2\big)=\lambda f(x,y).$$</li>
+    <li><p><b>Conclusión:</b> se cumplen las cuatro igualdades, luego $f$ es lineal en cada variable, es decir, <b>bilineal</b>. Como va de $\mathbb R^2\times\mathbb R^2$ a $\mathbb R$, es además una <b>forma</b> bilineal (Def. 6.2).</p></li>
   </ol>
   <p><b>Comprobación alternativa (más corta, también válida en examen).</b> La expresión es $X^tAY$ con $A=\begin{pmatrix}1&-1\\-3&3\end{pmatrix}$ (coeficientes de $x_iy_j$). Por las propiedades del producto de matrices (sección 2), toda $X^tAY$ es bilineal.</p>
   <div class="recipe"><b>Receta:</b> para demostrar bilinealidad, o bien escribes las 4 igualdades con 1.er y 2.º miembro, o bien reconoces $f=X^tAY$ y usas la distributividad. Ambas son justificaciones completas.</div>
@@ -526,15 +545,17 @@
     <dt>Por dónde empiezo</dt><dd>Descompongo cada vector en la base canónica y desarrollo.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p><b>Matriz asociada</b> ($a_{ij}=f(e_i,e_j)$, la fila la da el primer vector):</p>
-      $$A=\begin{pmatrix}1&2\\-1&5\end{pmatrix}.$$</li>
-    <li><b>Por qué basta con eso:</b> por la bilinealidad $f(x,y)=\sum x_iy_jf(e_i,e_j)=X^tAY$; los cuatro valores determinan $f$.</li>
-    <li><p><b>Evaluación</b> (base canónica: coordenadas = componentes). Primero</p>
-      $$AY=\begin{pmatrix}1&2\\-1&5\end{pmatrix}\begin{pmatrix}-1\\2\end{pmatrix}=\begin{pmatrix}3\\11\end{pmatrix}$$
-      <p>y luego</p>
-      $$X^t(AY)=(5\ \ 3)\begin{pmatrix}3\\11\end{pmatrix}=15+33=48.$$</li>
-    <li><b>Comprobación con la analítica:</b> $f=x_1y_1+2x_1y_2-x_2y_1+5x_2y_2$ da $-5+20+3+30=48$ ✓.</li>
-    <li><b>Opciones:</b> la correcta es <b>C</b>. B es absurda: $f$ toma valores en $\mathbb R$, no en $\mathbb R^2$.</li>
+    <li><p><b>Matriz asociada</b> en la canónica ($a_{ij}=f(e_i,e_j)$; la fila la da el primer vector):</p>
+$$A=\begin{pmatrix}f(e_1,e_1)&f(e_1,e_2)\\ f(e_2,e_1)&f(e_2,e_2)\end{pmatrix}=\begin{pmatrix}1&2\\ -1&5\end{pmatrix}.$$</li>
+    <li><p><b>Por qué basta con eso:</b> por la bilinealidad, $f(x,y)=\sum_{i,j}x_iy_jf(e_i,e_j)=X^tAY$; los cuatro valores determinan $f$. En la canónica las coordenadas son las componentes:</p>
+$$X=\begin{pmatrix}5\\ 3\end{pmatrix},\qquad Y=\begin{pmatrix}-1\\ 2\end{pmatrix}.$$</li>
+    <li><p><b>Primero $AY$:</b></p>
+$$AY=\begin{pmatrix}1&2\\ -1&5\end{pmatrix}\begin{pmatrix}-1\\ 2\end{pmatrix}=\begin{pmatrix}1\cdot(-1)+2\cdot2\\ (-1)\cdot(-1)+5\cdot2\end{pmatrix}=\begin{pmatrix}3\\ 11\end{pmatrix}.$$</li>
+    <li><p><b>Después $X^t(AY)$:</b></p>
+$$X^tAY=(5\ \ 3)\begin{pmatrix}3\\ 11\end{pmatrix}=5\cdot3+3\cdot11=15+33=48.$$</li>
+    <li><p><b>Comprobación con la expresión analítica</b> $f=x_1y_1+2x_1y_2-x_2y_1+5x_2y_2$:</p>
+$$5\cdot(-1)+2\cdot5\cdot2-3\cdot(-1)+5\cdot3\cdot2=-5+20+3+30=48\ ✓.$$</li>
+    <li><p><b>Opciones:</b> la correcta es <b>C</b>. B es absurda: $f$ toma valores en $\mathbb R$, no en $\mathbb R^2$.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> valores en la base ⇒ colócalos en $A$ (primer argumento = fila) ⇒ $f(x,y)=X^tAY$, multiplicando primero $AY$.</div>
   <p><b>Error típico:</b> trasponer $A$: $X^tA^tY=f((-1,2),(5,3))=9\neq48$. <b>Teoría:</b> U Def. 6.3 y expresión matricial, p.246.</p>
@@ -578,11 +599,21 @@
     <dt>Por dónde empiezo</dt><dd>Desarrollo con bilinealidad y uso $f(x,y)=f(y,x)$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Desarrollo en la 1.ª variable</b> (con $x-y=x+(-1)y$): $f(x-y,x-y)=f(x,x-y)-f(y,x-y)$.</li>
-    <li><b>En la 2.ª</b>, en cada término: $=f(x,x)-f(x,y)-f(y,x)+f(y,y)$. Es «multiplicar como un producto», respetando el orden de los argumentos.</li>
-    <li><b>Simetría</b> (aquí y solo aquí se usa la hipótesis): $f(y,x)=f(x,y)$, luego $=f(x,x)-2f(x,y)+f(y,y)$. <b>C es verdadera.</b></li>
-    <li><b>B.</b> Con $u=x-y$ y la propiedad $f(-u,v)=f(u,-v)=-f(u,v)$ (U p.248): $f(-u,-u)=-f(u,-u)=f(u,u)$. <b>B también es verdadera</b>, y para <i>cualquier</i> forma bilineal, simétrica o no.</li>
-    <li><b>A es falsa:</b> con el producto escalar usual, $x=(1,0)$, $y=(0,1)$: $f(x-y,x-y)=2$ y $f(x,x)-f(y,y)=0$. <b>D es falsa</b> (B y C son ciertas).</li>
+    <li><p><b>Desarrollo en la 1.ª variable.</b> Escribo $x-y=x+(-1)y$ y uso la linealidad en el primer argumento (con el segundo fijo, $x-y$):</p>
+$$f(x-y,\,x-y)=f(x,\,x-y)+(-1)f(y,\,x-y)=f(x,x-y)-f(y,x-y).$$</li>
+    <li><p><b>Desarrollo en la 2.ª variable</b>, en cada uno de los dos términos:</p>
+$$f(x,x-y)=f(x,x)-f(x,y),\qquad f(y,x-y)=f(y,x)-f(y,y).$$
+<p>Sustituyendo (respetando el orden de los argumentos):</p>
+$$f(x-y,x-y)=f(x,x)-f(x,y)-f(y,x)+f(y,y).$$</li>
+    <li><p><b>Simetría</b> (aquí, y solo aquí, se usa la hipótesis): $f(y,x)=f(x,y)$, luego</p>
+$$f(x-y,x-y)=f(x,x)-2f(x,y)+f(y,y).$$
+<p><b>C es verdadera.</b></p></li>
+    <li><p><b>Opción B.</b> Con $u=x-y$, se tiene $-x+y=-u$. Por la propiedad $f(-u,v)=f(u,-v)=-f(u,v)$ (U p.248), aplicada dos veces:</p>
+$$f(-u,-u)=-f(u,-u)=-\big(-f(u,u)\big)=f(u,u).$$
+<p><b>B también es verdadera</b>, y para <i>cualquier</i> forma bilineal, simétrica o no.</p></li>
+    <li><p><b>Opción A es falsa:</b> con el producto escalar usual, $x=(1,0)$, $y=(0,1)$:</p>
+$$f(x-y,x-y)=(1,-1)\cdot(1,-1)=2,\qquad f(x,x)-f(y,y)=1-1=0.$$
+<p><b>D es falsa</b>, porque B y C son ciertas.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> para $f(\text{combinación},\text{combinación})$, multiplica cada sumando del primer argumento por cada sumando del segundo respetando el orden; luego, si $f$ es simétrica, junta $f(x,y)$ con $f(y,x)$.</div>
   <p><b>Error típico:</b> escribir $-2f(x,y)$ sin tener simetría; en general es $-f(x,y)-f(y,x)$. <b>Teoría:</b> U Def. 6.1 p.244, propiedades p.248; Def. 6.5 p.252 (<a href="tema_6_2_formas_cuadraticas.html#s1">tema 6.2</a>).</p>
@@ -626,23 +657,29 @@
     <dt>Por dónde empiezo</dt><dd>Formo $P$ y calculo $P^tAP$.</dd>
   </dl></div>
   <ol class="steps">
-    <li><b>Matriz en $B$</b> (la expresión está dada en $B$: $a_{ij}$ = coeficiente de $x_iy_j$): fila 1: $1,0,-1$; fila 2: $1,1,1$; fila 3: $-1,1,2$.
-    $$A=\begin{pmatrix}1&0&-1\\1&1&1\\-1&1&2\end{pmatrix}.$$</li>
-    <li><b>Matriz de paso $P$ de $B'$ a $B$:</b> columnas = vectores de $B'$ en coordenadas de $B$ (así $X=PX'$, Teor. 6.1):
-    $$P=\begin{pmatrix}2&-1&0\\2&0&-1\\3&-1&-1\end{pmatrix}.$$</li>
-    <li><p><b>¿Es $B'$ una base?</b></p>
-      $$|P|=2\begin{vmatrix}0&-1\\-1&-1\end{vmatrix}-(-1)\begin{vmatrix}2&-1\\3&-1\end{vmatrix}=2(-1)+1\cdot1=-1\neq0.$$
-      <p>Sí.</p></li>
-    <li><b>Por qué $A'=P^tAP$:</b> $f(x,y)=X^tAY=(PX')^tA(PY')=X'^t(P^tAP)Y'$ (Teor. 6.1).</li>
-    <li><b>Primero $AP$:</b>
-    $$AP=\begin{pmatrix}1&0&-1\\1&1&1\\-1&1&2\end{pmatrix}\begin{pmatrix}2&-1&0\\2&0&-1\\3&-1&-1\end{pmatrix}=\begin{pmatrix}-1&0&1\\7&-2&-2\\6&-1&-3\end{pmatrix}.$$</li>
+    <li><p><b>Matriz en $B$.</b> La expresión está dada en $B$, así que $a_{ij}$ es el coeficiente de $x_iy_j$ (0 si no aparece). Fila 1: $x_1y_1\to1$, $x_1y_2\to0$, $x_1y_3\to-1$; fila 2: $1,1,1$; fila 3: $x_3y_1\to-1$, $x_3y_2\to1$, $x_3y_3\to2$.</p>
+$$A=\begin{pmatrix}1&0&-1\\ 1&1&1\\ -1&1&2\end{pmatrix}.$$</li>
+    <li><p><b>Matriz de paso $P$ de $B'$ a $B$:</b> columnas = vectores de $B'$ en coordenadas de $B$ (así $X=PX'$, Teor. 6.1):</p>
+$$P=\begin{pmatrix}2&-1&0\\ 2&0&-1\\ 3&-1&-1\end{pmatrix}.$$</li>
+    <li><p><b>¿Es $B'$ una base?</b> Desarrollo $|P|$ por la 1.ª fila:</p>
+$$|P|=2\begin{vmatrix}0&-1\\ -1&-1\end{vmatrix}-(-1)\begin{vmatrix}2&-1\\ 3&-1\end{vmatrix}+0=2(0-1)+1\,(-2+3)=-2+1=-1\neq0.$$
+<p>Sí es base.</p></li>
+    <li><p><b>Por qué $A'=P^tAP$</b> (Teor. 6.1):</p>
+$$f(x,y)=X^tAY=(PX')^tA(PY')=X'^t\,(P^tAP)\,Y'.$$</li>
+    <li><p><b>Primero $AP$</b> (fila $i$ de $A$ por columna $j$ de $P$):</p>
+$$\begin{aligned}\text{fila 1 }(1,0,-1)&:\ (2+0-3,\ -1+0+1,\ 0+0+1)=(-1,\ 0,\ 1),\\ \text{fila 2 }(1,1,1)&:\ (2+2+3,\ -1+0-1,\ 0-1-1)=(7,\ -2,\ -2),\\ \text{fila 3 }(-1,1,2)&:\ (-2+2+6,\ 1+0-2,\ 0-1-2)=(6,\ -1,\ -3).\end{aligned}$$
+$$AP=\begin{pmatrix}-1&0&1\\ 7&-2&-2\\ 6&-1&-3\end{pmatrix}.$$</li>
     <li><p><b>Después $P^t(AP)$</b>, con</p>
-      $$P^t=\begin{pmatrix}2&2&3\\-1&0&-1\\0&-1&-1\end{pmatrix}:$$
-      <p>fila 1: $(-2+14+18,\ 0-4-3,\ 2-4-9)=(30,-7,-11)$; fila 2: $(1-6,\ 0+1,\ -1+3)=(-5,1,2)$; fila 3: $(-7-6,\ 2+1,\ 2+3)=(-13,3,5)$.</p>$$A'=P^tAP=\begin{pmatrix}30&-7&-11\\-5&1&2\\-13&3&5\end{pmatrix}.$$</li>
-    <li><b>Controles.</b> Un elemento por definición: $a'_{12}=f(e_1',e_2')=(2,2,3)\,A\,(-1,0,-1)^t$; $A(-1,0,-1)^t$ es la 2.ª columna de $AP$, $(0,-2,-1)^t$, y $(2,2,3)\cdot(0,-2,-1)=-7$ ✓. Con determinantes: $|A'|=|P|^2|A|=1\cdot(-1)=-1$ ✓ (y $|A|=-1$).</li>
-    <li><b>Expresiones en $B'$</b> ($x_i,y_j$ ahora son coordenadas en $B'$):
-    $$f(x,y)=(x_1\ x_2\ x_3)\begin{pmatrix}30&-7&-11\\-5&1&2\\-13&3&5\end{pmatrix}\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix},$$
-    $$f(x,y)=30x_1y_1-7x_1y_2-11x_1y_3-5x_2y_1+x_2y_2+2x_2y_3-13x_3y_1+3x_3y_2+5x_3y_3.$$</li>
+$$P^t=\begin{pmatrix}2&2&3\\ -1&0&-1\\ 0&-1&-1\end{pmatrix}:$$
+$$\begin{aligned}\text{fila 1 }(2,2,3)&:\ (-2+14+18,\ 0-4-3,\ 2-4-9)=(30,\ -7,\ -11),\\ \text{fila 2 }(-1,0,-1)&:\ (1+0-6,\ 0+0+1,\ -1+0+3)=(-5,\ 1,\ 2),\\ \text{fila 3 }(0,-1,-1)&:\ (0-7-6,\ 0+2+1,\ 0+2+3)=(-13,\ 3,\ 5).\end{aligned}$$
+$$A'=P^tAP=\begin{pmatrix}30&-7&-11\\ -5&1&2\\ -13&3&5\end{pmatrix}.$$</li>
+    <li><p><b>Controles.</b> Un elemento por definición: $a'_{12}=f(e_1',e_2')=(2,2,3)\,A\,(-1,0,-1)^t$. El producto $A(-1,0,-1)^t$ es la 2.ª columna de $AP$, $(0,-2,-1)^t$:</p>
+$$a'_{12}=2\cdot0+2\cdot(-2)+3\cdot(-1)=-7\ ✓.$$
+<p>Con determinantes, $|A|=1\,(2-1)-0+(-1)(1+1)=-1$ y debe ser $|A'|=|P|^2|A|=1\cdot(-1)=-1$ ✓.</p></li>
+    <li><p><b>Expresiones en $B'$</b> ($x_i,y_j$ ahora son coordenadas en $B'$). Matricial:</p>
+$$f(x,y)=(x_1\ x_2\ x_3)\begin{pmatrix}30&-7&-11\\ -5&1&2\\ -13&3&5\end{pmatrix}\begin{pmatrix}y_1\\ y_2\\ y_3\end{pmatrix}.$$
+<p>Analítica:</p>
+$$f(x,y)=30x_1y_1-7x_1y_2-11x_1y_3-5x_2y_1+x_2y_2+2x_2y_3-13x_3y_1+3x_3y_2+5x_3y_3.$$</li>
   </ol>
   <div class="recipe"><b>Receta:</b> (1) $A$ en la base vieja; (2) $P$ con los vectores nuevos en <b>columnas</b>; (3) $\det P\neq0$; (4) $A'=P^tAP$ calculando $AP$ primero; (5) control con $|A'|=|A||P|^2$ y un $a'_{ij}=v_i^tAv_j$.</div>
   <p><b>Error típico:</b> usar $P^{-1}AP$ (semejanza), poner los vectores en filas, o usar la $P$ de $B$ a $B'$ (la inversa). <b>Teoría:</b> U Def. 6.3 p.246, Ej. 6.6 p.248-249, Teor. 6.1 p.249-250, Ej. 6.8 p.250-251.</p>
@@ -685,14 +722,16 @@
     <dt>Por dónde empiezo</dt><dd>Calculo $X^tAY$ y $Y^tAX$.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$$A=\begin{pmatrix}2&-1\\3&1\end{pmatrix}$$
-      <p>(coeficientes de $x_iy_j$).</p></li>
-    <li>$$AY=A\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}5\\10\end{pmatrix}$$
-      <p>y $f((1,-2),(3,1))=(1,-2)\cdot(5,10)=-15$. Con la analítica: $6-1-18-2=-15$ ✓.</p></li>
-    <li><p>Orden cambiado:</p>
-      $$A\begin{pmatrix}1\\-2\end{pmatrix}=\begin{pmatrix}4\\1\end{pmatrix}$$
-      <p>y $f((3,1),(1,-2))=(3,1)\cdot(4,1)=13\neq-15$.</p></li>
-    <li>Moraleja: $f$ <b>no es simétrica</b> porque $A\neq A^t$; para una no simétrica el orden de los argumentos importa.</li>
+    <li><p><b>Matriz</b> ($a_{ij}$ = coeficiente de $x_iy_j$):</p>
+$$A=\begin{pmatrix}2&-1\\ 3&1\end{pmatrix}.$$</li>
+    <li><p><b>$f((1,-2),(3,1))$.</b> Primero $AY$ con $Y=(3,1)^t$:</p>
+$$AY=\begin{pmatrix}2&-1\\ 3&1\end{pmatrix}\begin{pmatrix}3\\ 1\end{pmatrix}=\begin{pmatrix}6-1\\ 9+1\end{pmatrix}=\begin{pmatrix}5\\ 10\end{pmatrix},$$
+$$X^tAY=(1\ \ -2)\begin{pmatrix}5\\ 10\end{pmatrix}=5-20=-15.$$
+<p>Con la analítica: $2\cdot1\cdot3-1\cdot1+3\cdot(-2)\cdot3+(-2)\cdot1=6-1-18-2=-15$ ✓.</p></li>
+    <li><p><b>Orden cambiado, $f((3,1),(1,-2))$.</b> Ahora $Y=(1,-2)^t$:</p>
+$$AY=\begin{pmatrix}2&-1\\ 3&1\end{pmatrix}\begin{pmatrix}1\\ -2\end{pmatrix}=\begin{pmatrix}2+2\\ 3-2\end{pmatrix}=\begin{pmatrix}4\\ 1\end{pmatrix},$$
+$$X^tAY=(3\ \ 1)\begin{pmatrix}4\\ 1\end{pmatrix}=12+1=13\neq-15.$$</li>
+    <li><p><b>Moraleja:</b> $f$ <b>no es simétrica</b> porque $A\neq A^t$; para una forma no simétrica el orden de los argumentos importa.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> $A$ de los coeficientes, $AY$ primero, $X^t(AY)$ después; y vigila el orden.</div>
 </details>
@@ -710,15 +749,18 @@
     <dt>Por dónde empiezo</dt><dd>Calculo ambos y comparo.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$$P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$$
-      <p>(columnas $v_1,v_2$), $|P|=1\neq0$: $B'$ es base.</p></li>
-    <li>$$AP=\begin{pmatrix}1&2\\0&-1\end{pmatrix}\begin{pmatrix}1&1\\1&2\end{pmatrix}=\begin{pmatrix}3&5\\-1&-2\end{pmatrix}$$
-      <p>(sus columnas son $Av_1,Av_2$).</p></li>
-    <li>$$A'=P^tAP=\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}3&5\\-1&-2\end{pmatrix}=\begin{pmatrix}2&3\\1&1\end{pmatrix}.$$</li>
-    <li><b>Control por definición:</b> $a'_{12}=f(v_1,v_2)=(1,1)\cdot(5,-2)=3$ ✓; $a'_{21}=f(v_2,v_1)=(1,2)\cdot(3,-1)=1$ ✓. Con determinantes: $|A'|=2-3=-1=|A||P|^2=(-1)\cdot1$ ✓.</li>
-    <li><p><b>Contraste con la semejanza:</b></p>
-      $$P^{-1}AP=\begin{pmatrix}7&12\\-4&-7\end{pmatrix},$$
-      <p>otra matriz distinta, la del endomorfismo $x\mapsto Ax$ en $B'$, no la de la forma bilineal.</p></li>
+    <li><p><b>Matriz de paso</b> (columnas $v_1,v_2$ en la canónica) y comprobación de que $B'$ es base:</p>
+$$P=\begin{pmatrix}1&1\\ 1&2\end{pmatrix},\qquad |P|=1\cdot2-1\cdot1=1\neq0.$$</li>
+    <li><p><b>Primero $AP$</b> (sus columnas son $Av_1$ y $Av_2$):</p>
+$$AP=\begin{pmatrix}1&2\\ 0&-1\end{pmatrix}\begin{pmatrix}1&1\\ 1&2\end{pmatrix}=\begin{pmatrix}1+2&1+4\\ 0-1&0-2\end{pmatrix}=\begin{pmatrix}3&5\\ -1&-2\end{pmatrix}.$$</li>
+    <li><p><b>Después $P^t(AP)$</b> ($P^t=P$, porque $P$ es simétrica):</p>
+$$A'=\begin{pmatrix}1&1\\ 1&2\end{pmatrix}\begin{pmatrix}3&5\\ -1&-2\end{pmatrix}=\begin{pmatrix}3-1&5-2\\ 3-2&5-4\end{pmatrix}=\begin{pmatrix}2&3\\ 1&1\end{pmatrix}.$$</li>
+    <li><p><b>Segundo método, por definición</b> ($a'_{ij}=f(v_i,v_j)=v_i^t(Av_j)$, con $Av_1=(3,-1)^t$, $Av_2=(5,-2)^t$):</p>
+$$a'_{11}=(1,1)\cdot(3,-1)=2,\quad a'_{12}=(1,1)\cdot(5,-2)=3,\quad a'_{21}=(1,2)\cdot(3,-1)=1,\quad a'_{22}=(1,2)\cdot(5,-2)=1\ ✓.$$
+<p>Con determinantes: $|A'|=2-3=-1=|A|\,|P|^2=(-1)\cdot1$ ✓.</p></li>
+    <li><p><b>Contraste con la semejanza:</b> $P^{-1}=\begin{pmatrix}2&-1\\ -1&1\end{pmatrix}$ y</p>
+$$P^{-1}AP=\begin{pmatrix}2&-1\\ -1&1\end{pmatrix}\begin{pmatrix}3&5\\ -1&-2\end{pmatrix}=\begin{pmatrix}6+1&10+2\\ -3-1&-5-2\end{pmatrix}=\begin{pmatrix}7&12\\ -4&-7\end{pmatrix},$$
+<p>otra matriz distinta: la del endomorfismo $x\mapsto Ax$ en $B'$, no la de la forma bilineal.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> $P^tAP$ y, como control, uno o dos $a'_{ij}=v_i^tAv_j$.</div>
 </details>
@@ -736,15 +778,26 @@
     <dt>Por dónde empiezo</dt><dd>$P^tAP$ y comprobación del determinante.</dd>
   </dl></div>
   <ol class="steps">
-    <li>$$P=\begin{pmatrix}1&1&0\\0&2&1\\0&0&1\end{pmatrix},$$
-      <p>triangular: $|P|=2\neq0$, $B'$ es base.</p></li>
-    <li>$$AP=\begin{pmatrix}1&3&1\\0&2&3\\1&1&0\end{pmatrix}$$
-      <p>(columna $j$ = $A$ por el $j$-ésimo vector nuevo).</p></li>
-    <li>$$P^t=\begin{pmatrix}1&0&0\\1&2&0\\0&1&1\end{pmatrix}$$
-      $$A'=P^t(AP)=\begin{pmatrix}1&3&1\\1&7&7\\1&3&3\end{pmatrix}$$
-      <p>(fila 2: $(1,2,0)$ por las columnas da $(1,7,7)$; fila 3: $(0,1,1)$ da $(1,3,3)$).</p></li>
-    <li><b>Determinante:</b> $|A|=2$ (por la 3.ª fila), así que $|A'|$ debe valer $|A||P|^2=2\cdot4=8$; directamente, $|A'|=1(21-21)-3(3-7)+1(3-7)=8$ ✓. <b>No coincide con $|A|$</b>: la congruencia no conserva el determinante. El rango sí: 3 y 3.</li>
-    <li><b>Evaluar en $B'$:</b> $A'y'=(3-1,\ 7-7,\ 3-3)^t=(2,0,0)^t$, luego $f=x'^tA'y'=(1,0,1)\cdot(2,0,0)=2$. <b>Comprobación en la canónica:</b> $X=Px'=(1,1,1)$, $Y=Py'=(1,1,-1)$, $AY=(2,-1,1)$ y $X^tAY=2-1+1=2$ ✓. El valor de $f$ no depende de la base; solo cambia su expresión.</li>
+    <li><p><b>Matriz de paso</b> (columnas = vectores de $B'$):</p>
+$$P=\begin{pmatrix}1&1&0\\ 0&2&1\\ 0&0&1\end{pmatrix}.$$
+<p>Es triangular: $|P|=1\cdot2\cdot1=2\neq0$, así que $B'$ es base.</p></li>
+    <li><p><b>Primero $AP$</b> (columna $j$ = $A$ por el $j$-ésimo vector nuevo):</p>
+$$\begin{aligned}\text{fila 1 }(1,1,0)&:\ (1+0+0,\ 1+2+0,\ 0+1+0)=(1,\ 3,\ 1),\\ \text{fila 2 }(0,1,2)&:\ (0+0+0,\ 0+2+0,\ 0+1+2)=(0,\ 2,\ 3),\\ \text{fila 3 }(1,0,0)&:\ (1,\ 1,\ 0).\end{aligned}$$
+$$AP=\begin{pmatrix}1&3&1\\ 0&2&3\\ 1&1&0\end{pmatrix}.$$</li>
+    <li><p><b>Después $P^t(AP)$</b>, con $P^t=\begin{pmatrix}1&0&0\\ 1&2&0\\ 0&1&1\end{pmatrix}$:</p>
+$$\begin{aligned}\text{fila 1 }(1,0,0)&:\ (1,\ 3,\ 1),\\ \text{fila 2 }(1,2,0)&:\ (1+0,\ 3+4,\ 1+6)=(1,\ 7,\ 7),\\ \text{fila 3 }(0,1,1)&:\ (0+1,\ 2+1,\ 3+0)=(1,\ 3,\ 3).\end{aligned}$$
+$$A'=P^tAP=\begin{pmatrix}1&3&1\\ 1&7&7\\ 1&3&3\end{pmatrix}.$$</li>
+    <li><p><b>Determinantes.</b> $|A|$ por la 3.ª fila $(1,0,0)$:</p>
+$$|A|=1\cdot\begin{vmatrix}1&0\\ 1&2\end{vmatrix}=2,$$
+<p>así que debe ser $|A'|=|A|\,|P|^2=2\cdot4=8$. Directamente, por la 1.ª fila:</p>
+$$|A'|=1\,(21-21)-3\,(3-7)+1\,(3-7)=0+12-4=8\ ✓.$$
+<p><b>No coincide con $|A|$</b>: la congruencia no conserva el determinante (solo su signo). El rango sí: 3 y 3.</p></li>
+    <li><p><b>Evaluar en $B'$</b> con $x'=(1,0,1)$, $y'=(0,1,-1)$:</p>
+$$A'y'=\begin{pmatrix}1&3&1\\ 1&7&7\\ 1&3&3\end{pmatrix}\begin{pmatrix}0\\ 1\\ -1\end{pmatrix}=\begin{pmatrix}3-1\\ 7-7\\ 3-3\end{pmatrix}=\begin{pmatrix}2\\ 0\\ 0\end{pmatrix},\qquad x'^tA'y'=(1,0,1)\cdot(2,0,0)=2.$$</li>
+    <li><p><b>Comprobación en la canónica:</b> paso las coordenadas con $X=Px'$, $Y=Py'$:</p>
+$$X=P\begin{pmatrix}1\\ 0\\ 1\end{pmatrix}=\begin{pmatrix}1\\ 1\\ 1\end{pmatrix},\qquad Y=P\begin{pmatrix}0\\ 1\\ -1\end{pmatrix}=\begin{pmatrix}1\\ 1\\ -1\end{pmatrix},$$
+$$AY=\begin{pmatrix}1+1+0\\ 0+1-2\\ 1\end{pmatrix}=\begin{pmatrix}2\\ -1\\ 1\end{pmatrix},\qquad X^tAY=2-1+1=2\ ✓.$$
+<p>El valor de $f$ no depende de la base; solo cambia su expresión.</p></li>
   </ol>
   <div class="recipe"><b>Receta:</b> el valor de $f(x,y)$ se puede calcular en cualquier base: $X^tAY=X'^tA'Y'$. Úsalo como control cruzado.</div>
 </details>
@@ -763,14 +816,16 @@
     <dt>Por dónde empiezo</dt><dd>Calculo las dos transformadas y comparo invariantes.</dd>
   </dl></div>
   <ol class="steps">
-    <li><p>Primero</p>
-      $$AP=\begin{pmatrix}1&1\\0&4\end{pmatrix}$$
-      <p>y luego</p>
-      $$P^tAP=P^t(AP)=\begin{pmatrix}1&0\\1&2\end{pmatrix}\begin{pmatrix}1&1\\0&4\end{pmatrix}=\begin{pmatrix}1&1\\1&9\end{pmatrix}$$
-      <p>(congruente con $A$).</p></li>
-    <li>$$P^{-1}=\tfrac12\begin{pmatrix}2&-1\\0&1\end{pmatrix}$$
-      $$P^{-1}AP=\begin{pmatrix}1&-1\\0&2\end{pmatrix}$$
-      <p>(semejante a $A$).</p></li>
+    <li><p><b>Congruente.</b> Primero</p>
+$$AP=\begin{pmatrix}1&0\\ 0&2\end{pmatrix}\begin{pmatrix}1&1\\ 0&2\end{pmatrix}=\begin{pmatrix}1&1\\ 0&4\end{pmatrix},$$
+<p>y luego</p>
+$$P^tAP=\begin{pmatrix}1&0\\ 1&2\end{pmatrix}\begin{pmatrix}1&1\\ 0&4\end{pmatrix}=\begin{pmatrix}1&1\\ 1&1+8\end{pmatrix}=\begin{pmatrix}1&1\\ 1&9\end{pmatrix}.$$</li>
+    <li><p><b>Semejante.</b> $|P|=2$ y, por la fórmula de la inversa $2\times2$,</p>
+$$P^{-1}=\frac12\begin{pmatrix}2&-1\\ 0&1\end{pmatrix},$$
+$$P^{-1}AP=\frac12\begin{pmatrix}2&-1\\ 0&1\end{pmatrix}\begin{pmatrix}1&1\\ 0&4\end{pmatrix}=\frac12\begin{pmatrix}2&2-4\\ 0&4\end{pmatrix}=\begin{pmatrix}1&-1\\ 0&2\end{pmatrix}.$$</li>
+    <li><p><b>Datos para la tabla.</b> Para $P^tAP$: traza $1+9=10$, determinante $9-1=8$, y su polinomio característico da</p>
+$$\lambda^2-10\lambda+8=0\ \Rightarrow\ \lambda=\frac{10\pm\sqrt{100-32}}2=5\pm\sqrt{17}.$$
+<p>Para $P^{-1}AP$ (triangular): valores propios $1$ y $2$, traza $3$, determinante $2$.</p></li>
   </ol>
   <table>
     <tr><th></th><th>$A$</th><th>$P^tAP$ (congruente)</th><th>$P^{-1}AP$ (semejante)</th></tr>
@@ -812,13 +867,16 @@
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Matriz de $f$</b> en la base canónica ($a_{ij}=f(e_i,e_j)$; la fila la da el primer vector):
-$$A=\begin{pmatrix}5&-9\\2&1\end{pmatrix}.$$</li>
-    <li><b>Fórmula.</b> Por la bilinealidad, $f(x,y)=\sum x_iy_jf(e_i,e_j)=X^tAY$, con $X=(1,1)^t$ e $Y=(2,3)^t$.</li>
-    <li><b>Cálculo.</b>
-$$AY=\begin{pmatrix}5&-9\\2&1\end{pmatrix}\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}10-27\\4+3\end{pmatrix}=\begin{pmatrix}-17\\7\end{pmatrix},$$
-$$X^tAY=(1\ \ 1)\begin{pmatrix}-17\\7\end{pmatrix}=-10.$$
-<b>Respuesta: $f((1,1),(2,3))=-10$.</b></li>
+    <li><p><b>Matriz de $f$ en la base canónica.</b> Por la Def. 6.3, $a_{ij}=f(e_i,e_j)$: el primer vector da la fila y el segundo la columna.</p>
+$$A=\begin{pmatrix}f(e_1,e_1)&f(e_1,e_2)\\ f(e_2,e_1)&f(e_2,e_2)\end{pmatrix}=\begin{pmatrix}5&-9\\ 2&1\end{pmatrix}.$$</li>
+    <li><p><b>Expresión matricial.</b> Por la bilinealidad, $f(x,y)=\sum_{i,j}x_iy_jf(e_i,e_j)=X^tAY$. En la base canónica las coordenadas son las propias componentes:</p>
+$$X=\begin{pmatrix}1\\ 1\end{pmatrix},\qquad Y=\begin{pmatrix}2\\ 3\end{pmatrix}.$$</li>
+    <li><p><b>Primero $AY$</b> (cada fila de $A$ por la columna $Y$):</p>
+$$AY=\begin{pmatrix}5&-9\\ 2&1\end{pmatrix}\begin{pmatrix}2\\ 3\end{pmatrix}=\begin{pmatrix}5\cdot2+(-9)\cdot3\\ 2\cdot2+1\cdot3\end{pmatrix}=\begin{pmatrix}10-27\\ 4+3\end{pmatrix}=\begin{pmatrix}-17\\ 7\end{pmatrix}.$$</li>
+    <li><p><b>Después $X^t(AY)$:</b></p>
+$$X^tAY=(1\ \ 1)\begin{pmatrix}-17\\ 7\end{pmatrix}=1\cdot(-17)+1\cdot7=-10.$$
+<p><b>Respuesta:</b></p>
+$$\boxed{f((1,1),(2,3))=-10}.$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -847,14 +905,18 @@ $$f(e_1+e_2,\,2e_1+3e_2)=2f(e_1,e_1)+3f(e_1,e_2)+2f(e_2,e_1)+3f(e_2,e_2)=10-27+4
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Matriz de paso</b> de $B'$ a $B$ (columnas = vectores de $B'$ en $B$):
-$$P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad |P|=-2\neq0,$$
-luego $B'$ es base.</li>
-    <li><b>Teor. 6.1:</b> $A'=P^tAP$. Primero
-$$AP=\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}2&0\\2&0\end{pmatrix}$$
-y después
-$$A'=P^t(AP)=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}2&0\\2&0\end{pmatrix}=\begin{pmatrix}4&0\\0&0\end{pmatrix}.$$
-<b>Respuesta:</b> $A'=\begin{pmatrix}4&0\\0&0\end{pmatrix}$.</li>
+    <li><p><b>Matriz de paso de $B'$ a $B$.</b> Sus columnas son los vectores de $B'$ en coordenadas de $B$: $e_1+e_2=(1,1)_B$ y $e_1-e_2=(1,-1)_B$.</p>
+$$P=\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}.$$</li>
+    <li><p><b>$B'$ es base:</b> su determinante es no nulo.</p>
+$$|P|=1\cdot(-1)-1\cdot1=-2\neq0.$$</li>
+    <li><p><b>Fórmula del cambio de base</b> (Teor. 6.1): si $X=PX'$ e $Y=PY'$, entonces $f(x,y)=X^tAY=(PX')^tA(PY')=X'^t(P^tAP)Y'$, luego</p>
+$$A'=P^tAP.$$</li>
+    <li><p><b>Primero $AP$</b> (fila de $A$ por columna de $P$):</p>
+$$AP=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}=\begin{pmatrix}1\cdot1+1\cdot1&1\cdot1+1\cdot(-1)\\ 1\cdot1+1\cdot1&1\cdot1+1\cdot(-1)\end{pmatrix}=\begin{pmatrix}2&0\\ 2&0\end{pmatrix}.$$</li>
+    <li><p><b>Después $P^t(AP)$.</b> Aquí $P^t=P$ porque $P$ es simétrica:</p>
+$$A'=\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}\begin{pmatrix}2&0\\ 2&0\end{pmatrix}=\begin{pmatrix}1\cdot2+1\cdot2&1\cdot0+1\cdot0\\ 1\cdot2+(-1)\cdot2&1\cdot0+(-1)\cdot0\end{pmatrix}=\begin{pmatrix}4&0\\ 0&0\end{pmatrix}.$$
+<p><b>Respuesta:</b></p>
+$$\boxed{A'=\begin{pmatrix}4&0\\ 0&0\end{pmatrix}}.$$</li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -880,20 +942,33 @@ $$A'=P^t(AP)=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}2&0\\2&0\end{pm
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Planteamiento.</b> Por el Teor. 6.1, si
-$$P=\begin{pmatrix}a&b\\c&d\end{pmatrix}$$
-es la matriz de paso de $B'$ a $B$, es regular y $P^tAP=A'$.</li>
-    <li><b>Sistema.</b> Multiplicando,
-$$P^tAP=\begin{pmatrix}a^2+2ac+2c^2&ab+ad+bc+2cd\\ab+ad+bc+2cd&b^2+2bd+2d^2\end{pmatrix}=\begin{pmatrix}1&2\\2&5\end{pmatrix}.$$
-Son tres ecuaciones (las posiciones $(1,2)$ y $(2,1)$ coinciden) con cuatro incógnitas y no lineales: no cabe esperar solución única.</li>
-    <li><b>Completar cuadrados.</b>
-$$(a+c)^2+c^2=1,\qquad (b+d)^2+d^2=5,\qquad (a+c)(b+d)+cd=2.$$
-Con $u=(a+c,\ c)$ y $v=(b+d,\ d)$ dicen $|u|^2=1$, $|v|^2=5$, $u\cdot v=2$.</li>
-    <li><b>Una solución.</b> Tomo $c=0$, $a=1$, $u=(1,0)$. Entonces $b+d=2$ y $4+d^2=5$, luego $d=\pm1$; con $d=1$, $b=1$:
-$$P_1=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad |P_1|=1\neq0.$$</li>
-    <li><b>Comprobación.</b>
-$$AP_1=\begin{pmatrix}1&2\\1&3\end{pmatrix},\qquad P_1^tAP_1=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&2\\1&3\end{pmatrix}=\begin{pmatrix}1&2\\2&5\end{pmatrix}=A'.$$
-<b>Respuesta:</b> $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ es una matriz de cambio de base de $B'$ a $B$. No es única: por ejemplo, $\begin{pmatrix}-1&-1\\1&2\end{pmatrix}$ (U Ej. 6.7) también cumple $P^tAP=A'$.</li>
+    <li><p><b>Planteamiento.</b> Por el Teor. 6.1, la matriz de cambio de base de $B'$ a $B$ es una matriz regular $P$ (columnas: los vectores de $B'$ en coordenadas de $B$) que cumple $A'=P^tAP$. La escribo con incógnitas:</p>
+$$P=\begin{pmatrix}a&b\\ c&d\end{pmatrix},\qquad P^t=\begin{pmatrix}a&c\\ b&d\end{pmatrix}.$$</li>
+    <li><p><b>Primero $AP$:</b></p>
+$$AP=\begin{pmatrix}1&1\\ 1&2\end{pmatrix}\begin{pmatrix}a&b\\ c&d\end{pmatrix}=\begin{pmatrix}a+c&b+d\\ a+2c&b+2d\end{pmatrix}.$$</li>
+    <li><p><b>Después $P^t(AP)$</b>, entrada a entrada:</p>
+$$\begin{aligned}(1,1)&:\ a(a+c)+c(a+2c)=a^2+2ac+2c^2,\\ (1,2)&:\ a(b+d)+c(b+2d)=ab+ad+bc+2cd,\\ (2,1)&:\ b(a+c)+d(a+2c)=ab+bc+ad+2cd,\\ (2,2)&:\ b(b+d)+d(b+2d)=b^2+2bd+2d^2.\end{aligned}$$
+<p>Las entradas $(1,2)$ y $(2,1)$ coinciden (porque $A$ es simétrica).</p></li>
+    <li><p><b>Sistema.</b> Igualando $P^tAP$ con $A'=\begin{pmatrix}1&2\\ 2&5\end{pmatrix}$:</p>
+$$\begin{cases}a^2+2ac+2c^2=1\\ ab+ad+bc+2cd=2\\ b^2+2bd+2d^2=5\end{cases}$$
+<p>Son tres ecuaciones no lineales con cuatro incógnitas: no cabe esperar solución única, basta encontrar una.</p></li>
+    <li><p><b>Completo cuadrados</b> para ver el sistema más claro:</p>
+$$a^2+2ac+2c^2=(a+c)^2+c^2,\qquad b^2+2bd+2d^2=(b+d)^2+d^2,$$
+$$ab+ad+bc+2cd=(a+c)(b+d)+cd.$$
+<p>El sistema queda</p>
+$$\begin{cases}(a+c)^2+c^2=1\\ (a+c)(b+d)+cd=2\\ (b+d)^2+d^2=5\end{cases}$$</li>
+    <li><p><b>Busco una solución sencilla.</b> Tomo $c=0$. La 1.ª ecuación da $a^2=1$; elijo $a=1$. La 2.ª queda</p>
+$$1\cdot(b+d)+0\cdot d=2\ \Rightarrow\ b+d=2.$$
+<p>Sustituyendo en la 3.ª:</p>
+$$2^2+d^2=5\ \Rightarrow\ d^2=1\ \Rightarrow\ d=\pm1.$$
+<p>Elijo $d=1$, y entonces $b=2-d=1$:</p>
+$$P=\begin{pmatrix}1&1\\ 0&1\end{pmatrix},\qquad |P|=1\cdot1-1\cdot0=1\neq0\ \text{(regular)}.$$</li>
+    <li><p><b>Comprobación.</b></p>
+$$AP=\begin{pmatrix}1&1\\ 1&2\end{pmatrix}\begin{pmatrix}1&1\\ 0&1\end{pmatrix}=\begin{pmatrix}1+0&1+1\\ 1+0&1+2\end{pmatrix}=\begin{pmatrix}1&2\\ 1&3\end{pmatrix},$$
+$$P^t(AP)=\begin{pmatrix}1&0\\ 1&1\end{pmatrix}\begin{pmatrix}1&2\\ 1&3\end{pmatrix}=\begin{pmatrix}1&2\\ 1+1&2+3\end{pmatrix}=\begin{pmatrix}1&2\\ 2&5\end{pmatrix}=A'\ ✓.$$</li>
+    <li><p><b>Respuesta.</b> Una matriz de cambio de base de $B'$ a $B$ es</p>
+$$\boxed{P=\begin{pmatrix}1&1\\ 0&1\end{pmatrix}}.$$
+<p>No es única: por ejemplo, $\begin{pmatrix}-1&-1\\ 1&2\end{pmatrix}$ también es regular y cumple $P^tAP=A'$.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">
@@ -930,13 +1005,25 @@ $P_1=P_+(0)$ y $P_2=P_-(\pi/2)$. Las soluciones <b>enteras</b> en $[-4,4]^4$ son
   </dl></div>
   <div class="box redaccion"><span class="h">✍️ Así se redacta en el examen</span>
   <ol class="steps">
-    <li><b>Relación entre ellas.</b> Como $G$ es la matriz de una forma bilineal (el producto escalar) en dos bases, por el Teor. 6.1 (U Teor. 5.1, p.198) existe $Q$ regular, la matriz de cambio de base de $B'$ a $B$, con
+    <li><p><b>Relación entre $G$ y $G'$.</b> El producto escalar es una forma bilineal y $G$, $G'$ son sus matrices en dos bases $B$ y $B'$. Por el Teor. 6.1 (U Teor. 5.1, p.198), si $Q$ es la matriz de cambio de base de $B'$ a $B$ (regular), entonces</p>
 $$G'=Q^tGQ.$$</li>
-    <li><b>(ii) Verdadero.</b> $G'=Q^tGQ$ es la definición de matrices <b>congruentes</b> (Def. 6.4). Además, congruentes implica <b>equivalentes</b>: $G'=MGN$ con $M=Q^t$ y $N=Q$ regulares (U §4.1, p.147), y por tanto tienen el mismo rango.</li>
-    <li><b>(i) Falso en general.</b> Tomando determinantes, $\det G'=(\det Q)^2\det G$, que solo coincide con $\det G$ si $|\det Q|=1$. Contraejemplo: con
-$$G=\begin{pmatrix}2&1\\1&1\end{pmatrix}\ (\det G=1),\qquad Q=\begin{pmatrix}1&1\\0&2\end{pmatrix},$$
-$$G'=Q^tGQ=\begin{pmatrix}2&4\\4&10\end{pmatrix},\qquad \det G'=4\neq1.$$
-<b>Conclusión:</b> (i) es falsa y (ii) es verdadera.</li>
+    <li><p><b>(ii) Verdadero.</b> La igualdad $G'=Q^tGQ$ con $Q$ regular es exactamente la definición de matrices <b>congruentes</b> (Def. 6.4). Además es de la forma $G'=MGN$ con $M=Q^t$ y $N=Q$ regulares, que es la definición de matrices <b>equivalentes</b> (U §4.1, p.147):</p>
+$$G'=\underbrace{Q^t}_{M}\,G\,\underbrace{Q}_{N}.$$
+<p>Luego son congruentes y equivalentes.</p></li>
+    <li><p><b>(i) Tomo determinantes</b> en $G'=Q^tGQ$, usando $|MN|=|M||N|$ y $|Q^t|=|Q|$:</p>
+$$|G'|=|Q^t|\,|G|\,|Q|=|Q|^2\,|G|.$$
+<p>Solo coincide con $|G|$ si $|Q|^2=1$, lo que no tiene por qué ocurrir. Busco un contraejemplo.</p></li>
+    <li><p><b>Contraejemplo.</b> Tomo</p>
+$$G=\begin{pmatrix}2&1\\ 1&1\end{pmatrix},\qquad Q=\begin{pmatrix}1&1\\ 0&2\end{pmatrix}.$$
+<p>$G$ es matriz de Gram de un producto escalar: es simétrica y sus menores principales son $2>0$ y $|G|=2\cdot1-1\cdot1=1>0$. $Q$ es regular: $|Q|=1\cdot2-1\cdot0=2\neq0$.</p></li>
+    <li><p><b>Calculo $G'=Q^tGQ$.</b> Primero</p>
+$$GQ=\begin{pmatrix}2&1\\ 1&1\end{pmatrix}\begin{pmatrix}1&1\\ 0&2\end{pmatrix}=\begin{pmatrix}2+0&2+2\\ 1+0&1+2\end{pmatrix}=\begin{pmatrix}2&4\\ 1&3\end{pmatrix},$$
+<p>y después</p>
+$$G'=Q^t(GQ)=\begin{pmatrix}1&0\\ 1&2\end{pmatrix}\begin{pmatrix}2&4\\ 1&3\end{pmatrix}=\begin{pmatrix}2&4\\ 2+2&4+6\end{pmatrix}=\begin{pmatrix}2&4\\ 4&10\end{pmatrix}.$$</li>
+    <li><p><b>Comparo determinantes:</b></p>
+$$|G'|=2\cdot10-4\cdot4=20-16=4\neq1=|G|,$$
+<p>de acuerdo con $|G'|=|Q|^2|G|=4\cdot1=4$.</p>
+<p><b>Conclusión:</b> (i) es <b>falsa</b> en general y (ii) es <b>verdadera</b>.</p></li>
   </ol></div>
   <details class="ampl"><summary>Comentarios y comprobaciones</summary>
     <ul class="coment">

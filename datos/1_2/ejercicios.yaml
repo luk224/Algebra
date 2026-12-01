@@ -18,13 +18,25 @@
   cuerpo:
   - pasos:
     - |-
-      Escribimos $c=\cos x$, $s=\operatorname{sen}x$: $A=\begin{pmatrix}0&c&s\\c&0&-1\\s&1&0\end{pmatrix}$. $A^3=A\cdot A\cdot A$; por asociatividad, calculamos primero $A^2$ y luego $A\cdot A^2$.
+      <p>Abrevio $c=\cos x$, $s=\operatorname{sen}x$:</p>
+      $$A=\begin{pmatrix}0&c&s\\c&0&-1\\s&1&0\end{pmatrix}.$$
+      <p>Por la asociatividad, $A^3=A\cdot A\cdot A=A\cdot A^2$: calculo primero $A^2$ y luego $A\cdot A^2$.</p>
     - |-
-      $A^2$ fila por columna: $A^2=\begin{pmatrix}c^2+s^2&s&-c\\-s&c^2-1&cs\\c&cs&s^2-1\end{pmatrix}$.
+      <p><b>$A^2=AA$, fila por columna:</b></p>
+      $$A^2=\begin{pmatrix}0\cdot0+c\cdot c+s\cdot s&0\cdot c+c\cdot0+s\cdot1&0\cdot s+c\cdot(-1)+s\cdot0\\ c\cdot0+0\cdot c+(-1)\cdot s&c\cdot c+0\cdot0+(-1)\cdot1&c\cdot s+0\cdot(-1)+(-1)\cdot0\\ s\cdot0+1\cdot c+0\cdot s&s\cdot c+1\cdot0+0\cdot1&s\cdot s+1\cdot(-1)+0\cdot0\end{pmatrix}=\begin{pmatrix}c^2+s^2&s&-c\\-s&c^2-1&cs\\c&cs&s^2-1\end{pmatrix}.$$
     - |-
-      Simplificamos con $s^2+c^2=1$: $A^2=\begin{pmatrix}1&s&-c\\-s&-s^2&cs\\c&cs&-c^2\end{pmatrix}$.
+      <p><b>Simplifico</b> con $s^2+c^2=1$: $c^2+s^2=1$, $c^2-1=-s^2$, $s^2-1=-c^2$:</p>
+      $$A^2=\begin{pmatrix}1&s&-c\\-s&-s^2&cs\\c&cs&-c^2\end{pmatrix}.$$
     - |-
-      $A^3=A\cdot A^2$, fila por columna: cada entrada se cancela por parejas (p. ej. la $(1,1)$ es $c(-s)+s\cdot c=0$). Resultado: $A^3=0_3$ para todo $x\in\mathbb R$.
+      <p><b>$A^3=A\cdot A^2$</b>, entrada a entrada (fila $i$ de $A$ por columna $j$ de $A^2$):</p>
+      $$\begin{aligned}
+      (1,1)&=0\cdot1+c(-s)+s\cdot c=0, & (1,2)&=0\cdot s+c(-s^2)+s(cs)=0, & (1,3)&=0(-c)+c(cs)+s(-c^2)=0,\\
+      (2,1)&=c\cdot1+0(-s)+(-1)c=0, & (2,2)&=c\cdot s+0(-s^2)+(-1)cs=0, & (2,3)&=c(-c)+0(cs)+(-1)(-c^2)=0,\\
+      (3,1)&=s\cdot1+1(-s)+0\cdot c=0, & (3,2)&=s\cdot s+1(-s^2)+0(cs)=0, & (3,3)&=s(-c)+1(cs)+0(-c^2)=0.
+      \end{aligned}$$
+    - |-
+      <p><b>Resultado:</b> todas las entradas se anulan, para cualquier $x\in\mathbb R$:</p>
+      $$\boxed{A^3=0_3}.$$
   - html: |-
       <p>Comprobado con sympy: <code>simplify(A**3) == zeros(3)</code>.</p>
   - receta: |-
@@ -52,13 +64,17 @@
   cuerpo:
   - pasos:
     - |-
-      Una <b>matriz escalar</b> es $\lambda I_n$: diagonal con la diagonal constante.
+      <p>Una <b>matriz escalar</b> es $\lambda I_n$: diagonal y con todos los elementos de la diagonal iguales. Escribo</p>
+      $$A=\begin{pmatrix}0&a&0\\0&0&b\\c&0&0\end{pmatrix}.$$
     - |-
-      $A=\begin{pmatrix}0&a&0\\0&0&b\\c&0&0\end{pmatrix}$; $A^2=\begin{pmatrix}0&0&ab\\bc&0&0\\0&ac&0\end{pmatrix}$.
+      <p><b>$A^2=AA$</b>, fila por columna (las columnas de $A$ son $(0,0,c)$, $(a,0,0)$, $(0,b,0)$):</p>
+      $$A^2=\begin{pmatrix}0\cdot0+a\cdot0+0\cdot c&0\cdot a+a\cdot0+0\cdot0&0\cdot0+a\cdot b+0\cdot0\\ 0+0+b\cdot c&0+0+0&0+0+0\\ 0+0+0&c\cdot a+0+0&0+0+0\end{pmatrix}=\begin{pmatrix}0&0&ab\\bc&0&0\\0&ac&0\end{pmatrix}.$$
     - |-
-      $A^3=A\cdot A^2=abc\,I_3=\begin{pmatrix}abc&0&0\\0&abc&0\\0&0&abc\end{pmatrix}$: es escalar para <b>cualesquiera</b> $a,b,c$. <b>Opción A cierta.</b>
+      <p><b>$A^3=A\cdot A^2$</b> (las columnas de $A^2$ son $(0,bc,0)$, $(0,0,ac)$, $(ab,0,0)$):</p>
+      $$A^3=\begin{pmatrix}a\cdot bc&0&0\\0&b\cdot ac&0\\0&0&c\cdot ab\end{pmatrix}=\begin{pmatrix}abc&0&0\\0&abc&0\\0&0&abc\end{pmatrix}=abc\,I_3.$$
+      <p>Es escalar para <b>cualesquiera</b> $a,b,c$. <b>A) cierta.</b></p>
     - |-
-      Para $n=1$, $A^1=A$ tiene $a$ fuera de la diagonal: si $a\ne0$ ni siquiera es diagonal. Basta este contraejemplo. <b>Opción B falsa</b> (salvo $a=b=c=0$).
+      <p><b>B)</b> Para refutar «para todo $n$» basta un $n$ que falle. Con $n=1$, $A^1=A$ tiene el elemento $a$ en la posición $(1,2)$, fuera de la diagonal: si $a\ne0$, $A$ ni siquiera es diagonal. <b>B) falsa</b> (salvo en el caso trivial $a=b=c=0$).</p>
   - html: |-
       <p>Comprobado con sympy: <code>A**3 == a*b*c*eye(3)</code>; <code>A**4</code> no es diagonal.</p>
   - receta: |-
@@ -85,15 +101,23 @@
   cuerpo:
   - pasos:
     - |-
-      Sumando y restando las dos igualdades: $A=\frac12[(A+B)+(A-B)]=\begin{pmatrix}\frac52&\frac52\\3&0\end{pmatrix}$, $B=\frac12[(A+B)-(A-B)]=\begin{pmatrix}\frac12&-\frac12\\4&0\end{pmatrix}$.
+      <p><b>Hallo $A$ y $B$</b> sumando y restando las dos igualdades:</p>
+      $$A=\tfrac12[(A+B)+(A-B)]=\tfrac12\begin{pmatrix}5&5\\6&0\end{pmatrix}=\begin{pmatrix}\frac52&\frac52\\3&0\end{pmatrix},\qquad B=\tfrac12[(A+B)-(A-B)]=\tfrac12\begin{pmatrix}1&-1\\8&0\end{pmatrix}=\begin{pmatrix}\frac12&-\frac12\\4&0\end{pmatrix}.$$
     - |-
-      $A^2=\begin{pmatrix}\frac{55}4&\frac{25}4\\\frac{15}2&\frac{15}2\end{pmatrix}$, $B^2=\begin{pmatrix}-\frac74&-\frac14\\2&-2\end{pmatrix}$.
+      <p><b>Cuadrados</b>, fila por columna:</p>
+      $$A^2=\begin{pmatrix}\frac{25}4+\frac{15}2&\frac{25}4+0\\[2pt]\frac{15}2+0&\frac{15}2+0\end{pmatrix}=\begin{pmatrix}\frac{55}4&\frac{25}4\\[2pt]\frac{15}2&\frac{15}2\end{pmatrix},\qquad B^2=\begin{pmatrix}\frac14-2&-\frac14+0\\[2pt]2+0&-2+0\end{pmatrix}=\begin{pmatrix}-\frac74&-\frac14\\[2pt]2&-2\end{pmatrix}.$$
     - |-
-      <b>A:</b> $A^2+B^2=\begin{pmatrix}12&6\\\frac{19}2&\frac{11}2\end{pmatrix}$. <b>Cierta.</b>
+      <p><b>Opción A:</b></p>
+      $$A^2+B^2=\begin{pmatrix}\frac{55}4-\frac74&\frac{25}4-\frac14\\[2pt]\frac{15}2+2&\frac{15}2-2\end{pmatrix}=\begin{pmatrix}12&6\\[2pt]\frac{19}2&\frac{11}2\end{pmatrix}.$$
+      <p>Coincide: <b>A) cierta</b>.</p>
     - |-
-      <b>B:</b> $(A+B)^2=(A+B)(A+B)=\begin{pmatrix}23&6\\21&14\end{pmatrix}\ne\begin{pmatrix}9&4\\49&0\end{pmatrix}$. <b>Falsa</b> (la matriz de la opción B es la que sale de elevar cada elemento al cuadrado: trampa).
+      <p><b>Opción B:</b></p>
+      $$(A+B)^2=\begin{pmatrix}3&2\\7&0\end{pmatrix}\begin{pmatrix}3&2\\7&0\end{pmatrix}=\begin{pmatrix}9+14&6+0\\21+0&14+0\end{pmatrix}=\begin{pmatrix}23&6\\21&14\end{pmatrix}\ne\begin{pmatrix}9&4\\49&0\end{pmatrix}.$$
+      <p><b>B) falsa</b> (la matriz de B resulta de elevar al cuadrado cada elemento, que no es el producto matricial).</p>
     - |-
-      <b>C:</b> $A^2-B^2=\begin{pmatrix}\frac{31}2&\frac{13}2\\\frac{11}2&\frac{19}2\end{pmatrix}\ne\begin{pmatrix}4&9\\14&21\end{pmatrix}$. <b>Falsa</b> (la matriz de C es $(A+B)(A-B)$, que solo coincide con $A^2-B^2$ si $AB=BA$, y aquí no conmutan).
+      <p><b>Opción C:</b></p>
+      $$A^2-B^2=\begin{pmatrix}\frac{55}4+\frac74&\frac{25}4+\frac14\\[2pt]\frac{15}2-2&\frac{15}2+2\end{pmatrix}=\begin{pmatrix}\frac{31}2&\frac{13}2\\[2pt]\frac{11}2&\frac{19}2\end{pmatrix}\ne\begin{pmatrix}4&9\\14&21\end{pmatrix}.$$
+      <p><b>C) falsa.</b> La matriz de C es $(A+B)(A-B)=\begin{pmatrix}6-2&9+0\\14+0&21+0\end{pmatrix}=\begin{pmatrix}4&9\\14&21\end{pmatrix}$, que solo coincidiría con $A^2-B^2$ si $AB=BA$.</p>
   - html: |-
       <p>Comprobado con sympy.</p>
   - receta: |-
@@ -290,19 +314,29 @@
   cuerpo:
   - pasos:
     - |-
-      Partimos de $(A\mid I_4)$ (identidad de orden 4, tantas filas como $A$) y hacemos ceros bajo el pivote $a_{11}=2$ con $F_2\to F_2-\frac12F_1$, $F_3\to F_3-\frac32F_1$, $F_4\to F_4-\frac52F_1$:
-          $$\left(\begin{array}{ccc|cccc}2&2&3&1&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&-3&-\frac72&-\frac32&0&1&0\\0&-2&-\frac{13}2&-\frac52&0&0&1\end{array}\right).$$
+      <p>Para obtener a la vez la escalonada y la matriz de paso, trabajo sobre $(A\mid I_4)$ (identidad de orden 4, tantas filas como $A$): cada operación por filas se aplica a los dos bloques, y a la derecha queda el producto de las elementales usadas.</p>
+      $$(A\mid I_4)=\left(\begin{array}{ccc|cccc}2&2&3&1&0&0&0\\1&2&5&0&1&0&0\\3&0&1&0&0&1&0\\5&3&1&0&0&0&1\end{array}\right).$$
     - |-
-      Ceros bajo el segundo pivote con $F_3\to F_3+3F_2$, $F_4\to F_4+2F_2$; luego bajo el tercero con $F_4\to F_4-\frac1{14}F_3$. Se llega a $(A_e\mid P_1)$:
-          $$\left(\begin{array}{ccc|cccc}2&2&3&1&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&0&7&-3&3&1&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right).$$
+      <p><b>Columna 1</b> (pivote $a_{11}=2$). Los múltiplos son $\frac12$, $\frac32$, $\frac52$ (elemento a anular dividido entre el pivote):</p>
+      $$\underset{\substack{F_2\to F_2-\frac12F_1\\F_3\to F_3-\frac32F_1\\F_4\to F_4-\frac52F_1}}{\sim}\left(\begin{array}{ccc|cccc}2&2&3&1&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&-3&-\frac72&-\frac32&0&1&0\\0&-2&-\frac{13}2&-\frac52&0&0&1\end{array}\right).$$
     - |-
-      Normalizando los pivotes ($F_1\to\frac12F_1$, $F_3\to\frac17F_3$): $(A_{en}\mid P_2)$:
-          $$\left(\begin{array}{ccc|cccc}1&1&\frac32&\frac12&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&0&1&-\frac37&\frac37&\frac17&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right).$$
+      <p><b>Columna 2</b> (pivote 1 en la fila 2). $F_3+3F_2$: $-\frac72+\frac{21}2=7$; $F_4+2F_2$: $-\frac{13}2+7=\frac12$:</p>
+      $$\underset{\substack{F_3\to F_3+3F_2\\F_4\to F_4+2F_2}}{\sim}\left(\begin{array}{ccc|cccc}2&2&3&1&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&0&7&-3&3&1&0\\0&0&\frac12&-\frac72&2&0&1\end{array}\right).$$
     - |-
-      Haciendo ceros por encima de cada pivote con $F_1\to F_1-F_2$, $F_1\to F_1+2F_3$ y $F_2\to F_2-\frac72F_3$ se llega a la reducida $(A_{er}\mid P_3)$:
-          $$\left(\begin{array}{ccc|cccc}1&0&0&\frac17&-\frac17&\frac27&0\\0&1&0&1&-\frac12&-\frac12&0\\0&0&1&-\frac37&\frac37&\frac17&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right).$$
+      <p><b>Columna 3</b> (pivote 7). Múltiplo $\frac{1/2}{7}=\frac1{14}$; en el bloque derecho: $-\frac72+\frac3{14}=-\frac{23}7$, $2-\frac3{14}=\frac{25}{14}$, $0-\frac1{14}$, $1$:</p>
+      $$\underset{F_4\to F_4-\frac1{14}F_3}{\sim}\left(\begin{array}{ccc|cccc}2&2&3&1&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&0&7&-3&3&1&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right)=(A_e\mid P_1).$$
+      <p>$A_e$ es escalonada y $P_1A=A_e$.</p>
     - |-
-      $A_e$, $A_{en}$ y $A_{er}$ tienen 3 filas no nulas (la cuarta se anula): $\operatorname{rang}(A)=3$. Las matrices de paso $P_1,P_2,P_3$ son <b>regulares</b> (producto de elementales) pero <b>no tienen por qué ser escalonadas</b> ni tener relación directa con el número de filas no nulas. $A_{er}$ es única; $A_e$, $A_{en}$ y las matrices de paso dependen de las operaciones elegidas.
+      <p><b>Normalizo los pivotes</b> (el de la fila 2 ya vale 1):</p>
+      $$\underset{\substack{F_1\to\frac12F_1\\F_3\to\frac17F_3}}{\sim}\left(\begin{array}{ccc|cccc}1&1&\frac32&\frac12&0&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&0&1&-\frac37&\frac37&\frac17&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right)=(A_{en}\mid P_2).$$
+    - |-
+      <p><b>Ceros encima del pivote de la columna 2.</b> $F_1-F_2$: $(1,0,\frac32-\frac72\mid\frac12+\frac12,-1,0,0)=(1,0,-2\mid1,-1,0,0)$:</p>
+      $$\underset{F_1\to F_1-F_2}{\sim}\left(\begin{array}{ccc|cccc}1&0&-2&1&-1&0&0\\0&1&\frac72&-\frac12&1&0&0\\0&0&1&-\frac37&\frac37&\frac17&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right).$$
+    - |-
+      <p><b>Ceros encima del pivote de la columna 3.</b> $F_1+2F_3$: $(1,0,0\mid1-\frac67,-1+\frac67,\frac27,0)=(1,0,0\mid\frac17,-\frac17,\frac27,0)$; $F_2-\frac72F_3$: $(0,1,0\mid-\frac12+\frac32,1-\frac32,-\frac12,0)=(0,1,0\mid1,-\frac12,-\frac12,0)$:</p>
+      $$\underset{\substack{F_1\to F_1+2F_3\\F_2\to F_2-\frac72F_3}}{\sim}\left(\begin{array}{ccc|cccc}1&0&0&\frac17&-\frac17&\frac27&0\\0&1&0&1&-\frac12&-\frac12&0\\0&0&1&-\frac37&\frac37&\frac17&0\\0&0&0&-\frac{23}7&\frac{25}{14}&-\frac1{14}&1\end{array}\right)=(A_{er}\mid P_3).$$
+    - |-
+      <p><b>Conclusiones.</b> $A_e$, $A_{en}$ y $A_{er}$ tienen 3 filas no nulas, luego $\operatorname{rang}(A)=3$. Las matrices de paso $P_1,P_2,P_3$ son <b>regulares</b> (producto de elementales), pero no tienen por qué ser escalonadas. $A_{er}$ es única; $A_e$, $A_{en}$ y las matrices de paso dependen de las operaciones elegidas.</p>
   - html: |-
       <p>Comprobado con sympy: $A_e=P_1A$, $A_{en}=P_2A$, $A_{er}=P_3A=$ <code>A.rref()[0]</code>, $\det P_1\ne0$.</p>
   - receta: |-
@@ -331,13 +365,16 @@
   cuerpo:
   - pasos:
     - |-
-      Cada $E_i$ es la operación por filas sobre $I_3$: $E_1$: $F_1\to2F_1$; $E_2$: $F_1\leftrightarrow F_2$; $E_3$: $F_3\to F_3+3F_2$.
+      <p>Cada $E_i$ es una operación por filas hecha sobre $I_3$:</p>
+      $$E_1:\ F_1\to2F_1,\qquad E_2:\ F_1\leftrightarrow F_2,\qquad E_3:\ F_3\to F_3+3F_2.$$
     - |-
-      <b>Por la izquierda (filas):</b> $E_1A=\begin{pmatrix}4&2&6\\0&5&4\\1&7&6\end{pmatrix}$, $E_2A=\begin{pmatrix}0&5&4\\2&1&3\\1&7&6\end{pmatrix}$, $E_3A=\begin{pmatrix}2&1&3\\0&5&4\\1&22&18\end{pmatrix}$.
+      <p><b>Por la izquierda</b>, $E_iA$ hace esa misma operación sobre las <b>filas</b> de $A$. Por ejemplo, en $E_3A$ la fila 3 pasa a ser $F_3+3F_2=(1+0,\ 7+15,\ 6+12)=(1,22,18)$:</p>
+      $$E_1A=\begin{pmatrix}4&2&6\\0&5&4\\1&7&6\end{pmatrix},\qquad E_2A=\begin{pmatrix}0&5&4\\2&1&3\\1&7&6\end{pmatrix},\qquad E_3A=\begin{pmatrix}2&1&3\\0&5&4\\1&22&18\end{pmatrix}.$$
     - |-
-      Las mismas $E_i$ vistas por columnas sobre $I_3$: $E_1$: $C_1\to2C_1$; $E_2$: $C_1\leftrightarrow C_2$; $E_3$: $C_2\to C_2+3C_3$ (los índices se cruzan respecto al caso por filas).
+      <p>Las mismas $E_i$ también se obtienen de $I_3$ operando por <b>columnas</b>: $E_1$: $C_1\to2C_1$; $E_2$: $C_1\leftrightarrow C_2$; $E_3$: $C_2\to C_2+3C_3$ (en $E_3$ el 3 está en la posición $(3,2)$: fila 3, columna 2, y los índices se cruzan respecto al caso por filas).</p>
     - |-
-      <b>Por la derecha (columnas):</b> $AE_1=\begin{pmatrix}4&1&3\\0&5&4\\2&7&6\end{pmatrix}$, $AE_2=\begin{pmatrix}1&2&3\\5&0&4\\7&1&6\end{pmatrix}$, $AE_3=\begin{pmatrix}2&10&3\\0&17&4\\1&25&6\end{pmatrix}$.
+      <p><b>Por la derecha</b>, $AE_i$ hace esa operación sobre las <b>columnas</b> de $A$. En $AE_3$ la columna 2 pasa a ser $C_2+3C_3=(1+9,\ 5+12,\ 7+18)=(10,17,25)$:</p>
+      $$AE_1=\begin{pmatrix}4&1&3\\0&5&4\\2&7&6\end{pmatrix},\qquad AE_2=\begin{pmatrix}1&2&3\\5&0&4\\7&1&6\end{pmatrix},\qquad AE_3=\begin{pmatrix}2&10&3\\0&17&4\\1&25&6\end{pmatrix}.$$
   - html: |-
       <p>Comprobado con sympy.</p>
   - receta: |-
@@ -427,17 +464,22 @@
   cuerpo:
   - pasos:
     - |-
-      $A_1$ ya es escalonada: $\operatorname{rang}=2$.
+      <p>El rango es el número de filas no nulas de una escalonada equivalente por filas (Teorema 1.3). Si la matriz ya es escalonada, se cuentan directamente.</p>
     - |-
-      $A_2$ es escalonada (triangular superior sin ceros en la diagonal): $\operatorname{rang}=3$.
+      <p>$A_1=\begin{pmatrix}1&0\\0&3\end{pmatrix}$ ya es escalonada con dos filas no nulas: $\operatorname{rang}A_1=2$. $A_2$ es escalonada (triangular superior sin ceros en la diagonal): $\operatorname{rang}A_2=3$.</p>
     - |-
-      $A_3$ ($4\times3$) <b>no</b> es escalonada; tras $F_2\leftrightarrow F_3$ y $F_4\to F_4-F_3$ queda con 3 filas no nulas: $\operatorname{rang}=3$.
+      <p>$A_3$ ($4\times3$) <b>no</b> es escalonada: la fila 2 empieza más a la derecha que la fila 3. La escalono:</p>
+      $$\begin{pmatrix}1&0&0\\0&0&1\\0&1&2\\0&0&1\end{pmatrix}\ \underset{F_2\leftrightarrow F_3}{\sim}\ \begin{pmatrix}1&0&0\\0&1&2\\0&0&1\\0&0&1\end{pmatrix}\ \underset{F_4\to F_4-F_3}{\sim}\ \begin{pmatrix}1&0&0\\0&1&2\\0&0&1\\0&0&0\end{pmatrix}.$$
+      <p>Tres filas no nulas: $\operatorname{rang}A_3=3$.</p>
     - |-
-      $A_4$ <b>no</b> es escalonada (la fila 2 empieza con menos ceros que la fila 1); con $F_1\leftrightarrow F_3$ se obtiene $I_3$: $\operatorname{rang}=3$.
+      <p>$A_4$ <b>no</b> es escalonada (la fila 1 empieza más a la derecha que la fila 2):</p>
+      $$\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\ \underset{F_1\leftrightarrow F_3}{\sim}\ \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3\ \Rightarrow\ \operatorname{rang}A_4=3.$$
     - |-
-      $A_5$ es escalonada (triangular superior con unos en la diagonal): $\operatorname{rang}=4$.
+      <p>$A_5$ es escalonada (triangular superior con unos en la diagonal): $\operatorname{rang}A_5=4$.</p>
     - |-
-      $A_6$ <b>no</b> es escalonada (la fila nula no está al final); tras $F_2\leftrightarrow F_3$: $\operatorname{rang}=2$ (confirma que $A_6$ no es regular, Ej. 1.13).
+      <p>$A_6$ <b>no</b> es escalonada (la fila nula no está al final):</p>
+      $$\begin{pmatrix}2&1&0\\0&0&0\\0&0&1\end{pmatrix}\ \underset{F_2\leftrightarrow F_3}{\sim}\ \begin{pmatrix}2&1&0\\0&0&1\\0&0&0\end{pmatrix}\ \Rightarrow\ \operatorname{rang}A_6=2.$$
+      <p>Confirma que $A_6$ no es regular (Ej. 1.13).</p>
   - html: |-
       <p><b>Rangos:</b> $2,3,3,3,4,2$. Comprobado con sympy (<code>.rank()</code>).</p>
   - receta: |-
@@ -525,13 +567,26 @@
   cuerpo:
   - pasos:
     - |-
-      $AB=\begin{pmatrix}4&2\\1&1\end{pmatrix}$, $BA=\begin{pmatrix}2&4\\1&3\end{pmatrix}$: no conmutan.
+      <p><b>(a)</b> Fila por columna:</p>
+      $$AB=\begin{pmatrix}1\cdot2+2\cdot1&1\cdot0+2\cdot1\\0\cdot2+1\cdot1&0\cdot0+1\cdot1\end{pmatrix}=\begin{pmatrix}4&2\\1&1\end{pmatrix},\qquad BA=\begin{pmatrix}2\cdot1+0\cdot0&2\cdot2+0\cdot1\\1\cdot1+1\cdot0&1\cdot2+1\cdot1\end{pmatrix}=\begin{pmatrix}2&4\\1&3\end{pmatrix}.$$
+      <p>$AB\ne BA$: no conmutan.</p>
     - |-
-      $A+B=\begin{pmatrix}3&2\\1&2\end{pmatrix}$, $(A+B)^2=\begin{pmatrix}11&10\\5&6\end{pmatrix}$. $A^2=\begin{pmatrix}1&4\\0&1\end{pmatrix}$, $B^2=\begin{pmatrix}4&0\\3&1\end{pmatrix}$, $A^2+2AB+B^2=\begin{pmatrix}13&8\\5&4\end{pmatrix}\ne(A+B)^2$, pero $A^2+AB+BA+B^2=\begin{pmatrix}11&10\\5&6\end{pmatrix}$ ✓.
+      <p><b>(b)</b> Lado izquierdo:</p>
+      $$A+B=\begin{pmatrix}3&2\\1&2\end{pmatrix},\qquad (A+B)^2=\begin{pmatrix}9+2&6+4\\3+2&2+4\end{pmatrix}=\begin{pmatrix}11&10\\5&6\end{pmatrix}.$$
+      <p>Cuadrados:</p>
+      $$A^2=\begin{pmatrix}1+0&2+2\\0+0&0+1\end{pmatrix}=\begin{pmatrix}1&4\\0&1\end{pmatrix},\qquad B^2=\begin{pmatrix}4+0&0+0\\2+1&0+1\end{pmatrix}=\begin{pmatrix}4&0\\3&1\end{pmatrix}.$$
     - |-
-      $(AB)^t=\begin{pmatrix}4&1\\2&1\end{pmatrix}=B^tA^t$; $A^tB^t=\begin{pmatrix}2&1\\4&3\end{pmatrix}\ne(AB)^t$.
+      <p>Comparo con la «fórmula de números» y con el desarrollo correcto $(A+B)^2=A^2+AB+BA+B^2$:</p>
+      $$A^2+2AB+B^2=\begin{pmatrix}1+8+4&4+4+0\\0+2+3&1+2+1\end{pmatrix}=\begin{pmatrix}13&8\\5&4\end{pmatrix}\ne(A+B)^2,$$
+      $$A^2+AB+BA+B^2=\begin{pmatrix}1+4+2+4&4+2+4+0\\0+1+1+3&1+1+3+1\end{pmatrix}=\begin{pmatrix}11&10\\5&6\end{pmatrix}=(A+B)^2\ ✓.$$
     - |-
-      $A^2=\begin{pmatrix}1&4\\0&1\end{pmatrix}$, $A^3=\begin{pmatrix}1&6\\0&1\end{pmatrix}$: conjetura $A^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$; se prueba por inducción con $A^{n+1}=A^nA$.
+      <p><b>(c)</b> Traspuestas: $A^t=\begin{pmatrix}1&0\\2&1\end{pmatrix}$, $B^t=\begin{pmatrix}2&1\\0&1\end{pmatrix}$, $(AB)^t=\begin{pmatrix}4&1\\2&1\end{pmatrix}$.</p>
+      $$B^tA^t=\begin{pmatrix}2+2&0+1\\0+2&0+1\end{pmatrix}=\begin{pmatrix}4&1\\2&1\end{pmatrix}=(AB)^t,\qquad A^tB^t=\begin{pmatrix}2+0&1+0\\4+0&2+1\end{pmatrix}=\begin{pmatrix}2&1\\4&3\end{pmatrix}\ne(AB)^t.$$
+    - |-
+      <p><b>(d)</b> Primeras potencias:</p>
+      $$A^2=\begin{pmatrix}1&4\\0&1\end{pmatrix},\qquad A^3=A^2A=\begin{pmatrix}1&2+4\\0&1\end{pmatrix}=\begin{pmatrix}1&6\\0&1\end{pmatrix}.$$
+      <p>Conjetura $A^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$. Inducción: vale para $n=1$; si vale para $n$,</p>
+      $$A^{n+1}=A^nA=\begin{pmatrix}1&2n\\0&1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix}=\begin{pmatrix}1&2+2n\\0&1\end{pmatrix}=\begin{pmatrix}1&2(n+1)\\0&1\end{pmatrix}.$$
   - receta: |-
       desarrolla con la distributiva sin conmutar; para $A^n$, conjetura con $n=2,3$ y demuestra por inducción.
 - id: sol-1_2-17
@@ -553,9 +608,22 @@
   cuerpo:
   - pasos:
     - |-
-      (a) $F_3\to F_3-F_1$ da pivotes 1 en escalera, así que $A$ es regular. Tras normalizar y subir: $A^{-1}=\begin{pmatrix}0&-2&1\\1&1&-1\\-1&0&1\end{pmatrix}$ (comprobado $AA^{-1}=I_3$, $\det A=1$).
+      <p><b>(a)</b> Gauss-Jordan sobre $(A\mid I_3)$. Columna 1: $F_3-F_1=(0,0,1\mid-1,0,1)$:</p>
+      $$\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&1&0&1&0\\1&2&2&0&0&1\end{array}\right)\ \underset{F_3\to F_3-F_1}{\sim}\ \left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&1&0&1&0\\0&0&1&-1&0&1\end{array}\right).$$
+      <p>La parte izquierda es escalonada con tres pivotes iguales a 1: $A$ es regular.</p>
     - |-
-      (b) $F_2\to F_2-2F_1$, $F_3\to F_3-F_1$ dejan $\begin{pmatrix}1&2&3\\0&0&1\\0&0&1\end{pmatrix}$; $F_3\to F_3-F_2$ anula la tercera fila: $\operatorname{rang}S=2\lt3$, $S$ <b>no es regular</b> ($\det S=0$): no tiene inversa.
+      <p><b>Ceros encima del pivote de la columna 3.</b> $F_2-F_3=(0,1,0\mid1,1,-1)$ y $F_1-F_3=(1,2,0\mid2,0,-1)$:</p>
+      $$\underset{\substack{F_2\to F_2-F_3\\F_1\to F_1-F_3}}{\sim}\ \left(\begin{array}{ccc|ccc}1&2&0&2&0&-1\\0&1&0&1&1&-1\\0&0&1&-1&0&1\end{array}\right).$$
+    - |-
+      <p><b>Cero encima del pivote de la columna 2.</b> $F_1-2F_2=(1,0,0\mid0,-2,1)$:</p>
+      $$\underset{F_1\to F_1-2F_2}{\sim}\ \left(\begin{array}{ccc|ccc}1&0&0&0&-2&1\\0&1&0&1&1&-1\\0&0&1&-1&0&1\end{array}\right)\ \Rightarrow\ A^{-1}=\begin{pmatrix}0&-2&1\\1&1&-1\\-1&0&1\end{pmatrix}.$$
+    - |-
+      <p><b>(b)</b> Lo mismo con $(S\mid I_3)$. Columna 1: $F_2-2F_1=(0,0,1\mid-2,1,0)$, $F_3-F_1=(0,0,1\mid-1,0,1)$:</p>
+      $$\left(\begin{array}{ccc|ccc}1&2&3&1&0&0\\2&4&7&0&1&0\\1&2&4&0&0&1\end{array}\right)\ \underset{\substack{F_2\to F_2-2F_1\\F_3\to F_3-F_1}}{\sim}\ \left(\begin{array}{ccc|ccc}1&2&3&1&0&0\\0&0&1&-2&1&0\\0&0&1&-1&0&1\end{array}\right).$$
+    - |-
+      <p>La columna 2 no tiene pivote; el siguiente está en la columna 3. $F_3-F_2=(0,0,0\mid1,-1,1)$:</p>
+      $$\underset{F_3\to F_3-F_2}{\sim}\ \left(\begin{array}{ccc|ccc}1&2&3&1&0&0\\0&0&1&-2&1&0\\0&0&0&1&-1&1\end{array}\right).$$
+      <p>La parte izquierda tiene una fila nula: $\operatorname{rang}S=2<3$, así que <b>$S$ no es regular</b> y no tiene inversa (no se puede llegar a $I_3$ a la izquierda).</p>
   - receta: |-
       en cuanto aparezca una fila nula en la parte izquierda del algoritmo, para: la matriz es singular.
 - id: sol-1_2-18
@@ -577,11 +645,22 @@
   cuerpo:
   - pasos:
     - |-
-      (a) $F_2-2F_1$, $F_3-3F_1$, $F_4-F_1$ dan tres filas iguales $(0,-3,3,-2)$; tras $F_3-F_2$, $F_4-F_2$ quedan dos filas nulas: $\operatorname{rang}C=2$.
+      <p><b>(a)</b> Columna 1 (pivote 1). $F_2-2F_1=(0,-3,3,-2)$, $F_3-3F_1=(0,-3,3,-2)$, $F_4-F_1=(0,-3,3,-2)$:</p>
+      $$\begin{pmatrix}1&2&0&1\\2&1&3&0\\3&3&3&1\\1&-1&3&-1\end{pmatrix}\ \underset{\substack{F_2\to F_2-2F_1\\F_3\to F_3-3F_1\\F_4\to F_4-F_1}}{\sim}\ \begin{pmatrix}1&2&0&1\\0&-3&3&-2\\0&-3&3&-2\\0&-3&3&-2\end{pmatrix}.$$
     - |-
-      (b) $F_2\to F_2-F_1$, $F_3\to F_3-kF_1$ (válidas para todo $k$, tipo 3) y luego $F_3\to F_3+F_2$ dan pivotes $1$, $k-1$, $-(k-1)(k+2)$.
+      <p>Columna 2 (pivote $-3$): las filas 3 y 4 son iguales a la fila 2:</p>
+      $$\underset{\substack{F_3\to F_3-F_2\\F_4\to F_4-F_2}}{\sim}\ \begin{pmatrix}1&2&0&1\\0&-3&3&-2\\0&0&0&0\\0&0&0&0\end{pmatrix}\ \Rightarrow\ \operatorname{rang}C=2.$$
     - |-
-      <b>Casos:</b> $k\ne1,-2$: $\operatorname{rang}M=3$. $k=1$: $\operatorname{rang}M=1$. $k=-2$: $\operatorname{rang}M=2$.
+      <p><b>(b)</b> Escalono sin dividir por expresiones con $k$ (así las operaciones valen para todo $k$). $F_2-F_1=(0,\ k-1,\ 1-k)$ y $F_3-kF_1=(0,\ 1-k,\ 1-k^2)$:</p>
+      $$\begin{pmatrix}1&1&k\\1&k&1\\k&1&1\end{pmatrix}\ \underset{\substack{F_2\to F_2-F_1\\F_3\to F_3-kF_1}}{\sim}\ \begin{pmatrix}1&1&k\\0&k-1&1-k\\0&1-k&1-k^2\end{pmatrix}.$$
+    - |-
+      <p>$F_3+F_2$: $(0,\ 0,\ 1-k^2+1-k)$, y $2-k-k^2=-(k^2+k-2)=-(k-1)(k+2)$:</p>
+      $$\underset{F_3\to F_3+F_2}{\sim}\ \begin{pmatrix}1&1&k\\0&k-1&1-k\\0&0&-(k-1)(k+2)\end{pmatrix}.$$
+    - |-
+      <p><b>Discusión</b> según se anulen $k-1$ y $(k-1)(k+2)$:</p>
+      <ul><li>$k\ne1$ y $k\ne-2$: tres pivotes no nulos, $\operatorname{rang}M=3$.</li>
+      <li>$k=1$: la matriz queda $\begin{pmatrix}1&1&1\\0&0&0\\0&0&0\end{pmatrix}$, $\operatorname{rang}M=1$.</li>
+      <li>$k=-2$: queda $\begin{pmatrix}1&1&-2\\0&-3&3\\0&0&0\end{pmatrix}$, $\operatorname{rang}M=2$.</li></ul>
   - html: |-
       <p>Comprobado con sympy ($\det M=-(k-1)^2(k+2)$).</p>
   - receta: |-
@@ -623,16 +702,24 @@
           Despejar $A$ y $B$ sumando y restando; calcular $A^2=AA$ y $B^2=BB$; restar.
   - redaccion:
     - |-
-      El producto de matrices no es conmutativo, así que $(A+B)(A-B)=A^2-AB+BA-B^2$ no es $A^2-B^2$ en general. Se hallan $A$ y $B$.
+      <p><b>Por qué no vale $(A+B)(A-B)$.</b> Desarrollo con la propiedad distributiva:</p>
+      $$(A+B)(A-B)=A^2-AB+BA-B^2.$$
+      <p>Como el producto de matrices no es conmutativo, $-AB+BA$ no tiene por qué anularse; esto no es $A^2-B^2$ en general. Por eso hallo primero $A$ y $B$.</p>
     - |-
-      Sumando y restando los datos:
-      $$2A=(A+B)+(A-B)=\begin{pmatrix}5&5\\6&0\end{pmatrix}\Rightarrow A=\begin{pmatrix}5/2&5/2\\3&0\end{pmatrix},$$
-      $$2B=(A+B)-(A-B)=\begin{pmatrix}1&-1\\8&0\end{pmatrix}\Rightarrow B=\begin{pmatrix}1/2&-1/2\\4&0\end{pmatrix}.$$
+      <p><b>Cálculo de $A$.</b> Sumo las dos igualdades dadas (se suma elemento a elemento):</p>
+      $$2A=(A+B)+(A-B)=\begin{pmatrix}3+2&2+3\\7+(-1)&0+0\end{pmatrix}=\begin{pmatrix}5&5\\6&0\end{pmatrix}\ \Rightarrow\ A=\begin{pmatrix}5/2&5/2\\3&0\end{pmatrix}.$$
     - |-
-      Con el producto fila por columna:
-      $$A^2=AA=\begin{pmatrix}55/4&25/4\\15/2&15/2\end{pmatrix},\qquad B^2=BB=\begin{pmatrix}-7/4&-1/4\\2&-2\end{pmatrix}.$$
+      <p><b>Cálculo de $B$.</b> Resto las dos igualdades:</p>
+      $$2B=(A+B)-(A-B)=\begin{pmatrix}3-2&2-3\\7-(-1)&0-0\end{pmatrix}=\begin{pmatrix}1&-1\\8&0\end{pmatrix}\ \Rightarrow\ B=\begin{pmatrix}1/2&-1/2\\4&0\end{pmatrix}.$$
     - |-
-      Restando: $$A^2-B^2=\begin{pmatrix}31/2&13/2\\11/2&19/2\end{pmatrix}.$$ <b>Resultado: $A^2-B^2=\begin{pmatrix}31/2&13/2\\11/2&19/2\end{pmatrix}$.</b>
+      <p><b>Cálculo de $A^2=AA$</b> (fila de la primera por columna de la segunda):</p>
+      $$A^2=\begin{pmatrix}\frac52\cdot\frac52+\frac52\cdot3&\frac52\cdot\frac52+\frac52\cdot0\\[2pt] 3\cdot\frac52+0\cdot3&3\cdot\frac52+0\cdot0\end{pmatrix}=\begin{pmatrix}\frac{25}4+\frac{30}4&\frac{25}4\\[2pt] \frac{15}2&\frac{15}2\end{pmatrix}=\begin{pmatrix}55/4&25/4\\15/2&15/2\end{pmatrix}.$$
+    - |-
+      <p><b>Cálculo de $B^2=BB$:</b></p>
+      $$B^2=\begin{pmatrix}\frac12\cdot\frac12+\left(-\frac12\right)\cdot4&\frac12\cdot\left(-\frac12\right)+\left(-\frac12\right)\cdot0\\[2pt] 4\cdot\frac12+0\cdot4&4\cdot\left(-\frac12\right)+0\cdot0\end{pmatrix}=\begin{pmatrix}\frac14-2&-\frac14\\[2pt] 2&-2\end{pmatrix}=\begin{pmatrix}-7/4&-1/4\\2&-2\end{pmatrix}.$$
+    - |-
+      <p><b>Resta.</b> Elemento a elemento:</p>
+      $$A^2-B^2=\begin{pmatrix}\frac{55}4+\frac74&\frac{25}4+\frac14\\[2pt] \frac{15}2-2&\frac{15}2+2\end{pmatrix}=\begin{pmatrix}\frac{62}4&\frac{26}4\\[2pt] \frac{11}2&\frac{19}2\end{pmatrix}=\boxed{\begin{pmatrix}31/2&13/2\\11/2&19/2\end{pmatrix}}.$$
   - comentarios:
     - |-
       Contraste: $(A+B)(A-B)=\begin{pmatrix}4&9\\14&21\end{pmatrix}\ne A^2-B^2$, porque aquí $AB=\begin{pmatrix}45/4&-5/4\\3/2&-3/2\end{pmatrix}\ne BA=\begin{pmatrix}-1/4&5/4\\10&10\end{pmatrix}$.
@@ -677,13 +764,22 @@
           Despejar $A$ y $B$; calcular $A^2=AA$ y $B^2=BB$; restar.
   - redaccion:
     - |-
-      El producto no conmuta, luego no se puede usar $(A+B)(A-B)$: se hallan $A$ y $B$.
+      <p><b>Por qué no vale $(A+B)(A-B)$.</b> Por la distributiva, $(A+B)(A-B)=A^2-AB+BA-B^2$, y como el producto no es conmutativo, $-AB+BA$ no tiene por qué ser cero. Hallo primero $A$ y $B$.</p>
     - |-
-      $$2A=(A+B)+(A-B)=\begin{pmatrix}4&2\\0&6\end{pmatrix}\Rightarrow A=\begin{pmatrix}2&1\\0&3\end{pmatrix},\qquad 2B=(A+B)-(A-B)=\begin{pmatrix}2&4\\2&0\end{pmatrix}\Rightarrow B=\begin{pmatrix}1&2\\1&0\end{pmatrix}.$$
+      <p><b>Cálculo de $A$</b> (sumando los datos):</p>
+      $$2A=(A+B)+(A-B)=\begin{pmatrix}3+1&3+(-1)\\1+(-1)&3+3\end{pmatrix}=\begin{pmatrix}4&2\\0&6\end{pmatrix}\ \Rightarrow\ A=\begin{pmatrix}2&1\\0&3\end{pmatrix}.$$
     - |-
-      $$A^2=\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}2&1\\0&3\end{pmatrix}=\begin{pmatrix}4&5\\0&9\end{pmatrix},\qquad B^2=\begin{pmatrix}1&2\\1&0\end{pmatrix}\begin{pmatrix}1&2\\1&0\end{pmatrix}=\begin{pmatrix}3&2\\1&2\end{pmatrix}.$$
+      <p><b>Cálculo de $B$</b> (restando los datos):</p>
+      $$2B=(A+B)-(A-B)=\begin{pmatrix}3-1&3-(-1)\\1-(-1)&3-3\end{pmatrix}=\begin{pmatrix}2&4\\2&0\end{pmatrix}\ \Rightarrow\ B=\begin{pmatrix}1&2\\1&0\end{pmatrix}.$$
     - |-
-      $$A^2-B^2=\begin{pmatrix}1&3\\-1&7\end{pmatrix}.$$ <b>Resultado: $A^2-B^2=\begin{pmatrix}1&3\\-1&7\end{pmatrix}$.</b>
+      <p><b>Cálculo de $A^2$</b> (fila por columna):</p>
+      $$A^2=\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}2&1\\0&3\end{pmatrix}=\begin{pmatrix}2\cdot2+1\cdot0&2\cdot1+1\cdot3\\0\cdot2+3\cdot0&0\cdot1+3\cdot3\end{pmatrix}=\begin{pmatrix}4&5\\0&9\end{pmatrix}.$$
+    - |-
+      <p><b>Cálculo de $B^2$:</b></p>
+      $$B^2=\begin{pmatrix}1&2\\1&0\end{pmatrix}\begin{pmatrix}1&2\\1&0\end{pmatrix}=\begin{pmatrix}1\cdot1+2\cdot1&1\cdot2+2\cdot0\\1\cdot1+0\cdot1&1\cdot2+0\cdot0\end{pmatrix}=\begin{pmatrix}3&2\\1&2\end{pmatrix}.$$
+    - |-
+      <p><b>Resta</b> elemento a elemento:</p>
+      $$A^2-B^2=\begin{pmatrix}4-3&5-2\\0-1&9-2\end{pmatrix}=\boxed{\begin{pmatrix}1&3\\-1&7\end{pmatrix}}.$$
   - comentarios:
     - |-
       Contraste: $(A+B)(A-B)=\begin{pmatrix}0&6\\-2&8\end{pmatrix}\ne A^2-B^2$, pues $AB=\begin{pmatrix}3&4\\3&0\end{pmatrix}\ne BA=\begin{pmatrix}2&7\\2&1\end{pmatrix}$.
@@ -727,12 +823,29 @@
           Desarrollar sin conmutar y ver qué condición queda; contraejemplo $2\times2$; dos operaciones de tipos distintos sobre $I_3$.
   - redaccion:
     - |-
-      Por la distributiva: $(A-B)(A+B)=A(A+B)-B(A+B)=A^2+AB-BA-B^2$. Por tanto $(A-B)(A+B)=A^2-B^2\iff AB=BA$.
+      <p><b>Desarrollo del producto.</b> Aplico la distributiva, primero respecto del primer factor y luego del segundo (respetando el orden de cada producto):</p>
+      $$(A-B)(A+B)=A(A+B)-B(A+B)=A^2+AB-BA-B^2.$$
+      <p>Por tanto</p>
+      $$(A-B)(A+B)=A^2-B^2\iff AB-BA=0\iff AB=BA.$$
     - |-
-      <b>No es cierta en general</b>, pues el producto no es conmutativo. Contraejemplo: $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$, $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. Aquí $AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}\ne BA=\begin{pmatrix}1&1\\0&0\end{pmatrix}$; además $A^2=A$, $B^2=B$ y
-      $$A^2-B^2=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad (A-B)(A+B)=\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}2&1\\0&0\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}.$$ Son distintas.
+      <p><b>Conclusión general.</b> El producto de matrices no es conmutativo, así que la igualdad <b>no es cierta en general</b>. Para demostrarlo basta un contraejemplo. Tomo</p>
+      $$A=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$
     - |-
-      <b>Elementales de distinto tipo</b> (una sola operación sobre $I_3$): $F_1\leftrightarrow F_2$ da $E_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$; $F_2\to2F_2$ da $E_2=\begin{pmatrix}1&0&0\\0&2&0\\0&0&1\end{pmatrix}$; $F_1\to F_1+5F_3$ da $E_3=\begin{pmatrix}1&0&5\\0&1&0\\0&0&1\end{pmatrix}$.
+      <p><b>Compruebo que no conmutan</b> (fila por columna):</p>
+      $$AB=\begin{pmatrix}1\cdot1+1\cdot0&1\cdot0+1\cdot0\\0&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad BA=\begin{pmatrix}1\cdot1+0\cdot0&1\cdot1+0\cdot0\\0&0\end{pmatrix}=\begin{pmatrix}1&1\\0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Lado derecho, $A^2-B^2$:</b></p>
+      $$A^2=\begin{pmatrix}1\cdot1+1\cdot0&1\cdot1+1\cdot0\\0&0\end{pmatrix}=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad B^2=\begin{pmatrix}1\cdot1+0\cdot0&0\\0&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix},$$
+      $$A^2-B^2=\begin{pmatrix}0&1\\0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Lado izquierdo, $(A-B)(A+B)$:</b></p>
+      $$A-B=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad A+B=\begin{pmatrix}2&1\\0&0\end{pmatrix},$$
+      $$(A-B)(A+B)=\begin{pmatrix}0\cdot2+1\cdot0&0\cdot1+1\cdot0\\0&0\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}.$$
+      <p>Como $\begin{pmatrix}0&0\\0&0\end{pmatrix}\ne\begin{pmatrix}0&1\\0&0\end{pmatrix}$, <b>la igualdad es falsa en general</b> (solo vale cuando $AB=BA$).</p>
+    - |-
+      <p><b>Matrices elementales de distinto tipo.</b> Una matriz elemental es la que se obtiene al hacer <b>una sola</b> operación elemental por filas sobre la identidad. Sobre $I_3$:</p>
+      $$F_1\leftrightarrow F_2:\ E_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\ (\text{intercambio}),\qquad F_2\to2F_2:\ E_2=\begin{pmatrix}1&0&0\\0&2&0\\0&0&1\end{pmatrix}\ (\text{producto por }2\ne0).$$
+      <p>Son de distinto tipo. (Una tercera, del tipo «sumar a una fila un múltiplo de otra»: $F_1\to F_1+5F_3$ da $E_3=\begin{pmatrix}1&0&5\\0&1&0\\0&0&1\end{pmatrix}$.)</p>
   - comentarios:
     - |-
       Matiz: la igualdad sí vale cuando $A$ y $B$ conmutan (por ejemplo $B=I$ o $B=A$).
@@ -775,13 +888,21 @@
           Despejar como un sistema numérico (sustitución), ya que no hay productos de matrices.
   - redaccion:
     - |-
-      Solo intervienen sumas y productos por escalares, que cumplen las mismas propiedades que con números; se puede despejar como en un sistema ordinario.
+      <p><b>Planteamiento.</b> Las ecuaciones solo usan sumas de matrices y productos por números, que tienen las mismas propiedades que con números reales. Se puede resolver el sistema por sustitución:</p>
+      $$\begin{cases}2X+3Y=A\\ X-Y=B\end{cases}$$
     - |-
-      De la segunda ecuación, $X=Y+B$. En la primera: $2(Y+B)+3Y=A\Rightarrow 5Y=A-2B\Rightarrow Y=\tfrac15(A-2B)$.
+      <p><b>Despejo $X$</b> en la segunda ecuación y sustituyo en la primera:</p>
+      $$X=Y+B\ \Rightarrow\ 2(Y+B)+3Y=A\ \Rightarrow\ 2Y+2B+3Y=A\ \Rightarrow\ 5Y=A-2B\ \Rightarrow\ Y=\tfrac15(A-2B).$$
     - |-
-      $$A-2B=\begin{pmatrix}3&3\\-4&4\end{pmatrix},\quad Y=\begin{pmatrix}3/5&3/5\\-4/5&4/5\end{pmatrix},\quad X=Y+B=\begin{pmatrix}8/5&-2/5\\6/5&4/5\end{pmatrix}.$$
+      <p><b>Cálculo de $A-2B$:</b></p>
+      $$2B=\begin{pmatrix}2&-2\\4&0\end{pmatrix},\qquad A-2B=\begin{pmatrix}5-2&1-(-2)\\0-4&4-0\end{pmatrix}=\begin{pmatrix}3&3\\-4&4\end{pmatrix}.$$
     - |-
-      $$X+Y=\begin{pmatrix}11/5&1/5\\2/5&8/5\end{pmatrix}.$$ <b>Resultado: $X+Y=\begin{pmatrix}11/5&1/5\\2/5&8/5\end{pmatrix}$.</b>
+      <p><b>Cálculo de $Y$ y de $X$:</b></p>
+      $$Y=\frac15\begin{pmatrix}3&3\\-4&4\end{pmatrix}=\begin{pmatrix}3/5&3/5\\-4/5&4/5\end{pmatrix},$$
+      $$X=Y+B=\begin{pmatrix}\frac35+1&\frac35-1\\[2pt]-\frac45+2&\frac45+0\end{pmatrix}=\begin{pmatrix}8/5&-2/5\\6/5&4/5\end{pmatrix}.$$
+    - |-
+      <p><b>Suma pedida:</b></p>
+      $$X+Y=\begin{pmatrix}\frac85+\frac35&-\frac25+\frac35\\[2pt]\frac65-\frac45&\frac45+\frac45\end{pmatrix}=\boxed{\begin{pmatrix}11/5&1/5\\2/5&8/5\end{pmatrix}}.$$
   - comentarios:
     - |-
       Comprobación: $2X+3Y=\begin{pmatrix}5&1\\0&4\end{pmatrix}=A$ y $X-Y=B$ ✓.
@@ -822,11 +943,20 @@
           Simplificar de dentro afuera cada corchete y multiplicar, cancelando solo pares contiguos.
   - redaccion:
     - |-
-      Todas son regulares, luego las inversas existen. Primer corchete: $[A(BC)^{-1}]^{-1}=\big((BC)^{-1}\big)^{-1}A^{-1}=(BC)A^{-1}$.
+      <p><b>Existencia.</b> $A$, $B$ y $C$ son regulares; también lo son los productos $BC$, $BA$ y $A(BC)^{-1}$, porque el producto de regulares es regular. Así que todas las inversas que aparecen existen.</p>
     - |-
-      Traspuesta interior: $(A^tB^t)^t=(B^t)^t(A^t)^t=BA$. Segundo corchete: $A\,(BA)\,(BA)^{-1}=A\,I=A$.
+      <p><b>Primer corchete.</b> Uso $(MN)^{-1}=N^{-1}M^{-1}$ (la inversa de un producto invierte el orden) con $M=A$, $N=(BC)^{-1}$, y luego $(N^{-1})^{-1}=N$:</p>
+      $$[A(BC)^{-1}]^{-1}=\big((BC)^{-1}\big)^{-1}A^{-1}=(BC)A^{-1}.$$
     - |-
-      Producto, por la asociatividad: $$(BC)A^{-1}\cdot A=BC\,(A^{-1}A)=BC.$$ <b>Respuesta: C) $BC$.</b>
+      <p><b>Traspuesta del interior del segundo corchete.</b> Uso $(MN)^t=N^tM^t$ y $(M^t)^t=M$:</p>
+      $$(A^tB^t)^t=(B^t)^t(A^t)^t=BA.$$
+    - |-
+      <p><b>Segundo corchete.</b> Sustituyo y uso $(BA)(BA)^{-1}=I$:</p>
+      $$A(A^tB^t)^t(BA)^{-1}=A\,(BA)(BA)^{-1}=A\,I=A.$$
+    - |-
+      <p><b>Producto de los dos corchetes</b>, agrupando por la asociatividad:</p>
+      $$(BC)A^{-1}\cdot A=BC\,(A^{-1}A)=BC\,I=BC.$$
+      <p><b>Respuesta: C) $BC$.</b></p>
   - comentarios:
     - |-
       Comprobado con matrices regulares aleatorias.
@@ -869,11 +999,17 @@
           Multiplicar $A^2=A$ por $A^{-1}$ (siempre por el mismo lado).
   - redaccion:
     - |-
-      Por ser regular, existe $A^{-1}$ con $AA^{-1}=A^{-1}A=I_n$.
+      <p><b>Datos.</b> $A^2=A$, es decir, $AA=A$; y $A$ es regular, luego existe $A^{-1}$ con</p>
+      $$AA^{-1}=A^{-1}A=I_n.$$
     - |-
-      Multiplicamos $AA=A$ por la derecha por $A^{-1}$ en ambos miembros: $$(AA)A^{-1}=AA^{-1}.$$
+      <p><b>Multiplico por $A^{-1}$.</b> En los dos miembros de $AA=A$ y por el mismo lado (la derecha), porque el producto no es conmutativo:</p>
+      $$(AA)A^{-1}=AA^{-1}.$$
     - |-
-      Por la asociatividad, el lado izquierdo es $A(AA^{-1})=AI_n=A$; el derecho es $I_n$. Luego $A=I_n$. $\blacksquare$
+      <p><b>Simplifico cada miembro.</b> En el izquierdo uso la asociatividad y después $AA^{-1}=I_n$; en el derecho, directamente $AA^{-1}=I_n$:</p>
+      $$(AA)A^{-1}=A(AA^{-1})=AI_n=A,\qquad AA^{-1}=I_n.$$
+    - |-
+      <p><b>Conclusión.</b> Igualando ambos miembros:</p>
+      $$\boxed{A=I_n}.\qquad\blacksquare$$
   - comentarios:
     - |-
       La hipótesis «regular» es necesaria: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ cumple $A^2=A$, no es $I_2$ y es singular (rango $1<2$, U p.22).
@@ -916,11 +1052,17 @@
           Probar $(A^{-1})^t=A^{-1}$ partiendo de $A^t=A$.
   - redaccion:
     - |-
-      Hay que probar $(A^{-1})^t=A^{-1}$. Datos: $A^t=A$ y existe $A^{-1}$.
+      <p><b>Qué hay que probar.</b> Que $A^{-1}$ es simétrica, es decir, $(A^{-1})^t=A^{-1}$. Datos: $A^t=A$ (simétrica) y existe $A^{-1}$ con $AA^{-1}=I$ (regular).</p>
     - |-
-      Trasponiendo $AA^{-1}=I$ con la traspuesta del producto: $(A^{-1})^tA^t=I^t=I$. Como $A^t=A$, queda $(A^{-1})^tA=I$.
+      <p><b>Traspongo $AA^{-1}=I$.</b> La traspuesta de un producto invierte el orden, $(MN)^t=N^tM^t$, y $I^t=I$:</p>
+      $$(AA^{-1})^t=I^t\ \Rightarrow\ (A^{-1})^tA^t=I.$$
     - |-
-      Multiplicando por la derecha por $A^{-1}$: $$(A^{-1})^t=A^{-1}.$$ <b>La proposición es cierta.</b> $\blacksquare$
+      <p><b>Uso la simetría</b> $A^t=A$:</p>
+      $$(A^{-1})^tA=I.$$
+    - |-
+      <p><b>Multiplico por $A^{-1}$ a la derecha</b> en los dos miembros y uso la asociatividad:</p>
+      $$\big((A^{-1})^tA\big)A^{-1}=IA^{-1}\ \Rightarrow\ (A^{-1})^t(AA^{-1})=A^{-1}\ \Rightarrow\ (A^{-1})^tI=A^{-1}\ \Rightarrow\ (A^{-1})^t=A^{-1}.$$
+      <p><b>La proposición es cierta.</b> $\blacksquare$</p>
   - comentarios:
     - |-
       Otra vía, con la propiedad de U p.13: $(A^{-1})^t=(A^t)^{-1}=A^{-1}$.
@@ -965,9 +1107,14 @@
           Escribir las hipótesis como igualdades con traspuestas y encadenarlas.
   - redaccion:
     - |-
-      Hipótesis: $A^t=A$, $B^t=B$ y $(AB)^t=AB$.
+      <p><b>Hipótesis.</b></p>
+      $$A^t=A,\qquad B^t=B,\qquad (AB)^t=AB.$$
     - |-
-      Cadena: $$AB\overset{(1)}{=}(AB)^t\overset{(2)}{=}B^tA^t\overset{(3)}{=}BA.$$ (1) $AB$ es simétrica; (2) traspuesta del producto, que invierte el orden; (3) $A$ y $B$ son simétricas. <b>Verdadera.</b> $\blacksquare$
+      <p><b>Cadena de igualdades:</b></p>
+      $$AB\overset{(1)}{=}(AB)^t\overset{(2)}{=}B^tA^t\overset{(3)}{=}BA.$$
+      <p>(1) porque $AB$ es simétrica; (2) por la traspuesta del producto, que invierte el orden; (3) porque $A$ y $B$ son simétricas.</p>
+    - |-
+      <p><b>Conclusión.</b> $AB=BA$: la proposición es <b>verdadera</b>. $\blacksquare$</p>
   - comentarios:
     - |-
       La hipótesis «$AB$ simétrica» no sobra: $A=\begin{pmatrix}1&0\\0&2\end{pmatrix}$, $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ son simétricas, pero $AB=\begin{pmatrix}0&1\\2&0\end{pmatrix}$ no lo es y $BA=\begin{pmatrix}0&2\\1&0\end{pmatrix}\ne AB$.
@@ -1008,13 +1155,23 @@
           Ver qué operaciones por filas llevan $A$ a $B$, escribir sus elementales y multiplicarlas con la última a la izquierda.
   - redaccion:
     - |-
-      Operar por filas en $A$ equivale a multiplicar por la <b>izquierda</b> por la matriz elemental; varias operaciones $O_1,\dots,O_p$ (en ese orden) equivalen a $E_p\cdots E_1$.
+      <p><b>Idea.</b> Hacer una operación elemental por filas sobre $A$ equivale a multiplicar $A$ por la <b>izquierda</b> por la matriz elemental correspondiente (la misma operación hecha sobre $I_3$). Si se hacen $O_1$ y después $O_2$, el resultado es $E_2E_1A$ (la última operación queda a la izquierda).</p>
     - |-
-      Con $F_i$ la fila $i$ de $A$: fila 1 de $B$ $=F_3$, fila 2 $=F_2$, fila 3 $=-6F_1$. Se consigue con $O_1:\ F_1\to-6F_1$ y después $O_2:\ F_1\leftrightarrow F_3$.
+      <p><b>Qué operaciones llevan $A$ a $B$.</b> Llamo $F_1,F_2,F_3$ a las filas de $A$. Las filas de $B$ son</p>
+      $$\text{fila 1}=F_3,\qquad\text{fila 2}=F_2,\qquad\text{fila 3}=-6F_1.$$
+      <p>Se consigue con $O_1:\ F_1\to-6F_1$ y después $O_2:\ F_1\leftrightarrow F_3$:</p>
+      $$\begin{pmatrix}F_1\\F_2\\F_3\end{pmatrix}\ \underset{F_1\to-6F_1}{\sim}\ \begin{pmatrix}-6F_1\\F_2\\F_3\end{pmatrix}\ \underset{F_1\leftrightarrow F_3}{\sim}\ \begin{pmatrix}F_3\\F_2\\-6F_1\end{pmatrix}.$$
     - |-
-      Elementales (la operación hecha en $I_3$): $$E_1=\begin{pmatrix}-6&0&0\\0&1&0\\0&0&1\end{pmatrix},\qquad E_2=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}.$$
+      <p><b>Matrices elementales</b> (cada operación hecha sobre $I_3$):</p>
+      $$E_1=\begin{pmatrix}-6&0&0\\0&1&0\\0&0&1\end{pmatrix},\qquad E_2=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}.$$
     - |-
-      La última operación queda a la izquierda: $$M=E_2E_1=\begin{pmatrix}0&0&1\\0&1&0\\-6&0&0\end{pmatrix}.$$ <b>Resultado: $M=\begin{pmatrix}0&0&1\\0&1&0\\-6&0&0\end{pmatrix}$.</b>
+      <p><b>Producto</b> $M=E_2E_1$. Multiplicar por $E_2$ a la izquierda intercambia las filas 1 y 3 de $E_1$:</p>
+      $$M=E_2E_1=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\begin{pmatrix}-6&0&0\\0&1&0\\0&0&1\end{pmatrix}=\begin{pmatrix}0&0&1\\0&1&0\\-6&0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Comprobación</b> (fila $i$ de $M$ por las columnas de $A$):</p>
+      $$MA=\begin{pmatrix}0&0&1\\0&1&0\\-6&0&0\end{pmatrix}\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{pmatrix}=\begin{pmatrix}a_{31}&a_{32}&a_{33}\\a_{21}&a_{22}&a_{23}\\-6a_{11}&-6a_{12}&-6a_{13}\end{pmatrix}=B.$$
+      <p><b>Resultado:</b></p>
+      $$\boxed{M=\begin{pmatrix}0&0&1\\0&1&0\\-6&0&0\end{pmatrix}}.$$
   - comentarios:
     - |-
       Atajo: la fila $i$ de $MA$ es (fila $i$ de $M$)$\cdot A$. Para obtener $F_3$ en la fila 1, la fila 1 de $M$ es $(0,0,1)$; para $F_2$, $(0,1,0)$; para $-6F_1$, $(-6,0,0)$. Es decir, $M$ es lo que resulta de hacer en $I_3$ las mismas operaciones que llevan $A$ a $B$.
@@ -1059,11 +1216,19 @@
           Leer, fila a fila, de qué fila de $A$ y con qué factor sale cada fila de $B$.
   - redaccion:
     - |-
-      $M$ va a la izquierda y su fila $i$ dice cómo se forma la fila $i$ de $B$ a partir de las filas de $A$.
+      <p><b>Idea.</b> $M$ multiplica a $A$ por la izquierda, así que $MA$ es una combinación de las <b>filas</b> de $A$: si la fila $i$ de $M$ es $(m_{i1},m_{i2},m_{i3})$, la fila $i$ de $MA$ es</p>
+      $$m_{i1}F_1+m_{i2}F_2+m_{i3}F_3,$$
+      <p>con $F_1,F_2,F_3$ las filas de $A$.</p>
     - |-
-      Fila 1 de $B$ $=5F_3\Rightarrow$ fila 1 de $M$ es $(0,0,5)$. Fila 2 $=F_1\Rightarrow(1,0,0)$. Fila 3 $=-3F_2\Rightarrow(0,-3,0)$.
+      <p><b>Leo las filas de $B$:</b></p>
+      $$\text{fila 1 de }B=5F_3=0F_1+0F_2+5F_3\ \Rightarrow\ \text{fila 1 de }M=(0,0,5),$$
+      $$\text{fila 2 de }B=F_1=1F_1+0F_2+0F_3\ \Rightarrow\ \text{fila 2 de }M=(1,0,0),$$
+      $$\text{fila 3 de }B=-3F_2=0F_1-3F_2+0F_3\ \Rightarrow\ \text{fila 3 de }M=(0,-3,0).$$
     - |-
-      $$M=\begin{pmatrix}0&0&5\\1&0&0\\0&-3&0\end{pmatrix}.$$ <b>Resultado: $M=\begin{pmatrix}0&0&5\\1&0&0\\0&-3&0\end{pmatrix}$.</b>
+      <p><b>Matriz $M$ y comprobación:</b></p>
+      $$M=\begin{pmatrix}0&0&5\\1&0&0\\0&-3&0\end{pmatrix},\qquad MA=\begin{pmatrix}0&0&5\\1&0&0\\0&-3&0\end{pmatrix}\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{pmatrix}=\begin{pmatrix}5a_{31}&5a_{32}&5a_{33}\\a_{11}&a_{12}&a_{13}\\-3a_{21}&-3a_{22}&-3a_{23}\end{pmatrix}=B.$$
+      <p><b>Resultado:</b></p>
+      $$\boxed{M=\begin{pmatrix}0&0&5\\1&0&0\\0&-3&0\end{pmatrix}}.$$
   - comentarios:
     - |-
       Como producto de elementales: primero la permutación cíclica de filas $(F_1,F_2,F_3)\to(F_3,F_1,F_2)$, con dos intercambios $F_1\leftrightarrow F_3$ y después $F_2\leftrightarrow F_3$; luego los escalados $F_1\to5F_1$ y $F_3\to-3F_3$. Con $E_{13},E_{23}$ los intercambios y $D_1,D_3$ los escalados, $M=D_3D_1E_{23}E_{13}$ (la última operación a la izquierda); da la misma $M$.
@@ -1106,13 +1271,20 @@
           Buscar un contraejemplo: una suma que difiera de $I$ en más de una fila.
   - redaccion:
     - |-
-      Una elemental difiere de $I_3$ en <b>una</b> fila (escalar $F_i$ por $\alpha\ne0$, o $F_i\to F_i+\alpha F_j$) o en <b>dos</b> filas intercambiadas.
+      <p><b>Qué es una elemental.</b> Una matriz elemental se obtiene de $I_3$ con <b>una sola</b> operación elemental por filas: multiplicar una fila por $\alpha\ne0$, sumar a una fila un múltiplo de otra, o intercambiar dos filas. Por tanto difiere de $I_3$ en una fila (los dos primeros tipos) o en dos filas intercambiadas. Además, toda elemental es regular (su inversa es la elemental de la operación contraria).</p>
     - |-
-      <b>Contraejemplo.</b> $I_3$ es elemental ($F_1\to1\cdot F_1$), pero $I_3+I_3=2I_3$ difiere de $I_3$ en las tres filas: ninguna operación única hace eso. No es elemental.
+      <p><b>Para refutar</b> una afirmación «para todas las elementales» basta <b>un</b> contraejemplo. Tomo $A=I_3$ (elemental: $F_1\to1\cdot F_1$) y $B=I_3$:</p>
+      $$A+B=I_3+I_3=\begin{pmatrix}2&0&0\\0&2&0\\0&0&2\end{pmatrix}.$$
+      <p>Difiere de $I_3$ en las tres filas, y no es un intercambio de filas: ninguna operación única lleva $I_3$ a esta matriz. <b>No es elemental.</b></p>
     - |-
-      Otro: $A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$ ($F_2\leftrightarrow F_3$) y $B=I_3$ dan $$A+B=\begin{pmatrix}2&0&0\\0&1&1\\0&1&1\end{pmatrix},$$ con las filas 2 y 3 iguales: rango $2<3$, es singular. Como las elementales son regulares, $A+B$ no es elemental.
+      <p><b>Otro ejemplo</b> (se piden varios). $A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$ ($F_2\leftrightarrow F_3$ en $I_3$) y $B=I_3$:</p>
+      $$A+B=\begin{pmatrix}1+1&0&0\\0&0+1&1+0\\0&1+0&0+1\end{pmatrix}=\begin{pmatrix}2&0&0\\0&1&1\\0&1&1\end{pmatrix}.$$
     - |-
-      Basta <b>un</b> contraejemplo para refutar una proposición universal. <b>Falsa.</b>
+      <p><b>Rango de $A+B$</b> por Gauss:</p>
+      $$\begin{pmatrix}2&0&0\\0&1&1\\0&1&1\end{pmatrix}\ \underset{F_3\to F_3-F_2}{\sim}\ \begin{pmatrix}2&0&0\\0&1&1\\0&0&0\end{pmatrix}.$$
+      <p>Rango $2<3$: $A+B$ es singular. Como toda elemental es regular, $A+B$ <b>no es elemental</b>.</p>
+    - |-
+      <p><b>Conclusión:</b> la proposición es <b>falsa</b>.</p>
   - comentarios:
     - |-
       Atajo: $\det(A+B)=0$ (tema 1.3).
@@ -1157,15 +1329,20 @@
           Gauss por columnas: pivote no nulo (permutando si hace falta) y ceros debajo; contar filas no nulas.
   - redaccion:
     - |-
-      Se usan solo operaciones elementales por filas, que dan matrices equivalentes por filas con el mismo rango.
+      <p><b>Método.</b> Hago operaciones elementales por filas, que dan matrices equivalentes por filas y, por tanto, con el mismo rango (Teorema 1.3). Busco una matriz escalonada.</p>
     - |-
-      El elemento $(1,1)$ es 0 y no puede ser pivote: $F_1\leftrightarrow F_2$. $$\begin{pmatrix}0&2&-1\\1&5&0\\1&-1&2\end{pmatrix}\to\begin{pmatrix}1&5&0\\0&2&-1\\1&-1&2\end{pmatrix}.$$
+      <p><b>Pivote de la columna 1.</b> El elemento $(1,1)$ es 0 y no puede ser pivote: intercambio las filas 1 y 2.</p>
+      $$\begin{pmatrix}0&2&-1\\1&5&0\\1&-1&2\end{pmatrix}\ \underset{F_1\leftrightarrow F_2}{\sim}\ \begin{pmatrix}1&5&0\\0&2&-1\\1&-1&2\end{pmatrix}.$$
     - |-
-      $F_3\to F_3-F_1$ (anula el 1 bajo el pivote): $$\begin{pmatrix}1&5&0\\0&2&-1\\0&-6&2\end{pmatrix}.$$
+      <p><b>Ceros bajo el pivote 1.</b> $F_3\to F_3-F_1$: $(1-1,\ -1-5,\ 2-0)=(0,-6,2)$.</p>
+      $$\begin{pmatrix}1&5&0\\0&2&-1\\1&-1&2\end{pmatrix}\ \underset{F_3\to F_3-F_1}{\sim}\ \begin{pmatrix}1&5&0\\0&2&-1\\0&-6&2\end{pmatrix}.$$
     - |-
-      $F_3\to F_3+3F_2$ (anula el $-6$; múltiplo $6/2=3$): $$A_e=\begin{pmatrix}1&5&0\\0&2&-1\\0&0&-1\end{pmatrix}.$$
+      <p><b>Ceros bajo el pivote 2</b> de la columna 2. El múltiplo es $\frac{-6}{2}=-3$, así que $F_3\to F_3+3F_2$: $(0,\ -6+6,\ 2-3)=(0,0,-1)$.</p>
+      $$\begin{pmatrix}1&5&0\\0&2&-1\\0&-6&2\end{pmatrix}\ \underset{F_3\to F_3+3F_2}{\sim}\ A_e=\begin{pmatrix}1&5&0\\0&2&-1\\0&0&-1\end{pmatrix}.$$
     - |-
-      $A_e$ es escalonada, con pivotes $1,2,-1$ y sin filas nulas: <b>$\operatorname{rang}A=3$</b>; como $A$ es $3\times3$, es regular.
+      <p><b>Rango.</b> $A_e$ es escalonada, con pivotes $1$, $2$, $-1$ y ninguna fila nula. El rango es el número de filas no nulas de una escalonada:</p>
+      $$\boxed{\operatorname{rang}A=3}.$$
+      <p>Como $A$ es $3\times3$ y tiene rango 3, además es regular.</p>
   - comentarios:
     - |-
       Comprobación: $\det A=2\ne0$.
@@ -1208,11 +1385,17 @@
           Escalonar con pivote 1 en las columnas 1 y 2 y contar filas no nulas.
   - redaccion:
     - |-
-      Columna 1 (pivote 1): $F_2\to F_2-F_1$, $F_3\to F_3-F_1$, $F_4\to F_4-2F_1$: $$\begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&-1&2&-1&-2\\0&-1&2&-1&-2\end{pmatrix}.$$
+      <p><b>Método.</b> Las operaciones elementales por filas no cambian el rango (Teorema 1.3). Escalono y cuento las filas no nulas.</p>
     - |-
-      Columna 2 (pivote 1): $F_3\to F_3+F_2$, $F_4\to F_4+F_2$: $$\begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&0&0&0&0\\0&0&0&0&0\end{pmatrix}.$$
+      <p><b>Columna 1</b> (pivote 1). Hago ceros debajo:</p>
+      $$F_2-F_1=(0,1,-2,1,2),\quad F_3-F_1=(0,-1,2,-1,-2),\quad F_4-2F_1=(2-2,\ 1-2,\ 6-4,\ 3-4,\ -4+2)=(0,-1,2,-1,-2).$$
+      $$\begin{pmatrix}1&1&2&2&-1\\1&2&0&3&1\\1&0&4&1&-3\\2&1&6&3&-4\end{pmatrix}\ \underset{\substack{F_2\to F_2-F_1\\F_3\to F_3-F_1\\F_4\to F_4-2F_1}}{\sim}\ \begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&-1&2&-1&-2\\0&-1&2&-1&-2\end{pmatrix}.$$
     - |-
-      Ya es escalonada, con dos filas no nulas: <b>rango 2</b>.
+      <p><b>Columna 2</b> (pivote 1 en la fila 2). Las filas 3 y 4 son exactamente $-F_2$, así que al sumarles $F_2$ se anulan:</p>
+      $$\begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&-1&2&-1&-2\\0&-1&2&-1&-2\end{pmatrix}\ \underset{\substack{F_3\to F_3+F_2\\F_4\to F_4+F_2}}{\sim}\ \begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&0&0&0&0\\0&0&0&0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Rango.</b> La matriz ya es escalonada y tiene dos filas no nulas:</p>
+      $$\boxed{\operatorname{rang}=2}.$$
   - comentarios:
     - |-
       Las operaciones elementales no cambian el rango (Teor. 1.3, U p.22).
@@ -1253,11 +1436,16 @@
           Mismo método que la $4\times5$ anterior sin la cuarta fila.
   - redaccion:
     - |-
-      $F_2\to F_2-F_1$, $F_3\to F_3-F_1$: $$\begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&-1&2&-1&-2\end{pmatrix}.$$
+      <p><b>Método.</b> Las operaciones elementales por filas no cambian el rango (Teorema 1.3). Escalono y cuento las filas no nulas.</p>
     - |-
-      $F_3\to F_3+F_2$: $$\begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&0&0&0&0\end{pmatrix}.$$
+      <p><b>Columna 1</b> (pivote 1): $F_2-F_1=(0,1,-2,1,2)$ y $F_3-F_1=(0,-1,2,-1,-2)$.</p>
+      $$\begin{pmatrix}1&1&2&2&-1\\1&2&0&3&1\\1&0&4&1&-3\end{pmatrix}\ \underset{\substack{F_2\to F_2-F_1\\F_3\to F_3-F_1}}{\sim}\ \begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&-1&2&-1&-2\end{pmatrix}.$$
     - |-
-      La matriz ya es escalonada y tiene dos filas no nulas: <b>rango 2</b>.
+      <p><b>Columna 2</b> (pivote 1): la fila 3 es $-F_2$, y $F_3+F_2=(0,0,0,0,0)$.</p>
+      $$\begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&-1&2&-1&-2\end{pmatrix}\ \underset{F_3\to F_3+F_2}{\sim}\ \begin{pmatrix}1&1&2&2&-1\\0&1&-2&1&2\\0&0&0&0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Rango.</b> Es escalonada con dos filas no nulas:</p>
+      $$\boxed{\operatorname{rang}=2}.$$
   - comentarios:
     - |-
       Si se quiere la reducida (única, U p.21), $F_1\to F_1-F_2$ da $\begin{pmatrix}1&0&4&1&-3\\0&1&-2&1&2\\0&0&0&0&0\end{pmatrix}$.
@@ -1298,15 +1486,27 @@
           Escalonar hacia abajo, normalizar pivotes y anular hacia arriba empezando por el último.
   - redaccion:
     - |-
-      $F_3\to F_3+F_1$ (anula el $-1$ bajo el pivote): $$\begin{pmatrix}1&2&-3\\0&2&1\\0&2&0\end{pmatrix}.$$
+      <p><b>Método.</b> Escalono con operaciones elementales por filas (Gauss), después normalizo los pivotes a 1 y hago ceros encima de cada uno (Gauss-Jordan). La escalonada reducida es única, así que el resultado no depende de las operaciones elegidas.</p>
     - |-
-      $F_3\to F_3-F_2$ (anula el 2 bajo el pivote de la columna 2): $$\begin{pmatrix}1&2&-3\\0&2&1\\0&0&-1\end{pmatrix}.$$ Ya es escalonada; falta normalizar y subir.
+      <p><b>Columna 1</b> (pivote 1). $F_3\to F_3+F_1$: $(-1+1,\ 0+2,\ 3-3)=(0,2,0)$.</p>
+      $$\begin{pmatrix}1&2&-3\\0&2&1\\-1&0&3\end{pmatrix}\ \underset{F_3\to F_3+F_1}{\sim}\ \begin{pmatrix}1&2&-3\\0&2&1\\0&2&0\end{pmatrix}.$$
     - |-
-      $F_3\to-F_3$: $$\begin{pmatrix}1&2&-3\\0&2&1\\0&0&1\end{pmatrix}.$$
+      <p><b>Columna 2</b> (pivote 2). $F_3\to F_3-F_2$: $(0,\ 2-2,\ 0-1)=(0,0,-1)$.</p>
+      $$\begin{pmatrix}1&2&-3\\0&2&1\\0&2&0\end{pmatrix}\ \underset{F_3\to F_3-F_2}{\sim}\ \begin{pmatrix}1&2&-3\\0&2&1\\0&0&-1\end{pmatrix}.$$
+      <p>Ya es escalonada, con tres pivotes.</p>
     - |-
-      $F_2\to F_2-F_3$ y $F_1\to F_1+3F_3$ (ceros encima del pivote de la columna 3): $$\begin{pmatrix}1&2&0\\0&2&0\\0&0&1\end{pmatrix}.$$
+      <p><b>Normalizo el pivote 3</b> a 1:</p>
+      $$\begin{pmatrix}1&2&-3\\0&2&1\\0&0&-1\end{pmatrix}\ \underset{F_3\to -F_3}{\sim}\ \begin{pmatrix}1&2&-3\\0&2&1\\0&0&1\end{pmatrix}.$$
     - |-
-      $F_2\to\tfrac12F_2$ y $F_1\to F_1-2F_2$: $$\begin{pmatrix}1&2&0\\0&1&0\\0&0&1\end{pmatrix}\to I_3.$$ <b>La reducida es $I_3$</b>, luego $A$ es regular.
+      <p><b>Ceros encima del pivote de la columna 3.</b> $F_2-F_3=(0,2,0)$ y $F_1+3F_3=(1,2,0)$:</p>
+      $$\begin{pmatrix}1&2&-3\\0&2&1\\0&0&1\end{pmatrix}\ \underset{\substack{F_2\to F_2-F_3\\F_1\to F_1+3F_3}}{\sim}\ \begin{pmatrix}1&2&0\\0&2&0\\0&0&1\end{pmatrix}.$$
+    - |-
+      <p><b>Normalizo el pivote 2</b> y hago cero encima. $\tfrac12F_2=(0,1,0)$; después $F_1-2F_2=(1,0,0)$:</p>
+      $$\begin{pmatrix}1&2&0\\0&2&0\\0&0&1\end{pmatrix}\ \underset{F_2\to\frac12F_2}{\sim}\ \begin{pmatrix}1&2&0\\0&1&0\\0&0&1\end{pmatrix}\ \underset{F_1\to F_1-2F_2}{\sim}\ \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.$$
+    - |-
+      <p><b>Resultado.</b> La forma escalonada reducida es</p>
+      $$\boxed{A_r=I_3},$$
+      <p>luego $\operatorname{rang}A=3$ y $A$ es regular.</p>
   - comentarios:
     - |-
       Comprobación: $\det A=-2\ne0$.
@@ -1349,11 +1549,20 @@
           Escalonar columna a columna saltando la que no tiene pivote, normalizar y hacer ceros por encima.
   - redaccion:
     - |-
-      Columna 1 (pivote 1): $F_2\to F_2-2F_1$, $F_3\to F_3+F_1$: $$\begin{pmatrix}1&2&-1&3\\0&0&2&0\\0&0&0&0\end{pmatrix}.$$ La columna 2 no tiene pivote (bajo el 2 de la fila 1 solo hay ceros); el siguiente pivote es el 2 de la columna 3. Ya es escalonada, de rango 2.
+      <p><b>Columna 1</b> (pivote 1). $F_2-2F_1=(2-2,\ 4-4,\ 0+2,\ 6-6)=(0,0,2,0)$ y $F_3+F_1=(0,0,0,0)$:</p>
+      $$\begin{pmatrix}1&2&-1&3\\2&4&0&6\\-1&-2&1&-3\end{pmatrix}\ \underset{\substack{F_2\to F_2-2F_1\\F_3\to F_3+F_1}}{\sim}\ \begin{pmatrix}1&2&-1&3\\0&0&2&0\\0&0&0&0\end{pmatrix}.$$
     - |-
-      $F_2\to\tfrac12F_2$ (normalizar): $$\begin{pmatrix}1&2&-1&3\\0&0&1&0\\0&0&0&0\end{pmatrix}.$$
+      <p><b>Busco el siguiente pivote.</b> En la columna 2, por debajo de la fila 1, solo hay ceros: la columna 2 <b>no tiene pivote</b>. El siguiente pivote es el 2 de la fila 2, en la columna 3. La matriz ya es escalonada, con dos filas no nulas (rango 2).</p>
     - |-
-      $F_1\to F_1+F_2$ (anula el $-1$ encima del pivote de la columna 3): $$A_r=\begin{pmatrix}1&2&0&3\\0&0&1&0\\0&0&0&0\end{pmatrix}.$$ <b>Columnas pivote: 1 y 3.</b>
+      <p><b>Normalizo el pivote</b> de la fila 2:</p>
+      $$\begin{pmatrix}1&2&-1&3\\0&0&2&0\\0&0&0&0\end{pmatrix}\ \underset{F_2\to\frac12F_2}{\sim}\ \begin{pmatrix}1&2&-1&3\\0&0&1&0\\0&0&0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Cero encima del pivote de la columna 3.</b> $F_1+F_2=(1,2,-1+1,3+0)=(1,2,0,3)$:</p>
+      $$\begin{pmatrix}1&2&-1&3\\0&0&1&0\\0&0&0&0\end{pmatrix}\ \underset{F_1\to F_1+F_2}{\sim}\ \begin{pmatrix}1&2&0&3\\0&0&1&0\\0&0&0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Resultado.</b> Cada pivote vale 1 y es el único no nulo de su columna:</p>
+      $$\boxed{A_r=\begin{pmatrix}1&2&0&3\\0&0&1&0\\0&0&0&0\end{pmatrix}},$$
+      <p>con pivotes en las columnas 1 y 3.</p>
   - comentarios:
     - |-
       Los apartados de matriz asociada y núcleo del examen son del tema 3.
@@ -1397,9 +1606,16 @@
           A) distinguir escalonada (no única) de reducida (única), con ejemplo; B) citar el resultado sobre sistemas equivalentes.
   - redaccion:
     - |-
-      <b>A) Falsa.</b> La escalonada <i>no</i> es única, pero la escalonada <b>reducida sí</b> lo es. Ejemplo: $\begin{pmatrix}1&2\\2&3\\1&1\end{pmatrix}$ tiene varias escalonadas, como $\begin{pmatrix}1&2\\0&-1\\0&0\end{pmatrix}$ o $\begin{pmatrix}1&2\\0&1\\0&0\end{pmatrix}$, pero una única reducida, $\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix}$. La reducida queda determinada porque sus pivotes valen 1 y tiene ceros encima y debajo.
+      <p><b>A) Falsa.</b> La escalonada de una matriz no es única (depende de las operaciones elegidas), pero la escalonada <b>reducida sí lo es</b> (U p.21). Lo ilustro con $\begin{pmatrix}1&2\\2&3\\1&1\end{pmatrix}$.</p>
     - |-
-      <b>B) Verdadera.</b> Es el resultado sobre sistemas equivalentes (U p.31-32): las operaciones elementales sobre las ecuaciones se corresponden con multiplicar por matrices elementales, que son regulares (U p.16).
+      <p><b>Una escalonada.</b> $F_2-2F_1=(0,-1)$, $F_3-F_1=(0,-1)$ y después $F_3-F_2=(0,0)$:</p>
+      $$\begin{pmatrix}1&2\\2&3\\1&1\end{pmatrix}\ \underset{\substack{F_2\to F_2-2F_1\\F_3\to F_3-F_1}}{\sim}\ \begin{pmatrix}1&2\\0&-1\\0&-1\end{pmatrix}\ \underset{F_3\to F_3-F_2}{\sim}\ \begin{pmatrix}1&2\\0&-1\\0&0\end{pmatrix}.$$
+    - |-
+      <p><b>Otra escalonada distinta</b> de la misma matriz (multiplicando la fila 2 por $-1$), y desde ella <b>la reducida</b> (cero encima del pivote de la columna 2: $F_1-2F_2=(1,0)$):</p>
+      $$\begin{pmatrix}1&2\\0&-1\\0&0\end{pmatrix}\ \underset{F_2\to-F_2}{\sim}\ \begin{pmatrix}1&2\\0&1\\0&0\end{pmatrix}\ \underset{F_1\to F_1-2F_2}{\sim}\ \begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix}.$$
+      <p>Hay varias escalonadas, pero la reducida queda determinada (pivotes iguales a 1 y ceros encima y debajo de cada pivote) y es única. Por tanto <b>A es falsa</b>.</p>
+    - |-
+      <p><b>B) Verdadera.</b> Hacer una transformación elemental en las ecuaciones de un sistema $AX=b$ equivale a multiplicar la matriz ampliada $(A\mid b)$ por la izquierda por una matriz elemental $E$, que es regular (U p.16). El sistema nuevo $EAX=Eb$ tiene las mismas soluciones: si $AX=b$, entonces $EAX=Eb$; y si $EAX=Eb$, multiplicando por $E^{-1}$ se vuelve a $AX=b$. Es el resultado de sistemas equivalentes (U p.31-32).</p>
   - comentarios:
     - |-
       El apartado B está desarrollado completo en el <a href="tema_1_4_sistemas_ecuaciones.html#ex-sep22e1">tema 1.4</a>. Ejemplo de A: U Ej. 1.13-1.14.

@@ -237,18 +237,22 @@
           Evalúo $f(x,x)$, simetrizo y analizo el grado.
   - pasos:
     - |-
-      <b>Matriz de $f$.</b> $a_{ij}$ es el coeficiente de $x_iy_j$: $a_{11}=1$, $a_{12}=a_{21}=-1$, $a_{13}=a_{31}=3$, $a_{33}=1$, resto 0:
-          $$A=\begin{pmatrix}1&-1&3\\-1&0&0\\3&0&1\end{pmatrix}.$$ Es simétrica ($a_{ij}=a_{ji}$), luego $f$ es simétrica y genera una forma cuadrática.
+      <p><b>Matriz de $f$.</b> En $f(x,y)=\sum a_{ij}x_iy_j$, la entrada $a_{ij}$ es el coeficiente de $x_iy_j$ (Def. 6.3):</p>
+      $$a_{11}=1,\quad a_{12}=a_{21}=-1,\quad a_{13}=a_{31}=3,\quad a_{33}=1,\quad a_{22}=a_{23}=a_{32}=0.$$
+      $$A=\begin{pmatrix}1&-1&3\\-1&0&0\\3&0&1\end{pmatrix}.$$
+      <p>Es simétrica ($a_{ij}=a_{ji}$), luego $f$ es simétrica y genera una forma cuadrática.</p>
     - |-
-      <b>Expresión de $Q$.</b> Sustituir $y$ por $x$: $Q(x)=x_1^2-2x_1x_2+6x_1x_3+x_3^2$.
+      <p><b>Expresión de $Q$.</b> $Q(x)=f(x,x)$: sustituyo cada $y_i$ por $x_i$ y agrupo $x_1x_2$ con $x_2x_1$, y $x_1x_3$ con $x_3x_1$:</p>
+      $$Q(x)=x_1^2-x_1x_2-x_2x_1+3x_1x_3+3x_3x_1+x_3^2=x_1^2-2x_1x_2+6x_1x_3+x_3^2.$$
     - |-
-      <b>C) falsa:</b> cada sumando es de grado 2.
+      <b>C) falsa:</b> cada sumando ($x_1^2$, $x_1x_2$, $x_1x_3$, $x_3^2$) es de grado 2, no 3.
     - |-
-      <b>B) cierta:</b> la matriz de $Q$ es la de la bilineal simétrica $f$ (Def. 6.7).
+      <b>B) cierta:</b> la matriz de $Q$ es la de la bilineal simétrica $f$ que la genera (Def. 6.7), que es la $A$ simétrica del paso 1.
     - |-
-      <b>A) cierta, con matiz.</b> Hay una <b>única matriz simétrica</b> con $Q=X^tAX$ (diagonal = coeficientes de los cuadrados; fuera, mitad de cada cruzado). Pero $Q$ también se escribe con matrices no simétricas, p. ej.
-          $$M_1=\begin{pmatrix}1&-2&6\\0&0&0\\0&0&1\end{pmatrix},\qquad M_2=\begin{pmatrix}1&-3&4\\1&0&0\\2&0&1\end{pmatrix},$$
-          y ambas cumplen $x^tM_kx=Q(x)$ y $\tfrac12(M_k+M_k^t)=A$. Lo que hace única a $A$ es ser <b>simétrica</b> (y la base fijada; en otra base la matriz es $P^tAP$).
+      <p><b>A) cierta, con matiz.</b> Hay una <b>única matriz simétrica</b> con $Q=X^tAX$ (diagonal = coeficientes de los cuadrados; fuera, la mitad de cada cruzado). Pero $Q$ también se escribe con matrices no simétricas; por ejemplo</p>
+      $$M_1=\begin{pmatrix}1&-2&6\\0&0&0\\0&0&1\end{pmatrix}:\quad X^tM_1X=x_1^2-2x_1x_2+6x_1x_3+x_3^2=Q,$$
+      $$M_2=\begin{pmatrix}1&-3&4\\1&0&0\\2&0&1\end{pmatrix}:\quad X^tM_2X=x_1^2+(-3+1)x_1x_2+(4+2)x_1x_3+x_3^2=Q,$$
+      <p>y ambas cumplen $\tfrac12(M_k+M_k^t)=A$. Lo que hace única a $A$ es ser <b>simétrica</b> (y la base fijada; en otra base la matriz es $P^tAP$).</p>
   - receta: |-
       la matriz de $Q$ es la parte simétrica $\tfrac12(M+M^t)$ de cualquier $M$ con $Q=X^tMX$.
   - error: |-
@@ -348,22 +352,28 @@
           $P$ con $e_1'=e_1$, $e_2'=e_1-e_2$ y $P^tAP$.
   - pasos:
     - |-
-      <b>Expresión en $B$.</b> $Q_B(x)=x_1^2+2x_1x_2+x_2^2=(x_1+x_2)^2$.
+      <p><b>Expresión en $B$.</b> Con $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$:</p>
+      $$Q_B(x)=x_1^2+2\cdot1\cdot x_1x_2+x_2^2=(x_1+x_2)^2.$$
     - |-
-      <b>Matriz de paso $P$</b> (columnas = $B'$ en coordenadas de $B$): $e_1'=(1,0)$, $e_2'=(1,-1)$:
-          $$P=\begin{pmatrix}1&1\\0&-1\end{pmatrix},\qquad |P|=-1\neq0.$$
+      <p><b>Matriz de paso $P$</b> (columnas = vectores de $B'$ en coordenadas de $B$): $e_1'=e_1=(1,0)$, $e_2'=e_1-e_2=(1,-1)$:</p>
+      $$P=\begin{pmatrix}1&1\\0&-1\end{pmatrix},\qquad |P|=1\cdot(-1)-1\cdot0=-1\neq0.$$
     - |-
-      <b>Por qué $P^tAP$.</b> Si $X=PX'$, $Q=X^tAX=(PX')^tA(PX')=X'^t(P^tAP)X'$ (Teor. 6.1, Def. 6.4).
+      <p><b>Por qué $P^tAP$.</b> Si $X=PX'$ (Teor. 6.1, Def. 6.4):</p>
+      $$Q=X^tAX=(PX')^tA(PX')=X'^t(P^tAP)X'.$$
     - |-
-      <p><b>Cálculo.</b></p>
-            $$AP=\begin{pmatrix}1&0\\1&0\end{pmatrix}$$
-            $$P^t(AP)=\begin{pmatrix}1&0\\1&-1\end{pmatrix}\begin{pmatrix}1&0\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$
+      <p><b>Producto $AP$</b> (fila por columna):</p>
+      $$AP=\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1&1\\0&-1\end{pmatrix}=\begin{pmatrix}1\cdot1+1\cdot0&1\cdot1+1\cdot(-1)\\1\cdot1+1\cdot0&1\cdot1+1\cdot(-1)\end{pmatrix}=\begin{pmatrix}1&0\\1&0\end{pmatrix}.$$
     - |-
-      <p><b>Resultado.</b> Matricial:</p>
-            $$Q_{B'}(x)=(x_1'\ \ x_2')\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}x_1'\\x_2'\end{pmatrix}.$$
-            <p>Analítica: $Q_{B'}(x)=x_1'^2$.</p>
+      <p><b>Producto $P^t(AP)$.</b></p>
+      $$P^t(AP)=\begin{pmatrix}1&0\\1&-1\end{pmatrix}\begin{pmatrix}1&0\\1&0\end{pmatrix}=\begin{pmatrix}1\cdot1+0\cdot1&1\cdot0+0\cdot0\\1\cdot1+(-1)\cdot1&1\cdot0+(-1)\cdot0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$
     - |-
-      <b>Comprobación directa.</b> $x=x_1'e_1'+x_2'e_2'=(x_1'+x_2')e_1-x_2'e_2$, así que $x_1=x_1'+x_2'$, $x_2=-x_2'$ y $(x_1+x_2)^2=x_1'^2$ ✓. El rango (1) se conserva.
+      <p><b>Resultado.</b> Expresión matricial:</p>
+      $$Q_{B'}(x)=(x_1'\ \ x_2')\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}x_1'\\x_2'\end{pmatrix}.$$
+      <p>Expresión analítica: $\boxed{Q_{B'}(x)=x_1'^2}$.</p>
+    - |-
+      <p><b>Comprobación directa.</b> $x=x_1'e_1'+x_2'e_2'=x_1'e_1+x_2'(e_1-e_2)=(x_1'+x_2')e_1-x_2'e_2$, así que $x_1=x_1'+x_2'$, $x_2=-x_2'$ y</p>
+      $$(x_1+x_2)^2=(x_1'+x_2'-x_2')^2=x_1'^2\ ✓.$$
+      <p>El rango (1) se conserva.</p>
   - receta: |-
       $P$ = vectores nuevos en <b>columnas</b>; $A'=P^tAP$ (<b>no</b> $P^{-1}AP$); la analítica se lee de $A'$ con el 2 en los cruzados.
   - error: |-
@@ -409,22 +419,23 @@
           Matriz, determinante y casos.
   - pasos:
     - |-
-      <b>Matriz.</b> Diagonal $a,\ a,\ a-1$; $2ax_1x_2\Rightarrow a_{12}=a_{21}=a$; sin $x_1x_3$ ni $x_2x_3$:
-          $$A=\begin{pmatrix}a&a&0\\a&a&0\\0&0&a-1\end{pmatrix}.$$
+      <p><b>Matriz.</b> Diagonal $a,\ a,\ a-1$; $2ax_1x_2\Rightarrow a_{12}=a_{21}=\frac{2a}2=a$; sin $x_1x_3$ ni $x_2x_3$:</p>
+      $$A=\begin{pmatrix}a&a&0\\a&a&0\\0&0&a-1\end{pmatrix}.$$
     - |-
-      <b>Determinante.</b> Las filas 1 y 2 son iguales, así que $|A|=0$ para todo $a$ y $\operatorname{rang}A\le2$.
+      <p><b>Determinante.</b> Las filas 1 y 2 son iguales, así que $|A|=0$ para todo $a$ y $\operatorname{rang}A\le2$. (Desarrollando por la 3.ª fila: $|A|=(a-1)\begin{vmatrix}a&a\\a&a\end{vmatrix}=(a-1)(a^2-a^2)=0$.)</p>
     - |-
       <p><b>Menor de orden 2.</b> Filas y columnas $\{1,3\}$:</p>
-            $$\begin{vmatrix}a&0\\0&a-1\end{vmatrix}=a(a-1).$$
-            <p>Con $a\neq0$ es no nulo $\iff a\neq1$. Por tanto $\operatorname{rang}A=2$ si $a\neq1$ (y $a\neq0$).</p>
+      $$\begin{vmatrix}a&0\\0&a-1\end{vmatrix}=a(a-1)-0\cdot0=a(a-1).$$
+      <p>Con $a\neq0$ es no nulo $\iff a\neq1$. Por tanto $\operatorname{rang}A=2$ si $a\neq1$ (y $a\neq0$).</p>
     - |-
       <p><b>Caso $a=1$.</b></p>
-            $$A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&0\end{pmatrix}:$$
-            <p>todas las filas son proporcionales a $(1,1,0)$, rango 1. (Los menores de orden 2 que no usan la fila/columna 3 valen</p>
-            $$\begin{vmatrix}1&1\\1&1\end{vmatrix}=0$$
-            <p>y los que la usan tienen una fila o columna nula.)</p>
+      $$A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&0\end{pmatrix}:$$
+      <p>todas las filas son proporcionales a $(1,1,0)$, rango 1. (Los menores de orden 2 que no usan la fila/columna 3 valen</p>
+      $$\begin{vmatrix}1&1\\1&1\end{vmatrix}=1-1=0$$
+      <p>y los que la usan tienen una fila o columna nula.)</p>
     - |-
-      <b>Conclusión.</b> $\operatorname{rang}Q=2$ si $a\neq0,1$; $\operatorname{rang}Q=1$ si $a=1$.
+      <p><b>Conclusión.</b></p>
+      $$\boxed{\operatorname{rang}Q=\begin{cases}2,& a\neq0,1\\ 1,& a=1\end{cases}}$$
   - receta: |-
       matriz simétrica → $|A|$ → casos que lo anulan, con un menor no nulo del mayor orden posible.
   - error: |-
@@ -469,14 +480,18 @@
           Matriz, $X^tAX$ y rango.
   - pasos:
     - |-
-      Diagonal: $a_{11}=1$, $a_{22}=0$, $a_{33}=-3$. Cruzados: $-4x_1x_2\Rightarrow a_{12}=-2$; $6x_2x_3\Rightarrow a_{23}=3$; sin $x_1x_3\Rightarrow a_{13}=0$:
-          $$A=\begin{pmatrix}1&-2&0\\-2&0&3\\0&3&-3\end{pmatrix}.$$
+      <p><b>Matriz.</b> Diagonal: $a_{11}=1$, $a_{22}=0$ (no hay $x_2^2$), $a_{33}=-3$. Cruzados, a medias:</p>
+      $$-4x_1x_2\Rightarrow a_{12}=a_{21}=-2,\qquad 6x_2x_3\Rightarrow a_{23}=a_{32}=3,\qquad\text{no hay }x_1x_3\Rightarrow a_{13}=a_{31}=0.$$
+      $$A=\begin{pmatrix}1&-2&0\\-2&0&3\\0&3&-3\end{pmatrix}.$$
     - |-
-      $Q(1,2,0)$: $AX=(1-4,\ -2,\ 6)^t=(-3,-2,6)^t$ y $X^tAX=-3-4+0=-7$. Con el polinomio: $1-8+0-0=-7$ ✓.
+      <p><b>$Q(1,2,0)$ con la matriz.</b> Primero $AX$ con $X=(1,2,0)^t$:</p>
+      $$AX=\begin{pmatrix}1\cdot1+(-2)\cdot2+0\cdot0\\(-2)\cdot1+0\cdot2+3\cdot0\\0\cdot1+3\cdot2+(-3)\cdot0\end{pmatrix}=\begin{pmatrix}-3\\-2\\6\end{pmatrix},$$
+      $$X^t(AX)=1\cdot(-3)+2\cdot(-2)+0\cdot6=-3-4+0=-7.$$
+      <p>Con el polinomio: $1^2-4\cdot1\cdot2+6\cdot2\cdot0-3\cdot0^2=1-8=-7$ ✓.</p>
     - |-
-      <p>Rango: desarrollando $|A|$ por la 1.ª fila,</p>
-            $$|A|=1\cdot\begin{vmatrix}0&3\\3&-3\end{vmatrix}-(-2)\begin{vmatrix}-2&3\\0&-3\end{vmatrix}=1\cdot(-9)+2\cdot6=3\neq0.$$
-            <p>Luego el rango es $3$.</p>
+      <p><b>Rango.</b> Desarrollo $|A|$ por la 1.ª fila (signos $+,-,+$):</p>
+      $$|A|=1\cdot\begin{vmatrix}0&3\\3&-3\end{vmatrix}-(-2)\begin{vmatrix}-2&3\\0&-3\end{vmatrix}+0=1\cdot(0-9)+2\cdot(6-0)=-9+12=3\neq0.$$
+      <p>Luego $\boxed{\operatorname{rang}Q=3}$.</p>
   - receta: |-
       desdoblar → comprobar con $X^tAX$ → $|A|$ para el rango.
 - id: ej-propio-2
@@ -513,16 +528,20 @@
           Parte simétrica $\tfrac12(M+M^t)$.
   - pasos:
     - |-
-      $Q(x)=x_1^2+4x_1x_2+3x_2^2$. Además $f$ <b>no</b> es simétrica ($m_{12}=4\neq0=m_{21}$), así que $M$ no es «la matriz de $Q$» en el sentido de U.
+      <p><b>Expresión de $Q$.</b> $Q(x)=f(x,x)=X^tMX=\sum m_{ij}x_ix_j$:</p>
+      $$Q(x)=1\cdot x_1^2+4x_1x_2+0\cdot x_2x_1+3x_2^2=x_1^2+4x_1x_2+3x_2^2.$$
+      <p>$f$ <b>no</b> es simétrica ($m_{12}=4\neq0=m_{21}$), así que $M$ no es «la matriz de $Q$» (que ha de ser simétrica).</p>
     - |-
-      <p>$M=S+K$ con</p>
-            $$S=\tfrac12(M+M^t)=\begin{pmatrix}1&2\\2&3\end{pmatrix}$$
-            $$K=\tfrac12(M-M^t)=\begin{pmatrix}0&2\\-2&0\end{pmatrix}$$
-            <p>(antisimétrica).</p>
+      <p><b>Descomposición $M=S+K$.</b></p>
+      $$M^t=\begin{pmatrix}1&0\\4&3\end{pmatrix},\qquad S=\tfrac12(M+M^t)=\tfrac12\begin{pmatrix}2&4\\4&6\end{pmatrix}=\begin{pmatrix}1&2\\2&3\end{pmatrix},$$
+      $$K=\tfrac12(M-M^t)=\tfrac12\begin{pmatrix}0&4\\-4&0\end{pmatrix}=\begin{pmatrix}0&2\\-2&0\end{pmatrix}\ \text{(antisimétrica)}.$$
     - |-
-      $X^tKX=0$ siempre (una antisimétrica da $f_K(x,x)=0$), luego $Q=X^tSX$: <b>la matriz de $Q$ es $S$</b>, la de la bilineal simétrica $x_1y_1+2x_1y_2+2x_2y_1+3x_2y_2$.
+      <p><b>La parte antisimétrica no aporta.</b></p>
+      $$X^tKX=0\cdot x_1^2+2x_1x_2-2x_2x_1+0\cdot x_2^2=0,$$
+      <p>luego $Q=X^tSX+X^tKX=X^tSX$: <b>la matriz de $Q$ es $S$</b>, la de la bilineal simétrica $x_1y_1+2x_1y_2+2x_2y_1+3x_2y_2$. Control: $X^tSX=x_1^2+2\cdot2x_1x_2+3x_2^2$ ✓.</p>
     - |-
-      Rango: $|S|=3-4=-1\neq0$, rango 2.
+      <p><b>Rango.</b></p>
+      $$|S|=1\cdot3-2\cdot2=-1\neq0\ \Rightarrow\ \operatorname{rang}Q=2.$$
   - receta: |-
       matriz de $Q$ = parte simétrica $\tfrac12(M+M^t)$; la antisimétrica no aporta nada.
 - id: ej-propio-3
@@ -606,18 +625,27 @@
           Determinante del bloque y valor del escalar.
   - pasos:
     - |-
-      $$A=\begin{pmatrix}1&a&0\\a&1&0\\0&0&a\end{pmatrix}$$
-            <p>(bloque $2\times2$ y $a_{33}=a$), $|A|=a(1-a^2)$.</p>
+      <p><b>Matriz.</b> Diagonal $1,\ 1,\ a$; $2ax_1x_2\Rightarrow a_{12}=a_{21}=a$; no hay $x_1x_3$ ni $x_2x_3$:</p>
+      $$A=\begin{pmatrix}1&a&0\\a&1&0\\0&0&a\end{pmatrix}.$$
     - |-
-      Si $a\notin\{0,1,-1\}$: $|A|\neq0$, rango 3.
+      <p><b>Determinante</b> desarrollando por la 3.ª fila (solo $a_{33}=a$ es no nulo, signo $+$):</p>
+      $$|A|=a\begin{vmatrix}1&a\\a&1\end{vmatrix}=a(1-a^2)=a(1-a)(1+a).$$
+      <p>Se anula si y solo si $a\in\{0,1,-1\}$.</p>
     - |-
-      <p>$a=0$: $A=\operatorname{diag}(1,1,0)$, rango 2. $a=1$:</p>
-            $$A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&1\end{pmatrix},$$
-            <p>el menor de las filas/columnas $\{1,3\}$ vale $1\neq0$, rango 2. $a=-1$:</p>
-            $$A=\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&-1\end{pmatrix},$$
-            <p>el menor $\{1,3\}$ vale</p>
-            $$\begin{vmatrix}1&0\\0&-1\end{vmatrix}=-1\neq0,$$
-            <p>rango 2.</p>
+      <b>Si $a\notin\{0,1,-1\}$:</b> $|A|\neq0$, rango 3.
+    - |-
+      <p><b>$a=0$:</b> $A=\operatorname{diag}(1,1,0)$; el menor de filas/columnas $\{1,2\}$ vale $1\neq0$ y $|A|=0$: rango 2.</p>
+    - |-
+      <p><b>$a=1$:</b></p>
+      $$A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&1\end{pmatrix},\qquad \begin{vmatrix}1&0\\0&1\end{vmatrix}=1\neq0\ \text{(filas/columnas }\{1,3\}),$$
+      <p>y $|A|=0$: rango 2.</p>
+    - |-
+      <p><b>$a=-1$:</b></p>
+      $$A=\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&-1\end{pmatrix},\qquad \begin{vmatrix}1&0\\0&-1\end{vmatrix}=-1\neq0\ \text{(filas/columnas }\{1,3\}),$$
+      <p>y $|A|=0$: rango 2.</p>
+    - |-
+      <p><b>Conclusión.</b></p>
+      $$\boxed{\operatorname{rang}Q=\begin{cases}3,& a\notin\{0,1,-1\}\\ 2,& a\in\{0,1,-1\}\end{cases}}$$
   - receta: |-
       $|A|$; en cada raíz, sustituir y exhibir un menor no nulo.
 - id: ej-propio-5
@@ -659,18 +687,22 @@
           Calculo $P^tAP$ y compruebo con un vector.
   - pasos:
     - |-
-      $$A=\begin{pmatrix}1&1\\1&2\end{pmatrix},$$
-            $$P=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$$
-            <p>(columnas = vectores de $B'$), $|P|=1$.</p>
+      <p><b>Datos.</b> Matriz de $Q$ (el cruzado $2x_1x_2$ da $a_{12}=a_{21}=1$) y matriz de paso (columnas = vectores de $B'$):</p>
+      $$A=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad P=\begin{pmatrix}1&-1\\0&1\end{pmatrix},\qquad |P|=1\neq0.$$
     - |-
-      $$AP=\begin{pmatrix}1&0\\1&1\end{pmatrix}$$
-            $$A'=P^t(AP)=\begin{pmatrix}1&0\\-1&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
-            <p>Luego $Q_{B'}=x_1'^2+x_2'^2$.</p>
+      <p><b>Producto $AP$.</b></p>
+      $$AP=\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}1+0&-1+1\\1+0&-1+2\end{pmatrix}=\begin{pmatrix}1&0\\1&1\end{pmatrix}.$$
     - |-
-      <p>Explicación: $Q=(x_1+x_2)^2+x_2^2$ (completando cuadrados); las nuevas coordenadas son $x_1'=x_1+x_2$, $x_2'=x_2$, es decir $X'=P^{-1}X$ con</p>
-            $$P^{-1}=\begin{pmatrix}1&1\\0&1\end{pmatrix}.$$
+      <p><b>Producto $A'=P^t(AP)$.</b></p>
+      $$A'=\begin{pmatrix}1&0\\-1&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}1+0&0+0\\-1+1&0+1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
+      <p>Luego $\boxed{Q_{B'}=x_1'^2+x_2'^2}$.</p>
     - |-
-      Control: $x=(2,1)$ da $Q=4+4+2=10$; $X'=P^{-1}X=(3,1)$ y $3^2+1^2=10$ ✓. El rango es 2 en ambas bases.
+      <p><b>Explicación.</b> Completando cuadrados, $Q=x_1^2+2x_1x_2+x_2^2+x_2^2=(x_1+x_2)^2+x_2^2$; las nuevas coordenadas son $x_1'=x_1+x_2$, $x_2'=x_2$, es decir $X'=P^{-1}X$ con</p>
+      $$P^{-1}=\begin{pmatrix}1&1\\0&1\end{pmatrix}.$$
+    - |-
+      <p><b>Control con $x=(2,1)$.</b></p>
+      $$Q(2,1)=2^2+2\cdot2\cdot1+2\cdot1^2=4+4+2=10,\qquad X'=P^{-1}X=\begin{pmatrix}2+1\\1\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix},\qquad 3^2+1^2=10\ ✓.$$
+      <p>El rango es 2 en ambas bases.</p>
   - receta: |-
       $A'=P^tAP$ y, como control, evalúa $Q$ en un vector con las dos expresiones.
 - id: ex-feb17a2-6
@@ -708,13 +740,21 @@
           Buscar un término de grado distinto de 2.
   - redaccion:
     - |-
-      <b>Criterio.</b> $Q$ es forma cuadrática si y sólo si es un polinomio homogéneo de grado 2: todos sus monomios tienen grado exactamente 2 (U p.257).
+      <p><b>Criterio.</b> Una aplicación $Q:\mathbb R^3\to\mathbb R$ es forma cuadrática si y solo si se escribe $Q(x)=X^tAX=\sum_{i,j}a_{ij}x_ix_j$ (U p.257), es decir, si es un polinomio en el que <b>todos</b> los monomios tienen grado exactamente 2. Miro el grado de cada monomio de cada opción.</p>
     - |-
-      <b>A)</b> $x_1^2$ y $x_1x_2$ son de grado 2: sí es forma cuadrática.
-      <b>B)</b> todos los monomios son de grado 2: sí lo es.
-      <b>C)</b> $-x_1$ es de grado 1: <b>no</b> lo es (U Ej. 6.18 a, p.258).
+      <p><b>A)</b> $Q=x_1^2-x_1x_2$.</p>
+      $$\deg(x_1^2)=2,\qquad \deg(x_1x_2)=1+1=2.$$
+      <p>Todos de grado 2: <b>sí</b> es forma cuadrática (que no aparezca $x_3$ solo significa que sus coeficientes son 0).</p>
     - |-
-      <b>Respuesta: C.</b>
+      <p><b>B)</b> $Q=x_1^2-x_2^2+x_3^2-x_1x_2$.</p>
+      $$\deg(x_1^2)=\deg(x_2^2)=\deg(x_3^2)=2,\qquad \deg(x_1x_2)=2.$$
+      <p>Todos de grado 2: <b>sí</b> es forma cuadrática.</p>
+    - |-
+      <p><b>C)</b> $Q=x_2^2-x_1$.</p>
+      $$\deg(x_2^2)=2,\qquad \deg(x_1)=1.$$
+      <p>El monomio $-x_1$ es de grado 1 y no puede salir de ningún $a_{ij}x_ix_j$: <b>no</b> es forma cuadrática (como en U Ej. 6.18 a, p.258).</p>
+    - |-
+      <p><b>Respuesta: C.</b></p>
   - comentarios:
     - |-
       Que en A falte $x_3$ no importa: su coeficiente es 0.
@@ -755,16 +795,23 @@
           El término $xyz$ es de grado 3.
   - redaccion:
     - |-
-      Si $Q$ fuese forma cuadrática existiría $A$ simétrica con $Q(x)=X^tAX=\sum a_{ij}x_ix_j$ (U Def. 6.8, p.256 y p.257): un polinomio con todos sus monomios de grado 2.
+      <p><b>Qué habría que tener.</b> Si $Q$ fuese forma cuadrática existiría $A$ simétrica con (U Def. 6.8, p.256, y expresión analítica, p.257)</p>
+      $$Q(x)=X^tAX=\sum_{i,j=1}^3a_{ij}x_ix_j,$$
+      <p>un polinomio en el que todos los monomios tienen grado exactamente 2.</p>
     - |-
-      El sumando $xyz$ es de grado 3 y no se cancela con ningún otro.
+      <p><b>Grado de cada monomio</b> de $Q(x,y,z)=2xy-5xz+xyz-x^2$:</p>
+      $$\deg(2xy)=2,\quad \deg(-5xz)=2,\quad \deg(xyz)=3,\quad \deg(-x^2)=2.$$
+      <p>El sumando $xyz$ es de grado 3 y no se cancela con ningún otro (es el único de grado 3). Luego $Q$ no puede escribirse como $\sum a_{ij}x_ix_j$.</p>
     - |-
-      <b>Otra justificación.</b> Si fuera cuadrática, $Q(\lambda v)=\lambda^2Q(v)$. Con $v=(1,1,1)$: $Q(1,1,1)=2-5+1-1=-3$ y $Q(2,2,2)=8-20+8-4=-8\neq4\cdot(-3)=-12$. Contradicción.
+      <p><b>Comprobación con la homogeneidad.</b> Si $Q$ fuese cuadrática, $Q(\lambda v)=f(\lambda v,\lambda v)=\lambda^2f(v,v)=\lambda^2Q(v)$. Tomo $v=(1,1,1)$ y $\lambda=2$:</p>
+      $$Q(1,1,1)=2\cdot1\cdot1-5\cdot1\cdot1+1\cdot1\cdot1-1^2=2-5+1-1=-3,$$
+      $$Q(2,2,2)=2\cdot4-5\cdot4+8-4=8-20+8-4=-8.$$
+      <p>Debería ser $2^2\cdot(-3)=-12$, pero sale $-8\neq-12$. Contradicción.</p>
     - |-
-      <b>Conclusión:</b> no es forma cuadrática.
+      <p><b>Conclusión:</b> $Q$ <b>no</b> es una forma cuadrática.</p>
   - comentarios:
     - |-
-      Si piden «razonar», el contraejemplo de homogeneidad es la justificación que no depende de cómo se defina «forma cuadrática».
+      Si piden «razonar», el contraejemplo de homogeneidad (paso 3) es la justificación que no depende de cómo se defina «forma cuadrática»; basta con uno de los dos argumentos.
   - receta: |-
       grado de cada monomio; si piden «razonar», añade el contraejemplo $Q(\lambda v)\neq\lambda^2Q(v)$.
 - id: ex-sep22-6
@@ -802,15 +849,17 @@
           Con algún término cruzado $x_1x_2$.
   - redaccion:
     - |-
-      <b>Forma canónica:</b> expresión de $Q$ con sólo términos cuadrados, $d_1x_1^2+d_2x_2^2$, es decir, con matriz <b>diagonal</b>.
+      <p><b>Qué es la forma canónica.</b> Una forma cuadrática está en forma canónica cuando su expresión solo tiene términos cuadrados,</p>
+      $$Q(x_1,x_2)=d_1x_1^2+d_2x_2^2,$$
+      <p>es decir, cuando su matriz es <b>diagonal</b>.</p>
     - |-
-      <p>La expresión general en $\mathbb R^2$ es $Q=ax_1^2+bx_1x_2+cx_2^2$, con matriz</p>
-      $$\begin{pmatrix}a&b/2\\b/2&c\end{pmatrix}$$
-      <p>(desdoblando, U Ej. 6.16). Es diagonal $\iff b=0$.</p>
+      <p><b>Expresión general en $\mathbb R^2$.</b> $Q=ax_1^2+bx_1x_2+cx_2^2$. El término cruzado se reparte a medias entre las posiciones $(1,2)$ y $(2,1)$ (U Ej. 6.16):</p>
+      $$A=\begin{pmatrix}a&b/2\\b/2&c\end{pmatrix}.$$
+      <p>$A$ es diagonal si y solo si $b/2=0$, es decir, $b=0$. Basta, pues, elegir $b\neq0$.</p>
     - |-
-      <p>Sirve cualquier $Q$ con $b\neq0$, por ejemplo $Q(x_1,x_2)=x_1x_2$ (U Ej. 6.17 a, p.257), de matriz</p>
-      $$\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix},$$
-      <p>no diagonal.</p>
+      <p><b>Ejemplo.</b> Con $a=c=0$, $b=1$ (U Ej. 6.17 a, p.257):</p>
+      $$Q(x_1,x_2)=x_1x_2,\qquad A=\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}.$$
+      <p>Comprobación: $X^tAX=\tfrac12x_1x_2+\tfrac12x_2x_1=x_1x_2$ ✓. La matriz no es diagonal, luego $\boxed{Q(x_1,x_2)=x_1x_2}$ no está en forma canónica.</p>
   - comentarios:
     - |-
       La forma canónica se trabaja en U §6.3, p.259, y en el <a href="tema_6_3_clasificacion_formas_cuadraticas.html#s2">tema 6.3</a>; aquí basta la idea.
@@ -858,12 +907,15 @@
           Veo qué múltiplo de $(1,2,3)$ es $(3,6,9)$.
   - redaccion:
     - |-
-      <b>Relación.</b> $(3,6,9)=3\,(1,2,3)$. Sea $v=(1,2,3)$.
+      <p><b>Relación entre los vectores.</b> Comparo coordenada a coordenada:</p>
+      $$(3,6,9)=(3\cdot1,\ 3\cdot2,\ 3\cdot3)=3\,(1,2,3).$$
+      <p>Llamo $v=(1,2,3)$; se pide $Q(3v)$.</p>
     - |-
-      <b>Homogeneidad.</b> $Q$ está generada por una bilineal simétrica $f$ (Def. 6.7): $Q(3v)=f(3v,3v)$, y por bilinealidad (Def. 6.1)
-      $$f(3v,3v)=3\cdot3\,f(v,v)=9Q(v).$$
+      <p><b>Homogeneidad.</b> $Q$ está generada por una bilineal simétrica $f$ (Def. 6.7): $Q(x)=f(x,x)$. Por linealidad en la 1.ª variable y luego en la 2.ª (Def. 6.1):</p>
+      $$Q(3v)=f(3v,3v)=3\,f(v,3v)=3\cdot3\,f(v,v)=9\,Q(v).$$
     - |-
-      $Q(3,6,9)=9\cdot5=\mathbf{45}$.
+      <p><b>Resultado.</b></p>
+      $$Q(3,6,9)=9\cdot Q(1,2,3)=9\cdot5=\boxed{45}.$$
   - comentarios:
     - |-
       Decir sólo «por ser cuadrática» puede no puntuar: la frase que justifica es «por bilinealidad $f(\lambda v,\lambda v)=\lambda^2f(v,v)$».
@@ -906,11 +958,15 @@
           $Q(5x)=25Q(x)$.
   - redaccion:
     - |-
-      <b>Relación.</b> $(-10,25,15,5)=5\,(-2,5,3,1)$. Sea $v=(-2,5,3,1)$.
+      <p><b>Relación entre los vectores.</b> Comparo coordenada a coordenada:</p>
+      $$(-10,25,15,5)=\big(5\cdot(-2),\ 5\cdot5,\ 5\cdot3,\ 5\cdot1\big)=5\,(-2,5,3,1).$$
+      <p>Llamo $v=(-2,5,3,1)$; se pide $Q(5v)$.</p>
     - |-
-      <b>Homogeneidad.</b> Por bilinealidad, $Q(5v)=f(5v,5v)=5^2f(v,v)=25\,Q(v)$.
+      <p><b>Homogeneidad.</b> $Q(x)=f(x,x)$ con $f$ bilineal simétrica (Def. 6.7). Por linealidad en cada variable (Def. 6.1):</p>
+      $$Q(5v)=f(5v,5v)=5\,f(v,5v)=5\cdot5\,f(v,v)=25\,Q(v).$$
     - |-
-      $Q(-10,25,15,5)=25\cdot10=\mathbf{250}$.
+      <p><b>Resultado.</b></p>
+      $$Q(-10,25,15,5)=25\cdot Q(-2,5,3,1)=25\cdot10=\boxed{250}.$$
   - comentarios:
     - |-
       La relación se comprueba coordenada a coordenada.
@@ -953,11 +1009,15 @@
           $Q(3x)=9Q(x)$.
   - redaccion:
     - |-
-      <b>Relación.</b> $(6,12,18)=3\,(2,4,6)$. Sea $v=(2,4,6)$.
+      <p><b>Relación entre los vectores.</b> Comparo coordenada a coordenada:</p>
+      $$(6,12,18)=(3\cdot2,\ 3\cdot4,\ 3\cdot6)=3\,(2,4,6).$$
+      <p>Llamo $v=(2,4,6)$; se pide $Q(3v)$.</p>
     - |-
-      <b>Homogeneidad.</b> Por bilinealidad, $Q(3v)=f(3v,3v)=3^2Q(v)$.
+      <p><b>Homogeneidad.</b> $Q(x)=f(x,x)$ con $f$ bilineal simétrica (Def. 6.7). Por linealidad en cada variable (Def. 6.1):</p>
+      $$Q(3v)=f(3v,3v)=3\,f(v,3v)=3\cdot3\,f(v,v)=9\,Q(v).$$
     - |-
-      $Q(6,12,18)=9\cdot(-5)=\mathbf{-45}$.
+      <p><b>Resultado.</b></p>
+      $$Q(6,12,18)=9\cdot Q(2,4,6)=9\cdot(-5)=\boxed{-45}.$$
   - comentarios:
     - |-
       El signo se conserva: $\lambda^2>0$. Por eso $Q(\lambda v)$ y $Q(v)$ tienen siempre el mismo signo (idea clave en la <a href="tema_6_3_clasificacion_formas_cuadraticas.html">clasificación, 6.3</a>).
@@ -998,10 +1058,16 @@
           Mitades en los términos cruzados.
   - redaccion:
     - |-
-      <b>Diagonal</b> (coeficientes de los cuadrados): $a_{11}=1$, $a_{22}=1$, $a_{33}=-1$.
+      <p><b>Regla.</b> La matriz de $Q$ es la única simétrica $A$ con $Q=X^tAX=\sum a_{ii}x_i^2+\sum_{i<j}2a_{ij}x_ix_j$ (U p.257). Así, en la diagonal van los coeficientes de los cuadrados y cada coeficiente cruzado se reparte a medias en $(i,j)$ y $(j,i)$. Uso $x_1=x$, $x_2=y$, $x_3=z$.</p>
     - |-
-      <b>Cruzados</b> (mitad en cada posición simétrica): $5xy\Rightarrow a_{12}=a_{21}=\tfrac52$; $-3xz\Rightarrow a_{13}=a_{31}=-\tfrac32$; no hay $yz$, luego $a_{23}=a_{32}=0$.
-      $$A=\begin{pmatrix}1&\tfrac52&-\tfrac32\\[2pt]\tfrac52&1&0\\[2pt]-\tfrac32&0&-1\end{pmatrix}.$$
+      <p><b>Diagonal</b> (coeficientes de $x^2$, $y^2$, $z^2$):</p>
+      $$a_{11}=1,\qquad a_{22}=1,\qquad a_{33}=-1.$$
+    - |-
+      <p><b>Fuera de la diagonal</b> (mitad de cada coeficiente cruzado):</p>
+      $$5xy\ \Rightarrow\ a_{12}=a_{21}=\frac52,\qquad -3xz\ \Rightarrow\ a_{13}=a_{31}=-\frac32,\qquad \text{no hay }yz\ \Rightarrow\ a_{23}=a_{32}=0.$$
+    - |-
+      <p><b>Matriz asociada.</b></p>
+      $$\boxed{A=\begin{pmatrix}1&\tfrac52&-\tfrac32\\[2pt]\tfrac52&1&0\\[2pt]-\tfrac32&0&-1\end{pmatrix}}$$
   - comentarios:
     - |-
       <b>Comprobación:</b> $X^tAX=x^2+y^2-z^2+2\cdot\tfrac52xy+2\cdot(-\tfrac32)xz=Q$ ✓.
@@ -1042,10 +1108,16 @@
           Mitades en los términos cruzados.
   - redaccion:
     - |-
-      <b>Diagonal:</b> $a_{11}=6$; no hay $x_2^2$ ni $x_3^2$, luego $a_{22}=a_{33}=0$.
+      <p><b>Regla.</b> La matriz de $Q$ es la simétrica $A$ con $Q=X^tAX$: en la diagonal, los coeficientes de los cuadrados; fuera, la mitad de cada coeficiente cruzado en $(i,j)$ y en $(j,i)$ (U p.257).</p>
     - |-
-      <b>Cruzados:</b> $4x_1x_2\Rightarrow a_{12}=a_{21}=2$; $4x_1x_3\Rightarrow a_{13}=a_{31}=2$; $8x_2x_3\Rightarrow a_{23}=a_{32}=4$.
-      $$A=\begin{pmatrix}6&2&2\\2&0&4\\2&4&0\end{pmatrix}.$$
+      <p><b>Diagonal.</b> Coeficiente de $x_1^2$: 6. No aparecen $x_2^2$ ni $x_3^2$:</p>
+      $$a_{11}=6,\qquad a_{22}=0,\qquad a_{33}=0.$$
+    - |-
+      <p><b>Fuera de la diagonal.</b></p>
+      $$4x_1x_2\Rightarrow a_{12}=a_{21}=\frac42=2,\qquad 4x_1x_3\Rightarrow a_{13}=a_{31}=\frac42=2,\qquad 8x_2x_3\Rightarrow a_{23}=a_{32}=\frac82=4.$$
+    - |-
+      <p><b>Matriz asociada.</b></p>
+      $$\boxed{A=\begin{pmatrix}6&2&2\\2&0&4\\2&4&0\end{pmatrix}}$$
   - comentarios:
     - |-
       Comprobación: $X^tAX=Q$ ✓.
@@ -1093,10 +1165,16 @@
           Relleno con $a$ en $(1,3)$ y $(3,1)$.
   - redaccion:
     - |-
-      <b>Diagonal:</b> $2,\ 3,\ 4$.
+      <p><b>Regla.</b> La matriz de $Q$ es la simétrica $A$ con $Q=X^tAX$: en la diagonal, los coeficientes de los cuadrados; fuera, la mitad de cada coeficiente cruzado en $(i,j)$ y en $(j,i)$ (U p.257).</p>
     - |-
-      <b>Cruzados:</b> $-2x_1x_2\Rightarrow a_{12}=a_{21}=-1$; $2a\,x_1x_3\Rightarrow a_{13}=a_{31}=a$; no hay $x_2x_3\Rightarrow a_{23}=0$.
-      $$A=\begin{pmatrix}2&-1&a\\-1&3&0\\a&0&4\end{pmatrix}.$$
+      <p><b>Diagonal</b> (coeficientes de $x_1^2$, $x_2^2$, $x_3^2$):</p>
+      $$a_{11}=2,\qquad a_{22}=3,\qquad a_{33}=4.$$
+    - |-
+      <p><b>Fuera de la diagonal.</b></p>
+      $$-2x_1x_2\Rightarrow a_{12}=a_{21}=\frac{-2}2=-1,\qquad 2a\,x_1x_3\Rightarrow a_{13}=a_{31}=\frac{2a}2=a,\qquad \text{no hay }x_2x_3\Rightarrow a_{23}=a_{32}=0.$$
+    - |-
+      <p><b>Matriz asociada.</b></p>
+      $$\boxed{A=\begin{pmatrix}2&-1&a\\-1&3&0\\a&0&4\end{pmatrix}}$$
   - comentarios:
     - |-
       Comprobación: $X^tAX=Q$ ✓.
@@ -1139,10 +1217,14 @@
           $X^tAX$ con $X=(1,1,1)$.
   - redaccion:
     - |-
-      La matriz es simétrica, así que $f$ es simétrica (U p.253) y $Q(x)=f(x,x)=X^tAX$ (Def. 6.7-6.8).
+      <p><b>Qué fórmula uso.</b> La matriz dada es simétrica ($a_{12}=a_{21}=3$, $a_{13}=a_{31}=0$, $a_{23}=a_{32}=2$), así que $f$ es simétrica (U p.253) y $Q(x)=f(x,x)=X^tAX$ (Def. 6.7-6.8).</p>
     - |-
-      <b>Cálculo</b> con $X=(1,1,1)^t$: $AX$ es la suma de cada fila,
-      $$AX=\begin{pmatrix}1&3&0\\3&1&2\\0&2&1\end{pmatrix}\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}4\\6\\3\end{pmatrix},\qquad X^t(AX)=4+6+3=\mathbf{13}.$$
+      <p><b>Producto $AX$</b> con $X=(1,1,1)^t$ (fila por columna):</p>
+      $$AX=\begin{pmatrix}1&3&0\\3&1&2\\0&2&1\end{pmatrix}\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}1+3+0\\3+1+2\\0+2+1\end{pmatrix}=\begin{pmatrix}4\\6\\3\end{pmatrix}.$$
+    - |-
+      <p><b>Producto $X^t(AX)$.</b></p>
+      $$X^t(AX)=(1\ \ 1\ \ 1)\begin{pmatrix}4\\6\\3\end{pmatrix}=4+6+3=13.$$
+      <p>Por tanto $\boxed{Q(1,1,1)=13}$.</p>
   - comentarios:
     - |-
       Alternativa: el polinomio es $Q=x_1^2+x_2^2+x_3^2+6x_1x_2+4x_2x_3$ y en $(1,1,1)$ da $3+6+4=13$.
@@ -1190,11 +1272,18 @@
           Impongo $f(e_i,e_i)=-f(e_i,e_i)$.
   - redaccion:
     - |-
-      <b>Definición.</b> $f$ antisimétrica significa $f(x,y)=-f(y,x)$ para todo $x,y$ (Def. 6.6, U p.252).
+      <p><b>Definición.</b> $f$ es antisimétrica si (Def. 6.6, U p.252)</p>
+      $$f(x,y)=-f(y,x)\qquad\text{para todos }x,y.$$
     - |-
-      <b>Entradas de $A$.</b> $a_{ij}=f(e_i,e_j)$ (Def. 6.3, U p.246). Aplicando la definición a $x=e_i$, $y=e_j$: $a_{ij}=-a_{ji}$ para todos $i,j$; es decir, $A=-A^t$, o equivalentemente $\boxed{-A=A^t}$ (U p.255).
+      <p><b>Entradas de $A$.</b> La matriz de $f$ tiene $a_{ij}=f(e_i,e_j)$ (Def. 6.3, U p.246). Aplico la definición con $x=e_i$, $y=e_j$:</p>
+      $$a_{ij}=f(e_i,e_j)=-f(e_j,e_i)=-a_{ji}\qquad\text{para todos }i,j.$$
+      <p>Escrito con matrices, $A=-A^t$, o equivalentemente</p>
+      $$\boxed{-A=A^t}$$
+      <p>(U p.255): la opuesta de $A$ es su traspuesta.</p>
     - |-
-      <b>Diagonal.</b> Con $i=j$: $a_{ii}=-a_{ii}\Rightarrow2a_{ii}=0\Rightarrow a_{ii}=0$ para todo $i$ (U p.254).
+      <p><b>Diagonal.</b> Tomo $i=j$ en la igualdad anterior:</p>
+      $$a_{ii}=-a_{ii}\ \Rightarrow\ 2a_{ii}=0\ \Rightarrow\ \boxed{a_{ii}=0\ \text{ para todo } i}$$
+      <p>(U p.254).</p>
   - comentarios:
     - |-
       La pregunta pide <b>explicar</b>, así que hay que dar los tres pasos.
@@ -1238,13 +1327,15 @@
           Matriz y rango por menores o escalonamiento.
   - redaccion:
     - |-
-      <b>Matriz</b> ($x_1x_2\Rightarrow\tfrac12$; $2x_2x_3\Rightarrow1$; sin $x_2^2$, $x_3^2$, $x_1x_3$):
+      <p><b>Matriz.</b> Diagonal: coeficiente de $x_1^2$ es 1; no hay $x_2^2$ ni $x_3^2$. Cruzados, a medias:</p>
+      $$x_1x_2\Rightarrow a_{12}=a_{21}=\frac12,\qquad 2x_2x_3\Rightarrow a_{23}=a_{32}=\frac22=1,\qquad\text{no hay }x_1x_3\Rightarrow a_{13}=a_{31}=0.$$
       $$A=\begin{pmatrix}1&\tfrac12&0\\\tfrac12&0&1\\0&1&0\end{pmatrix}.$$
     - |-
-      <b>Determinante</b> desarrollando por la 3.ª fila:
-      $$|A|=-1\cdot\begin{vmatrix}1&0\\\tfrac12&1\end{vmatrix}=-1\neq0.$$
+      <p><b>Determinante</b> desarrollando por la 3.ª fila, $(0,1,0)$: solo cuenta $a_{32}=1$, con signo $(-1)^{3+2}=-1$ y el menor que queda al quitar la fila 3 y la columna 2:</p>
+      $$|A|=1\cdot(-1)^{3+2}\begin{vmatrix}1&0\\\tfrac12&1\end{vmatrix}=-\left(1\cdot1-0\cdot\tfrac12\right)=-1\neq0.$$
     - |-
-      Luego $\operatorname{rang}Q=\operatorname{rang}A=\mathbf{3}$.
+      <p><b>Rango.</b> El rango de $Q$ es el de su matriz (Def. 6.9, U p.258). Como $|A|\neq0$, $A$ ($3\times3$) tiene rango máximo:</p>
+      $$\boxed{\operatorname{rang}Q=3}$$
   - comentarios:
     - |-
       Con $|A|\neq0$ el rango es máximo y no hace falta más.
@@ -1285,16 +1376,20 @@
           El determinante $9-a^2/4=0$.
   - redaccion:
     - |-
-      <b>Matriz</b> (el coeficiente $a$ se reparte en $a/2$ y $a/2$):
+      <p><b>Matriz.</b> Diagonal: $3$ y $3$. El coeficiente cruzado $a$ se reparte en $a/2$ y $a/2$:</p>
       $$A=\begin{pmatrix}3&a/2\\a/2&3\end{pmatrix}.$$
     - |-
-      Como $a_{11}=3\neq0$, el rango es al menos 1; en $2\times2$, rango 1 $\iff|A|=0$.
-      $$|A|=9-\frac{a^2}4=0\iff a^2=36\iff a=6\ \text{ o }\ a=-6.$$
+      <p><b>Cuándo el rango es 1.</b> $a_{11}=3\neq0$, así que $\operatorname{rang}A\ge1$ para todo $a$. En una matriz $2\times2$ el rango es 2 si $|A|\neq0$; por tanto rango 1 $\iff|A|=0$.</p>
     - |-
-      <b>Solución: $a=\pm6$.</b> En efecto, para $a=6$ la matriz es $\begin{pmatrix}3&3\\3&3\end{pmatrix}$ y para $a=-6$ es $\begin{pmatrix}3&-3\\-3&3\end{pmatrix}$, ambas de rango 1.
+      <p><b>Determinante e igualación a cero.</b></p>
+      $$|A|=3\cdot3-\frac a2\cdot\frac a2=9-\frac{a^2}4=0\iff a^2=36\iff a=6\ \text{ o }\ a=-6.$$
+    - |-
+      <p><b>Comprobación de los dos valores.</b></p>
+      $$a=6:\ A=\begin{pmatrix}3&3\\3&3\end{pmatrix},\qquad a=-6:\ A=\begin{pmatrix}3&-3\\-3&3\end{pmatrix};$$
+      <p>en ambas la 2.ª fila es $\pm$ la 1.ª, rango 1. <b>Solución: $\boxed{a=\pm6}$.</b></p>
   - comentarios:
     - |-
-      De hecho $Q=3(x_1\pm x_2)^2$.
+      De hecho $Q=3(x_1\pm x_2)^2$: $3(x_1+x_2)^2=3x_1^2+6x_1x_2+3x_2^2$ ✓.
   - receta: |-
       en $2\times2$ con un elemento no nulo, rango 1 ⇔ $|A|=0$.
   - error: |-
@@ -1334,15 +1429,25 @@
           Determinante $a^2-25$ y casos.
   - redaccion:
     - |-
-      <b>Matriz</b> y determinante:
-      $$A=\begin{pmatrix}a&5\\5&a\end{pmatrix},\qquad |A|=a^2-25.$$
+      <p><b>Matriz.</b> Diagonal: $a$ y $a$. El cruzado $10x_1x_2$ se reparte en $5$ y $5$:</p>
+      $$A=\begin{pmatrix}a&5\\5&a\end{pmatrix}.$$
     - |-
-      Si $a\neq\pm5$: $|A|\neq0$ ⇒ $\operatorname{rang}Q=2$.
+      <p><b>Determinante.</b></p>
+      $$|A|=a\cdot a-5\cdot5=a^2-25=(a-5)(a+5).$$
+      <p>Se anula si y solo si $a=5$ o $a=-5$.</p>
     - |-
-      Si $a=\pm5$: $|A|=0$ y $a_{11}=a\neq0$ ⇒ $\operatorname{rang}Q=1$.
+      <p><b>Caso $a\neq\pm5$</b> (y $a\neq0$): $|A|\neq0$, luego $\operatorname{rang}Q=\operatorname{rang}A=2$.</p>
+    - |-
+      <p><b>Caso $a=\pm5$:</b> $|A|=0$, así que el rango es menor que 2; y hay una entrada no nula ($a_{11}=a\neq0$), luego es al menos 1:</p>
+      $$a=5:\ A=\begin{pmatrix}5&5\\5&5\end{pmatrix},\qquad a=-5:\ A=\begin{pmatrix}-5&5\\5&-5\end{pmatrix},\qquad \operatorname{rang}=1.$$
+    - |-
+      <p><b>Conclusión.</b></p>
+      $$\boxed{\operatorname{rang}Q=\begin{cases}2,& a\neq\pm5\ (a\neq0)\\ 1,& a=\pm5\end{cases}}$$
   - comentarios:
     - |-
       Que $a\neq0$ garantiza un elemento no nulo en $A$, así que el rango nunca baja de 1.
+    - |-
+      Comprobación: para $a=5$, $Q=5(x_1+x_2)^2$; para $a=-5$, $Q=-5(x_1-x_2)^2$: un solo cuadrado, rango 1 ✓.
   - receta: |-
       $|A|=0$ marca los casos; el elemento no nulo garantiza rango 1 en ellos.
 - id: ex-feb25a-5
@@ -1380,15 +1485,19 @@
           Determinante por bloques y casos.
   - redaccion:
     - |-
-      <b>Matriz</b> ($2ax_2x_3\Rightarrow a_{23}=a_{32}=a$):
+      <p><b>Matriz.</b> Diagonal: $a,\ a-1,\ a$. Cruzado $2ax_2x_3\Rightarrow a_{23}=a_{32}=\frac{2a}2=a$; no hay $x_1x_2$ ni $x_1x_3$:</p>
       $$A=\begin{pmatrix}a&0&0\\0&a-1&a\\0&a&a\end{pmatrix}.$$
     - |-
-      <b>Determinante</b> por la 1.ª fila: $|A|=a\big[(a-1)a-a^2\big]=a(-a)=-a^2$.
+      <p><b>Determinante</b> desarrollando por la 1.ª fila (solo $a_{11}=a$ es no nulo):</p>
+      $$|A|=a\begin{vmatrix}a-1&a\\a&a\end{vmatrix}=a\big[(a-1)a-a\cdot a\big]=a\big[a^2-a-a^2\big]=a(-a)=-a^2.$$
     - |-
-      Si $a\neq0$: $|A|\neq0$ ⇒ $\operatorname{rang}Q=3$.
+      <p><b>Caso $a\neq0$:</b> $|A|=-a^2\neq0$, luego $\operatorname{rang}Q=\operatorname{rang}A=3$.</p>
     - |-
-      <p>Si $a=0$:</p>
-      $$A=\begin{pmatrix}0&0&0\\0&-1&0\\0&0&0\end{pmatrix},$$
-      <p>una sola entrada no nula ⇒ $\operatorname{rang}Q=1$ ($Q=-x_2^2$).</p>
+      <p><b>Caso $a=0$:</b> sustituyo en la matriz:</p>
+      $$A=\begin{pmatrix}0&0&0\\0&-1&0\\0&0&0\end{pmatrix}.$$
+      <p>Solo la fila 2 es no nula, así que $\operatorname{rang}A=1$ (en efecto $Q=-x_2^2$).</p>
+    - |-
+      <p><b>Conclusión.</b></p>
+      $$\boxed{\operatorname{rang}Q=\begin{cases}3,& a\neq0\\ 1,& a=0\end{cases}}$$
   - receta: |-
       $|A|$ da un único valor crítico ($a=0$); sustituye y cuenta.
